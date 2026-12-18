@@ -85,6 +85,63 @@ sources:
       Covers EU/UK approved additives and related international INS codes.
     prefix_dict:
       wd: http://www.wikidata.org/entity/
+  ETB:
+    title: The Engineering ToolBox
+    name: ETB
+    version: null
+    content_type: ETB
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.engineeringtoolbox.com/
+    download_date: null
+    description: The Engineering ToolBox provides a wide range of free tools, calculators,
+      and information resources aimed at engineers and designers. It offers detailed
+      technical data and calculations for various fields such as fluid mechanics,
+      material properties, HVAC systems, electrical engineering, and more. [...] The
+      content in The Engineering ToolBox is copyrighted but can be used with NO WARRANTY
+      or LIABILITY.
+    tables:
+      - ETB_BD
+      - ETB_SHC_Isobaric_Food
+      - ETB_SHC_Isobaric_Liquid
+      - ETB_SHC_Isobaric_Solid
+      - ETB_SHC_Isobaric_Water
+      - ETB_DENSITY
+      - ETB_PH
+      - ETB_STORAGE
+      - ETB_WATER
+    slots: all
+    prefix_dict:
+      ETB_BD: https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#
+      ETB_SHC_Isobaric_Food: https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#
+      ETB_SHC_Isobaric_Liquid: https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html#
+      ETB_SHC_Isobaric_Solid: https://www.engineeringtoolbox.com/specific-heat-solids-d_154.html#
+      ETB_SHC_Isobaric_Water: https://www.engineeringtoolbox.com/specific-heat-capacity-water-d_660.html#
+      ETB_DENSITY: https://www.engineeringtoolbox.com/density-materials-d_1652.html#
+      ETB_PH: https://www.engineeringtoolbox.com/food-ph-d_403.html#
+      ETB_STORAGE: https://www.engineeringtoolbox.com/fruits-vegetables-storage-conditions-d_710.html#
+      ETB_WATER: https://www.engineeringtoolbox.com/water-content-d_131.html#
+  FOODON_Reference_Ingredient:
+    title: FoodOn Reference Ingredients
+    name: FOODON_Reference_Ingredient
+    content_type: FOODON_REF
+    reachable_from:
+      source_ontology: https://raw.githubusercontent.com/FoodOntology/foodon/master/src/ontology/foodon-edit.ofn
+      source_nodes:
+        - FOODON:03420116
+        - FOODON:00002403
+      exclude_nodes:
+        - FOODON:03400361
+      relationship_types:
+        - rdfs:subClassOf
+    download_date: null
+    uses:
+      - USDA_FDC_Reference_Terms
+      - ETB
+    enums:
+      - FOODON_Reference_Food
+      - FOODON_FDC_Map
+    slots: all
   GeoNames_ADM1_CA:
     title: GeoNames ADM1 for CA
     name: GeoNames_ADM1_CA
@@ -435,3 +492,80 @@ sources:
     minus:
       status:
         - historical
+  STATCAN_SGC:
+    title: Statistics Canada Standard Geographical Classification (SGC) 2021
+    name: STATCAN_SGC
+    content_type: STATCAN_SGC
+    reachable_from:
+      source_ontology: https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/index
+    variants:
+      - NS
+      - ER
+      - SAC
+    place_names: true
+    download_date: '2026-12-17'
+    file_format: zip
+  USDA_FDC_Reference_Terms:
+    title: USDA FDC Reference Terms (FoodData Central Foundation Foods)
+    name: USDA_FDC_Reference_Terms
+    version: '2026-10-29'
+    content_type: USDA_FDC
+    file_format: zip
+    reachable_from:
+      source_ontology: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip
+    description: Reference term vocabularies drawn from the tables of the USDA FoodData
+      Central (FDC) Foundation Foods CSV release, published by the USDA Agricultural
+      Research Service. Foundation Foods provides nutrient and food component values
+      for commodity and minimally processed foods, with extensive analytical metadata.
+    see_also: https://fdc.nal.usda.gov/download-datasets
+    enums:
+      - USDA_FDC_Nutrient
+      - USDA_SR_Nutrient
+      - CDNO_Nutrient
+      - USDA_Food_Category
+      - USDA_FDC_Derivation
+      - USDA_Single_Taxon_Food
+      - USDA_Multi_Component_Food
+      - Reference_Enumeration
+    slots: all
+    cdno_url: https://github.com/CompositionalDietaryNutritionOntology/cdno/raw/refs/heads/master/cdno.owl
+    single_taxon_url: https://docs.google.com/spreadsheets/d/1K3kwFqRYzQxJHssfdq7vTPOlq3TphnnENieJrseU27U/gviz/tq?tqx=out:csv&sheet=Complete%20Mappings
+    branches:
+      - macronutrient
+      - micronutrient
+      - other food component
+    prefix_dict:
+      CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+      USDA_FDC_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
+      USDA_SR_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+      CDNO: http://purl.obolibrary.org/obo/CDNO_
+      FOODON: http://purl.obolibrary.org/obo/FOODON_
+      USDA_Food_Category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
+      USDA_Single_Taxon_Food: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Single_Taxon_Food/
+      USDA_Multi_Component_Food: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Multi_Component_Food/
+      ETB_BD: https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#
+      ETB_SHC_Isobaric_Food: https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#
+      ETB_PH: https://www.engineeringtoolbox.com/food-ph-d_403.html#
+      ETB_WATER: https://www.engineeringtoolbox.com/water-content-d_131.html#
+      AGROVOC: http://aims.fao.org/aos/agrovoc/
+      NCIT: http://purl.obolibrary.org/obo/NCIT_
+    prefixes:
+      AGROVOC: http://aims.fao.org/aos/agrovoc/
+      CDNO: http://purl.obolibrary.org/obo/CDNO_
+      CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+      ETB_BD: https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#
+      ETB_DENSITY: https://www.engineeringtoolbox.com/density-materials-d_1652.html#
+      ETB_PH: https://www.engineeringtoolbox.com/food-ph-d_403.html#
+      ETB_SHC_Isobaric_Food: https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#
+      ETB_SHC_Isobaric_Liquid: https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html#
+      ETB_SHC_Isobaric_Solid: https://www.engineeringtoolbox.com/specific-heat-solids-d_154.html#
+      ETB_SHC_Isobaric_Water: https://www.engineeringtoolbox.com/specific-heat-capacity-water-d_660.html#
+      ETB_STORAGE: https://www.engineeringtoolbox.com/fruits-vegetables-storage-conditions-d_710.html#
+      ETB_WATER: https://www.engineeringtoolbox.com/water-content-d_131.html#
+      FOODON: http://purl.obolibrary.org/obo/FOODON_
+      NCIT: http://purl.obolibrary.org/obo/NCIT_
+      USDA_FDC_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
+      USDA_Food_Category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
+      USDA_SR_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+      ENVO: http://purl.obolibrary.org/obo/ENVO_
+    download_date: '2026-12-16'

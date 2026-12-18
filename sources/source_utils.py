@@ -184,10 +184,10 @@ def strip_tags(html):
     return re.sub(r'<[^>]+>', '', html).strip()
 
 
-def fetch_html(url):
+def fetch_html(url, timeout=60):
     """Fetch a URL and return its decoded text content."""
     req = urllib.request.Request(url, headers=BROWSER_HEADERS)
-    with urllib.request.urlopen(req) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         charset = response.headers.get_content_charset() or "utf-8"
         return response.read().decode(charset, errors="replace")
 
@@ -587,6 +587,52 @@ def rename_source_key(old_key, new_key, config_file=MENU_CONFIG):
         for k, v in config["sources"].items()
     }
     write_config(config, config_file)
+
+
+def migrate_statscan_keys(config_file=MENU_CONFIG):
+    """Migrate legacy ``STATSCAN*`` source keys and content_types to ``STATCAN*``.
+
+    Reads *config_file*, renames every source key whose name starts with
+    ``STATSCAN`` (case-insensitive) to the equivalent ``STATCAN`` prefix, updates
+    the ``content_type`` field inside each such entry, then writes the file back.
+    Also renames any matching ``sources/STATSCAN*.yaml`` and ``sources/STATSCAN*.zip``
+    files in the same directory.
+
+    Returns ``True`` if any changes were made, ``False`` otherwise.
+    Safe to call when the config does not exist yet.
+    """
+    import os
+    if not os.path.exists(config_file):
+        return False
+    with open(config_file, "r") as f:
+        config = yaml.safe_load(f) or {}
+    sources = config.get("sources") or {}
+    changed = False
+    new_sources = {}
+    for key, entry in sources.items():
+        if key.upper().startswith("STATSCAN"):
+            new_key = "STATCAN" + key[8:]
+            entry = dict(entry)
+            ct = entry.get("content_type", "")
+            if ct.upper().startswith("STATSCAN"):
+                entry["content_type"] = "STATCAN" + ct[8:]
+            new_sources[new_key] = entry
+            changed = True
+            # Rename associated sources/ files alongside the config.
+            sources_dir = os.path.join(os.path.dirname(os.path.abspath(config_file)), "sources")
+            for ext in (".yaml", ".zip"):
+                old_path = os.path.join(sources_dir, key + ext)
+                new_path = os.path.join(sources_dir, new_key + ext)
+                if os.path.exists(old_path) and not os.path.exists(new_path):
+                    os.rename(old_path, new_path)
+                    print(f"  Migrated {key + ext} → {new_key + ext}")
+        else:
+            new_sources[key] = entry
+    if changed:
+        config["sources"] = new_sources
+        write_config(config, config_file)
+        print(f"  Migrated legacy STATSCAN_ source keys to STATCAN_ in {config_file}")
+    return changed
 
 
 def _get_type_conf(api_conf, type_name):

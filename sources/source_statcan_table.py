@@ -9,8 +9,8 @@ then "code"; if none match, the row-stub text is slugified as the code.  French
 translations are fetched automatically from the corresponding index-fra.cfm page.
 
 Public API used by term_harvester.py:
-    match_statscan_table(url, tmp_path, config_file)
-    process_statscan_table_source(key, source, config_file, locales)
+    match_statcan_table(url, tmp_path, config_file)
+    process_statcan_table_source(key, source, config_file, locales)
 """
 
 import html as html_module
@@ -185,7 +185,7 @@ def _build_permissible_values(headers, rows, fr_rows=None):
     return pv_en, pv_fr
 
 
-def process_statscan_table_source(key, source, config_file=MENU_CONFIG, locales=None):
+def process_statcan_table_source(key, source, config_file=MENU_CONFIG, locales=None):
     """Build sources/{key}.yaml from a downloaded census dictionary table page.
 
     Reads sources/{key}.html (English) and sources/{key}_fr.html (French, if
@@ -238,7 +238,7 @@ def process_statscan_table_source(key, source, config_file=MENU_CONFIG, locales=
                    lang_counts={"fr": n_fr} if n_fr else None)
 
 
-def match_statscan_table(url, tmp_path, config_file=MENU_CONFIG):
+def match_statcan_table(url, tmp_path, config_file=MENU_CONFIG):
     """Return True if *url* is a StatsCan census dictionary table page and was handled.
 
     Matches:
@@ -253,7 +253,7 @@ def match_statscan_table(url, tmp_path, config_file=MENU_CONFIG):
         os.unlink(tmp_path)
         return True
 
-    key = f"STATSCAN_TABLE_{term_id}"
+    key = f"STATCAN_TABLE_{term_id}"
 
     with open(config_file) as f:
         config = yaml.safe_load(f) or {}
@@ -286,7 +286,7 @@ def match_statscan_table(url, tmp_path, config_file=MENU_CONFIG):
     except Exception as e:
         print(f"  Warning: could not fetch French page: {e}", file=sys.stderr)
 
-    entry = make_source_entry(key, url, "STATSCAN_TABLE", "html", title=title)
+    entry = make_source_entry(key, url, "STATCAN_TABLE", "html", title=title)
     config.setdefault("sources", {})[key] = entry
     write_config(config, config_file)
     print(f"Added source '{key}' to {config_file}")

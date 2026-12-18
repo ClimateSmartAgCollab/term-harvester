@@ -6,12 +6,12 @@ block.
 
 Download/process split
 ----------------------
-*  -a  URL  (match_statscan)         — downloads the main TVD page, adds the
-   config entry, then calls _crawl_and_save_statscan_zip to fetch every linked
+*  -a  URL  (match_statcan)         — downloads the main TVD page, adds the
+   config entry, then calls _crawl_and_save_statcan_zip to fetch every linked
    page (CPV, structure, definitions, EN + FR) into sources/{key}.zip.
-*  -f  key  (fetch_statscan_source)  — same crawl, rebuilds sources/{key}.zip
+*  -f  key  (fetch_statcan_source)  — same crawl, rebuilds sources/{key}.zip
    and updates download_date in the config.
-*  -c  key  (process_statscan_source) — reads sources/{key}.zip only; no
+*  -c  key  (process_statcan_source) — reads sources/{key}.zip only; no
    network access.  Falls back to sources/{key}.html + live fetches with a
    warning for sources added before the zip format was introduced.
 
@@ -22,12 +22,12 @@ sources/{key}.zip contains:
   0000.html …     — raw HTML for each URL, UTF-8 encoded
 
 Public API used by term_harvester.py:
-    statscan_fr_url(url)
-    parse_statscan_definitions(html_text)
-    parse_statscan_structure(html_text)
-    fetch_statscan_source(key, source, config_file, locales)
-    process_statscan_source(key, source, config_file=None, locales=None)
-    match_statscan(url, tmp_path, config_file)
+    statcan_fr_url(url)
+    parse_statcan_definitions(html_text)
+    parse_statcan_structure(html_text)
+    fetch_statcan_source(key, source, config_file, locales)
+    process_statcan_source(key, source, config_file=None, locales=None)
+    match_statcan(url, tmp_path, config_file)
 
 Classification catalog:
     parse_classification_catalog(html_text) → list[dict]
@@ -37,13 +37,13 @@ Classification catalog:
 
 Each ENUM_DEFINITIONS entry:
     tvd_id  — StatsCan TVD identifier
-    key     — harvester source key (STATSCAN_{tvd_id})
+    key     — harvester source key (STATCAN_{tvd_id})
     title   — classification name
     subject — subject area (closest available description from the search page)
     url     — dedicated StatsCan IMDB page URL
 
 To populate the catalog and cache it locally run (once per project directory):
-    from source_statscan import fetch_classification_catalog
+    from source_statcan import fetch_classification_catalog
     fetch_classification_catalog()
 
 To add any entry directly to a project:
@@ -56,6 +56,7 @@ import json
 import os
 import re
 import sys
+import time
 import yaml
 import zipfile
 from source_utils import (
@@ -86,9 +87,9 @@ CLASSIFICATIONS_SEARCH_URL_FR = (
     "https://www.statcan.gc.ca/fr/concepts/recherche?show=all"
 )
 
-_DEFAULT_CATALOG_PATH = "sources/sources_statscan_terms.yaml"
+_DEFAULT_CATALOG_PATH = "sources/sources_statcan_terms.yaml"
 
-_STATSCAN_STOP_WORDS = frozenset({
+_STATCAN_STOP_WORDS = frozenset({
     "a", "an", "the", "of", "in", "on", "at", "by", "for", "to", "and",
     "or", "with", "from", "as", "is", "are", "was", "were", "be", "been",
     "its", "it", "that", "this", "these", "those", "which", "not", "no",
@@ -97,27 +98,27 @@ _STATSCAN_STOP_WORDS = frozenset({
 
 
 def _title_to_enum_key(title, tvd_id, existing_keys=()):
-    """Convert a human-readable title to a STATSCAN_... enum key.
+    """Convert a human-readable title to a STATCAN_... enum key.
 
     Removes common stop words, title-cases remaining tokens, joins them into
-    CamelCase, and prefixes with "STATSCAN_".  Appends "_{tvd_id}" only when
+    CamelCase, and prefixes with "STATCAN_".  Appends "_{tvd_id}" only when
     the generated name collides with an entry already in *existing_keys*.
 
     Examples::
-        "Highest level of education"  → "STATSCAN_HighestLevelEducation"
-        "Type of dwelling"            → "STATSCAN_TypeDwelling"
-        "Legal marital status"        → "STATSCAN_LegalMaritalStatus"
+        "Highest level of education"  → "STATCAN_HighestLevelEducation"
+        "Type of dwelling"            → "STATCAN_TypeDwelling"
+        "Legal marital status"        → "STATCAN_LegalMaritalStatus"
     """
     tokens = re.split(r'[\s\-/,;:()\[\]\'\"&+#@.]+', title)
     significant = [
         t.capitalize()
         for t in tokens
-        if t and t.lower() not in _STATSCAN_STOP_WORDS
+        if t and t.lower() not in _STATCAN_STOP_WORDS
     ]
     stem = re.sub(r'[^A-Za-z0-9]', '', "".join(significant)) or f"Var{tvd_id}"
-    candidate = f"STATSCAN_{stem}"
+    candidate = f"STATCAN_{stem}"
     if candidate in existing_keys:
-        candidate = f"STATSCAN_{stem}_{tvd_id}"
+        candidate = f"STATCAN_{stem}_{tvd_id}"
     return candidate
 
 
@@ -134,7 +135,7 @@ def parse_classification_catalog(html_text):
 
     Returns a list of dicts sorted alphabetically by title:
         tvd_id     – numeric identifier (TVD for Classifications, Id for others)
-        key        – harvester source key  (STATSCAN_{tvd_id})
+        key        – harvester source key  (STATCAN_{tvd_id})
         title      – entry name
         subject    – subject area (e.g. "Education", "Housing")
         entry_type – "Classification", "Variable", or "Statistical unit"
@@ -170,7 +171,7 @@ def parse_classification_catalog(html_text):
 
         entries.append({
             "tvd_id":     numeric_id,
-            "key":        f"STATSCAN_{numeric_id}",  # replaced below
+            "key":        f"STATCAN_{numeric_id}",  # replaced below
             "title":      title,
             "subject":    subject,
             "entry_type": entry_type,
@@ -240,7 +241,7 @@ def _load_enum_definitions():
 
 # Available Statistics Canada classification enumerations.
 # Empty until fetch_classification_catalog() has been called at least once.
-# After the first fetch the cache at sources/sources_statscan_terms.yaml is
+# After the first fetch the cache at sources/sources_statcan_terms.yaml is
 # loaded automatically on every subsequent import.
 ENUM_DEFINITIONS = _load_enum_definitions()
 
@@ -249,17 +250,17 @@ ENUM_DEFINITIONS = _load_enum_definitions()
 # URL utilities
 # ---------------------------------------------------------------------------
 
-def statscan_fr_url(url):
+def statcan_fr_url(url):
     """Return the French-language equivalent of a StatsCan IMDB page URL.
 
     StatsCan exposes French pages by inserting ``_f`` into the CGI script name,
-    e.g. ``p3VD.pl`` → ``p3VD_f.pl``.  Works for all STATSCAN sub-pages
+    e.g. ``p3VD.pl`` → ``p3VD_f.pl``.  Works for all STATCAN sub-pages
     (getVD, getVDStruct, display-definitions, CPV detail, etc.).
     """
     return re.sub(r'(?<=/)([\w]+)(\.pl)(?=\?)', r'\1_f\2', url)
 
 
-def parse_statscan_definitions(html_text):
+def parse_statcan_definitions(html_text):
     """Parse a StatsCan 'Display definitions' page.
 
     Returns {code: definition_text} where each code is the alphanumeric identifier
@@ -291,7 +292,7 @@ def parse_statscan_definitions(html_text):
     return definitions
 
 
-def parse_statscan_structure(html_text):
+def parse_statcan_structure(html_text):
     """Parse a StatsCan 'Display structure' page.
 
     Returns an ordered list of (code, name, indent_level) tuples extracted from
@@ -334,8 +335,8 @@ def parse_statscan_structure(html_text):
 # Processing function (called from menu_manager.process_sources)
 # ---------------------------------------------------------------------------
 
-def process_statscan_source(key, source, config_file=None, locales=None):
-    """Build a LinkML enum YAML for a STATSCAN source.
+def process_statcan_source(key, source, config_file=None, locales=None):
+    """Build a LinkML enum YAML for a STATCAN source.
 
     Reads sources/{key}.zip (built by -a or -f [key]).  For each top-level
     classification code linked from the main page it:
@@ -359,7 +360,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
 
     # Prefer zip; fall back to individual HTML files for backward compat
     zip_path = f"sources/{key}.zip"
-    page_cache = _load_statscan_zip(zip_path)
+    page_cache = _load_statcan_zip(zip_path)
 
     if page_cache is not None:
         print(f"  Reading {len(page_cache)} pages from {zip_path}")
@@ -389,7 +390,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
         try:
             if page_cache is None:
                 print(f"  Fetching source-level definitions {src_def_url} ...")
-            definitions.update(parse_statscan_definitions(_html_get(src_def_url, page_cache)))
+            definitions.update(parse_statcan_definitions(_html_get(src_def_url, page_cache)))
         except Exception as e:
             print(f"  Warning: could not fetch source definitions: {e}", file=sys.stderr)
 
@@ -457,7 +458,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
             try:
                 if page_cache is None:
                     print(f"    Fetching structure {struct_url} ...")
-                struct_items = parse_statscan_structure(_html_get(struct_url, page_cache))
+                struct_items = parse_statcan_structure(_html_get(struct_url, page_cache))
                 processed = []
                 for code, title, indent in struct_items:
                     is_a = None
@@ -506,7 +507,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
             try:
                 if page_cache is None:
                     print(f"    Fetching definitions {def_url} ...")
-                definitions.update(parse_statscan_definitions(_html_get(def_url, page_cache)))
+                definitions.update(parse_statcan_definitions(_html_get(def_url, page_cache)))
             except Exception as e:
                 print(f"    Warning: definitions fetch failed: {e}", file=sys.stderr)
 
@@ -522,7 +523,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
     fr_source_html = ""
     if "fr" in (locales or ["en"]):
         if page_cache is not None:
-            fr_source_html = page_cache.get(statscan_fr_url(source_url), "")
+            fr_source_html = page_cache.get(statcan_fr_url(source_url), "")
             if not fr_source_html:
                 print(f"  Warning: French main page not in {zip_path} — skipping FR.",
                       file=sys.stderr)
@@ -542,7 +543,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
                 if page_cache is None:
                     print(f"  Fetching French source definitions {fr_src_def_url} ...")
                 fr_definitions.update(
-                    parse_statscan_definitions(_html_get(fr_src_def_url, page_cache)))
+                    parse_statcan_definitions(_html_get(fr_src_def_url, page_cache)))
             except Exception as e:
                 print(f"  Warning: could not fetch French source definitions: {e}", file=sys.stderr)
 
@@ -579,7 +580,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
                 add_permissible_value(fr_permissible_values, code, title=title)
 
         for cpv_url in cpv_urls:
-            fr_cpv_url = statscan_fr_url(cpv_url)
+            fr_cpv_url = statcan_fr_url(cpv_url)
             if page_cache is None:
                 print(f"  Fetching French CPV page {fr_cpv_url} ...")
             try:
@@ -596,7 +597,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
                 try:
                     if page_cache is None:
                         print(f"    Fetching French structure {fr_struct_url} ...")
-                    fr_struct_items = parse_statscan_structure(
+                    fr_struct_items = parse_statcan_structure(
                         _html_get(fr_struct_url, page_cache))
                     for code, title, indent in fr_struct_items:
                         add_permissible_value(fr_permissible_values, code, title=title)
@@ -638,7 +639,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
                     if page_cache is None:
                         print(f"    Fetching French definitions {fr_def_url} ...")
                     fr_definitions.update(
-                        parse_statscan_definitions(_html_get(fr_def_url, page_cache)))
+                        parse_statcan_definitions(_html_get(fr_def_url, page_cache)))
                 except Exception as e:
                     print(f"    Warning: French definitions fetch failed: {e}", file=sys.stderr)
 
@@ -672,7 +673,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
     schema = make_config_schema(
         id=source_url, name=key, title=title,
         description=description, version=source.get("version", ""),
-        prefixes={"statscan": "https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD="},
+        prefixes={"statcan": "https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD="},
         enums={key: {
             "name":               key,
             "title":              title,
@@ -692,7 +693,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
                         fr_enum["title"] = normalize_text(content_m.group(1).strip())
                         break
         schema["extensions"] = _make_locale_extensions(
-            statscan_fr_url(source_url), key, source.get("version") or "", "fr",
+            statcan_fr_url(source_url), key, source.get("version") or "", "fr",
             enums={key: fr_enum},
         )
 
@@ -707,7 +708,7 @@ def process_statscan_source(key, source, config_file=None, locales=None):
 # Zip helpers (shared by -a match function and -f fetch function)
 # ---------------------------------------------------------------------------
 
-def _load_statscan_zip(zip_path):
+def _load_statcan_zip(zip_path):
     """Load all HTML pages from a sources zip.
 
     Returns a {url: html_text} dict, or None if the zip does not exist.
@@ -736,8 +737,8 @@ def _html_get(url, cache, indent="  "):
     return fetch_html(url)
 
 
-def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
-    """Crawl all pages for a STATSCAN source and save to sources/{key}.zip.
+def crawl_statcan_pages(url, locales, index_html=None, pages=None, label=None):
+    """Fetch every page of one StatsCan IMDB classification (or variant).
 
     Starting from the main TVD page, discovers and fetches:
       - Source-level definitions page (Function=getVD … &D=1)
@@ -745,35 +746,72 @@ def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
         - Its structure sub-page (Function=getVDStruct)
         - Its definitions sub-page (Function=getVD … &D=1)
       - French equivalents of all the above (when 'fr' in locales)
-    """
-    zip_path = f"sources/{key}.zip"
-    pages = {}  # {url: html_text}
-    fetch_fr = "fr" in (locales or ["en"])
 
-    def _get(u, label=""):
+    Adds them to *pages* ({url: html_text or None}) and returns it, or returns
+    None when the main page could not be fetched.
+
+    When *label* is provided (e.g. ``"SGC (TVD 1346772)"``), prints an inline
+    progress line ``Crawling IMDB pages of <label> ... done/total`` updated in
+    place with \\r.
+    """
+    if pages is None:
+        pages = {}
+    fetch_fr = "fr" in (locales or ["en"])
+    _count = [0, None]   # [done, total]; total set after main page is known
+    _retries = []        # (url, desc) pairs that failed during the main crawl
+
+    def _progress():
+        if label is None:
+            return
+        tot = f"/{_count[1]}" if _count[1] is not None else ""
+        print(f"\r  Crawling IMDB pages of {label} ... {_count[0]}{tot}",
+              end="", flush=True)
+
+    def _get(u, desc=""):
         if u in pages:
             return pages[u]
+        h = None
         try:
             h = fetch_html(u)
             pages[u] = h
-            return h
         except Exception as e:
-            tag = f" ({label})" if label else ""
+            tag = f" ({desc})" if desc else ""
+            if label is not None:
+                print(flush=True)   # end \r line before warning
             print(f"  Warning: failed to fetch {u}{tag}: {e}", file=sys.stderr)
             pages[u] = None
-            return None
+            _retries.append((u, desc))
+        _count[0] += 1
+        _progress()
+        return h
 
     # Main page
     if index_html is not None:
         pages[url] = index_html
+        if label is not None:
+            print(f"  Crawling IMDB pages of {label} ...", end="", flush=True)
     else:
+        if label is not None:
+            print(f"  Crawling IMDB pages of {label} ...", end="", flush=True)
         index_html = _get(url, "main page")
     if not index_html:
-        print(f"  Error: could not fetch {url} — zip not saved.", file=sys.stderr)
-        return
+        if label is not None:
+            print(flush=True)
+        print(f"  Error: could not fetch {url}.", file=sys.stderr)
+        return None
+
+    # Estimate total now that the main page is available to count CPVs
+    if label is not None:
+        n_cpv = len(set(re.findall(
+            r'href=["\']([^"\']*Function=getVD[^"\']*&amp;CPV=[^"\']+)["\']',
+            index_html, re.IGNORECASE)))
+        fr = 2 if fetch_fr else 1
+        # main(already counted) + FR_main + src_def×fr + N_cpv×(cpv+struct+def)×fr
+        _count[1] = _count[0] + (fr - 1) + fr + n_cpv * 3 * fr
+        _progress()
 
     if fetch_fr:
-        _get(statscan_fr_url(url), "FR main page")
+        _get(statcan_fr_url(url), "FR main page")
 
     # Source-level definitions page
     src_def_m = re.search(
@@ -783,7 +821,7 @@ def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
         src_def_url = html.unescape(src_def_m.group(1))
         _get(src_def_url, "source definitions")
         if fetch_fr:
-            _get(statscan_fr_url(src_def_url), "FR source definitions")
+            _get(statcan_fr_url(src_def_url), "FR source definitions")
 
     # CPV pages and their sub-pages
     seen_cpv: set = set()
@@ -796,7 +834,7 @@ def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
         seen_cpv.add(cpv_url)
         cpv_html = _get(cpv_url, "CPV")
         if fetch_fr:
-            _get(statscan_fr_url(cpv_url), "FR CPV")
+            _get(statcan_fr_url(cpv_url), "FR CPV")
         if cpv_html:
             struct_m = re.search(
                 r'href=["\']([^"\']*Function=getVDStruct[^"\']*)["\']',
@@ -805,7 +843,7 @@ def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
                 struct_url = html.unescape(struct_m.group(1))
                 _get(struct_url, "structure")
                 if fetch_fr:
-                    _get(statscan_fr_url(struct_url), "FR structure")
+                    _get(statcan_fr_url(struct_url), "FR structure")
             def_m = re.search(
                 r'href=["\']([^"\']*Function=getVD[^"\']*&amp;D=1[^"\']*)["\']',
                 cpv_html, re.IGNORECASE)
@@ -813,7 +851,41 @@ def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
                 def_url = html.unescape(def_m.group(1))
                 _get(def_url, "definitions")
                 if fetch_fr:
-                    _get(statscan_fr_url(def_url), "FR definitions")
+                    _get(statcan_fr_url(def_url), "FR definitions")
+
+    if label is not None:
+        print(flush=True)   # end the \r progress line
+
+    # Retry pages that failed during the main crawl (up to 2 attempts, 3 s apart)
+    for attempt in range(1, 3):
+        pending = [(u, d) for u, d in _retries if not pages.get(u)]
+        if not pending:
+            break
+        time.sleep(3)
+        recovered = []
+        for u, desc in pending:
+            try:
+                h = fetch_html(u)
+                if h:
+                    pages[u] = h
+                    recovered.append(u)
+            except Exception:
+                pass
+        n_still = sum(1 for u, _ in pending if not pages.get(u))
+        tag = f" of {label}" if label else ""
+        print(f"  Retry {attempt}{tag}: {len(recovered)}/{len(pending)} recovered"
+              + (f", {n_still} still failing" if n_still else ""))
+
+    return pages
+
+
+def _crawl_and_save_statcan_zip(key, url, locales, index_html=None):
+    """Crawl all pages for a STATCAN source and save to sources/{key}.zip."""
+    zip_path = f"sources/{key}.zip"
+    pages = crawl_statcan_pages(url, locales, index_html=index_html)
+    if pages is None:
+        print(f"  Zip not saved.", file=sys.stderr)
+        return
 
     manifest = {}
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zf:
@@ -827,8 +899,8 @@ def _crawl_and_save_statscan_zip(key, url, locales, index_html=None):
     print(f"  Saved {ok}/{len(pages)} pages to {zip_path}")
 
 
-def fetch_statscan_source(key, source, config_file=MENU_CONFIG, locales=None):
-    """Re-download all pages for a STATSCAN source and save to sources/{key}.zip.
+def fetch_statcan_source(key, source, config_file=MENU_CONFIG, locales=None):
+    """Re-download all pages for a STATCAN source and save to sources/{key}.zip.
 
     Called by explicit -f [key].  Rebuilds the zip and updates download_date.
     """
@@ -843,14 +915,14 @@ def fetch_statscan_source(key, source, config_file=MENU_CONFIG, locales=None):
         except Exception:
             locales = ["en"]
     print(f"  Crawling all pages for '{key}' ...")
-    _crawl_and_save_statscan_zip(key, url, locales)
+    _crawl_and_save_statcan_zip(key, url, locales)
     update_source_config(key, {
         "download_date": datetime.date.today().isoformat(),
         "file_format": "zip",
     }, config_file)
 
 
-def match_statscan_catalog(url, config_file=MENU_CONFIG):
+def match_statcan_catalog(url, config_file=MENU_CONFIG):
     """Pre-download handler for the StatsCan classifications catalog search page.
 
     Detected URLs (English or French):
@@ -858,7 +930,7 @@ def match_statscan_catalog(url, config_file=MENU_CONFIG):
         https://www.statcan.gc.ca/fr/concepts/recherche?datatype=classification...
 
     Fetches (or refreshes) the catalog, prints a subject-grouped summary, and
-    caches the result to sources/sources_statscan_terms.yaml.  Does NOT add
+    caches the result to sources/sources_statcan_terms.yaml.  Does NOT add
     any entry to harvester_config.yaml — this is a discovery tool.  To add a
     classification after browsing the list, run:
         python term_harvester.py -a "{url}"
@@ -895,7 +967,7 @@ def match_statscan_catalog(url, config_file=MENU_CONFIG):
     return True
 
 
-def match_statscan(url, tmp_path, config_file=MENU_CONFIG):
+def match_statcan(url, tmp_path, config_file=MENU_CONFIG):
     """Return True if *url* is a Statistics Canada variable definition page and was handled.
 
     Matches URLs like:
@@ -963,7 +1035,7 @@ def match_statscan(url, tmp_path, config_file=MENU_CONFIG):
         if issued_m:
             version = issued_m.group(1).strip()
 
-    entry = make_source_entry(key, url, "STATSCAN", "zip",
+    entry = make_source_entry(key, url, "STATCAN", "zip",
                               title=title, description=description, version=version)
     entry["download_date"] = datetime.date.today().isoformat()
     config.setdefault("sources", {})[key] = entry
@@ -971,5 +1043,5 @@ def match_statscan(url, tmp_path, config_file=MENU_CONFIG):
     print(f"Added source '{key}' to {config_file}")
 
     locales = config.get("locales") or ["en"]
-    _crawl_and_save_statscan_zip(key, url, locales, index_html=html_text)
+    _crawl_and_save_statcan_zip(key, url, locales, index_html=html_text)
     return True

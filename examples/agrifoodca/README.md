@@ -34,7 +34,7 @@ mapping schema enum keys to JSON picklist keys:
 ```yaml
 schema_to_json:
   AgriFoodCA_AgreementScale: agreement_scale
-  STATSCAN_1313722: education_level_stats_can
+  STATCAN_1313722: education_level_stats_can
   ...
 ```
 

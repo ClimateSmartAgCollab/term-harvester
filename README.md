@@ -2,7 +2,7 @@
 
 **Authors:** Damion Dooley and Claude (Anthropic claude-sonnet-4-6)
 
-Data specifications need to draw upon established or defacto-standards for measurement and metadata variable content, including picklist choices.  There are many online sources of controlled vocabulary that can go into data specifications, ranging from ontologies to SKOS vocabularies like AGROVOC, terminology portals like BioPortal or EMBL-EBI Ontology Lookup Service, and even web pages like STATSCAN or pdf documents from USDA.  
+Data specifications need to draw upon established or defacto-standards for measurement and metadata variable content, including picklist choices.  There are many online sources of controlled vocabulary that can go into data specifications, ranging from ontologies to SKOS vocabularies like AGROVOC, terminology portals like BioPortal or EMBL-EBI Ontology Lookup Service, and even web pages like STATCAN or pdf documents from USDA.  
 
 Organizing and keeping up-to-date controlled vocabulary from all these sources is quite a challenge.  The term_harvester.py script and its library of /sources/ fetch-and-parse scripts enable retrieval of known-good vocabulary according to a configuration file for use by a particular project or more broadly, by an agency.
 
@@ -51,7 +51,7 @@ The term_harvester.py script fetches vocabulary sources, processes them into Lin
   - [OWL ontologies](#owl-ontologies)
   - [NSDB (National Soil DataBase)](#nsdb-national-soil-database)
   - [Statistics Canada](#statistics-canada)
-  - [Statistics Canada Census Dictionary tables](#statistics-canada-census-dictionary-tables-statscan_table)
+  - [Statistics Canada Census Dictionary tables](#statistics-canada-census-dictionary-tables-statcan_table)
   - [ISO 3166-2 country subdivisions](#iso-3166-2-country-subdivisions-iso_country)
   - [GeoNames and GeoWiki geopolitical vocabularies](#geonames-and-geowiki-geopolitical-vocabularies)
   - [NASIS (USDA NRCS National Soil Information System)](#nasis-usda-nrcs-national-soil-information-system)
@@ -63,6 +63,8 @@ The term_harvester.py script fetches vocabulary sources, processes them into Lin
   - [Darwin Core Simple Record (TDWG\_DWC\_Simple)](#darwin-core-simple-record-tdwg_dwc_simple)
   - [Codex Alimentarius (GSFA food additives)](#codex-alimentarius-gsfa-food-additives-codex)
   - [E Numbers (Wikidata P628)](#e-numbers-wikidata-p628-e_number)
+  - [USDA FDC Reference Terms (FoodData Central)](#usda-fdc-reference-terms-fooddata-central-usda_fdc)
+  - [Engineering ToolBox food tables](#engineering-toolbox-food-tables-engineers_toolbox-etb)
   - [CANSIS Glossary of Terms in Soil Science](#cansis-glossary-of-terms-in-soil-science-cansis_glossary)
   - [CSSC (Canadian System of Soil Classification)](#cssc-canadian-system-of-soil-classification)
 - [FreeText](#freetext)
@@ -118,7 +120,7 @@ In LinkML terms the distinction is:
 
 | Concept | LinkML construct | Term Harvester source examples |
 |---|---|---|
-| Categorical variable / picklist | `enums` → `permissible_values` | AGROVOC, ENVO, ISO 3166, NSDB, STATSCAN, GeoWiki, AgriFoodCA picklists, … |
+| Categorical variable / picklist | `enums` → `permissible_values` | AGROVOC, ENVO, ISO 3166, NSDB, STATCAN, GeoWiki, AgriFoodCA picklists, … |
 | Field / attribute definition | `slots` (with `name`, `title`, `description`, `range`) | Darwin Core Simple Record (224 slots) |
 | Closed vocabulary for a field | `enums` referenced as a slot's `range` | DWC `basisOfRecord`, `sex`, `typeStatus`, `occurrenceStatus` |
 
@@ -349,6 +351,9 @@ Check source section for details on command line configuration.
 | **Human and animal health** | |
 | [`CODEX`](#codex-alimentarius-gsfa-food-additives-codex)<br>~640 terms | FAO/WHO Codex General Standard for Food Additives listing all internationally permitted additives by food category.<br>(URL from `fao.org/gsfaonline/docs/` or `fao.org/input/download/standards/4/CXS_192`, pre-download) |
 | [`E_NUMBER`](#e-numbers-wikidata-p628-e_number)<br>~580 terms | EU/UK food additive E numbers with functional-use annotations, organised by numeric range category, sourced from Wikidata.<br>(URL matches `wikidata.org/wiki/Q207810` or Wikidata SPARQL URL containing `P628`, pre-download) |
+| [`USDA_FDC`](#usda-fdc-reference-terms-fooddata-central-usda_fdc)<br>~470 nutrients | USDA FoodData Central Foundation Foods CSV release; enumerations built from its tables, `USDA_FDC_Nutrient` (all FDC nutrients grouped under macronutrient / micronutrient / other food component), `USDA_SR_Nutrient` (the same nutrients by legacy SR nutrient number), `CDNO_Nutrient` (ChEBI/CDNO view), `USDA_Food_Category` (FDC food categories), `USDA_FDC_Derivation` (FDC's nutrient value derivation codes under their sources), `USDA_Single_Taxon_Food` (single-organism SR Legacy and Foundation foods with FoodOn mappings, from the FoodOn / USDA mapping sheet, and Engineering ToolBox bulk density, specific heat, pH and water content mappings), `USDA_Multi_Component_Food` (multi-component foods such as mayonnaise that a reference table names) and `Reference_Enumeration` (the physical variables of the reference data tables, with UCUM units); also writes Foundation Foods and SR Legacy nutrient tables, analytic and derived values apart, each with a derivation code table (`USDA_FF_Analytic_Nutrients`, `USDA_FF_Derived_Nutrients`, `USDA_FF_Derivation`, and the same for `USDA_SR`), and the USDA Nutrient Retention Factor table (`USDA_NRF`) into its zip.<br>(URL `fdc.nal.usda.gov/download-datasets`, an `fdc-datasets/FoodData_Central_foundation_food_csv_*.zip` URL, or a local copy of that zip; pre-download) |
+| [`ETB`, `ETB_BD`, `ETB_SHC_Isobaric_Food`, `ETB_SHC_Isobaric_Liquid`, `ETB_SHC_Isobaric_Solid`, `ETB_SHC_Isobaric_Water`, `ETB_DENSITY`, `ETB_PH`, `ETB_STORAGE`, `ETB_WATER`](#engineering-toolbox-food-tables-engineers_toolbox-etb)<br>3 to 398 materials per table | Engineering ToolBox tables: bulk density, specific heat of foods, liquids, solids and water, density of common products, pH, fruit and vegetable storage conditions and water content, each an enum of its materials, with the table values (metric) stored as TSVs in `sources/ETB.zip`.<br>(URL `www.engineeringtoolbox.com/` for all nine, one of the table page URLs, or a saved copy of a table page) |
+| [`FOODON_REF`](#foodon-reference-ingredients-foodon_reference_ingredient-foodon_ref)<br>~3,900 FoodOn terms | FoodOn's edit file and imports as the hub for the food reference sources: `FOODON_Reference_Food` (the FoodOn terms that USDA FDC foods and Engineering ToolBox rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn / USDA mapping sheet keyed by FoodOn term); matches every ETB row to FoodOn and keeps the curated result in an SSSOM file.<br>(URL or path ending `foodon-edit.ofn`; needs the USDA_FDC and ETB sources) |
 | [`LOINC`](#loinc-codesystems-and-valuesets)<br>varies by ValueSet | HL7 LOINC listing page covering all available clinical observation, lab test, and measurement code systems and value sets.<br>(URL from `terminology.hl7.org` with `.html` extension — listing page, not a single ValueSet/CodeSystem detail) |
 | [`LOINCCodeSystem`](#loinc-codesystems-and-valuesets)<br>varies by CodeSystem | A single HL7 LOINC clinical terminology code system in FHIR JSON format.<br>(`.json` file with `resourceType: CodeSystem`) |
 | [`LOINCValueSet`](#loinc-codesystems-and-valuesets)<br>varies by ValueSet (~1,400 typical) | A curated HL7 LOINC subset of clinical codes for a specific use case, in FHIR JSON format.<br>(`.json` file with `resourceType: ValueSet`) |
@@ -361,8 +366,9 @@ Check source section for details on command line configuration.
 | [`LOC_CLASSIFICATION`](#library-of-congress-classification-loc_classification)<br>~6,600 terms | Library of Congress subject heading hierarchy spanning all academic disciplines, useful for general topic or domain picklists.<br>(Exact URL `https://www.loc.gov/catdir/cpso/lcco/`) |
 | [OBO terms](#obo-ontology-terms-envo-go-uberon-) → `OntologyAPI`<br>varies by ontology (1,000–40,000+) | Open Biological and Biomedical Ontologies covering environments, gene functions, anatomical structures, and more.<br>(Bare CURIE `ENVO:00010483`, OBO shorthand `ENVO_00010483`, or OBO IRI `http://purl.obolibrary.org/obo/ENVO_00010483`; pre-download, routed to configured API or OLS4) |
 | [`OWL`](#owl-ontologies)<br>varies by ontology | Web Ontology Language file defining a class hierarchy with properties and formal logical relationships.<br>(URL extension `.owl`, `.ofn`, `.rdf`, `.ttl`, `.n3`; or file contains RDF/OWL content markers) |
-| [`STATSCAN`](#statistics-canada)<br>varies (~20–7,000+ per classification) | Statistics Canada classification variable with hierarchical codes from the IMDB concepts portal.<br>(URL from `statcan.gc.ca` containing `p3VD.pl` and `Function=getVD`) |
-| [`STATSCAN_TABLE`](#statistics-canada-census-dictionary-tables-statscan_table)<br>typically <100 terms | Statistics Canada Census Dictionary reference table such as province/territory abbreviations.<br>(URL from `www12.statcan.gc.ca/.../ref/dict/tab/index-eng.cfm?ID=`) |
+| [`STATCAN`](#statistics-canada)<br>varies (~20–7,000+ per classification) | Statistics Canada classification variable with hierarchical codes from the IMDB concepts portal.<br>(URL from `statcan.gc.ca` containing `p3VD.pl` and `Function=getVD`) |
+| [`STATCAN_SGC`](#statistics-canada-standard-geographical-classification-2021-statcan_sgc)<br>~5,500 SGC units; +11 NS / +78 ER units (builtin); +more for IMDB variants | Statistics Canada Standard Geographical Classification 2021 in one enum: regions, provinces and territories, census divisions and census subdivisions by `is_a`, with optional variant units (economic regions, North/South, statistical area classification, census agricultural regions) as further values that the SGC units point to with `mixins`.  ER and NS variants require no IMDB crawl; SAC, SACP, CAR do.<br>(The SGC 2021 page `statcan.gc.ca/en/subjects/standard/sgc/2021/...`, or a path to `sgc-cgt-2021-structure-eng.csv`) |
+| [`STATCAN_TABLE`](#statistics-canada-census-dictionary-tables-statcan_table)<br>typically <100 terms | Statistics Canada Census Dictionary reference table such as province/territory abbreviations.<br>(URL from `www12.statcan.gc.ca/.../ref/dict/tab/index-eng.cfm?ID=`) |
 
 ---
 
@@ -472,10 +478,120 @@ clicking on a variable name.
 
 ```bash
 python term_harvester.py -a "https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD=1368814"
-python term_harvester.py -c STATSCAN_1441857
+python term_harvester.py -c STATCAN_1441857
 ```
 
-### Statistics Canada Census Dictionary tables (STATSCAN_TABLE)
+### Statistics Canada Standard Geographical Classification 2021 (STATCAN_SGC)
+
+The `source_statcan_sgc.py` module (content type and key `STATCAN_SGC`)
+builds one enum, `STATCAN_SGC`, from the
+[SGC 2021](https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/index) and
+up to five variants that group the same census subdivisions (CSDs) in other
+ways.
+
+**Base SGC only (default) — just the four CSVs, completes in seconds:**
+
+```bash
+python term_harvester.py -a STATCAN_SGC   # shorthand alias
+# equivalent to the full URL:
+python term_harvester.py -a https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/index
+# or, with the CSVs already saved from that page:
+python term_harvester.py -a sources/sgc-cgt-2021-structure-eng.csv
+# -a downloads the CSVs and sets variants: [] in harvester_config.yaml
+python term_harvester.py -f STATCAN_SGC   # re-download CSVs if needed
+python term_harvester.py -c STATCAN_SGC   # build sources/STATCAN_SGC.yaml
+```
+
+**Add a variant with a single `-a` command — the recommended approach:**
+
+```bash
+# Builtin variants (NS, ER): no extra download; just adds to config and reprocesses.
+python term_harvester.py -a STATCAN_SGC_NS
+python term_harvester.py -a STATCAN_SGC_ER
+
+# IMDB variants (SAC, SACP, CAR): fetches only that variant's IMDB pages into the
+# existing zip (preserving anything previously crawled), then reprocesses.
+python term_harvester.py -a STATCAN_SGC_SAC
+python term_harvester.py -a STATCAN_SGC_SACP
+python term_harvester.py -a STATCAN_SGC_CAR
+
+# If STATCAN_SGC does not yet exist, the base SGC is created automatically first.
+# Variants accumulate: running -a STATCAN_SGC_NS then -a STATCAN_SGC_ER adds both.
+```
+
+**Manual alternative — edit config directly, then fetch/process:**
+
+```bash
+# Edit harvester_config.yaml: change  variants: []  to e.g.  variants: [NS, ER]
+python term_harvester.py -c STATCAN_SGC          # builtin variants: no re-fetch needed
+
+# Edit harvester_config.yaml: add SAC, SACP, or CAR to variants
+python term_harvester.py -f STATCAN_SGC          # crawls ~25–50 IMDB pages per new IMDB variant
+python term_harvester.py -c STATCAN_SGC
+```
+
+**is_a** is the SGC itself, where every unit has one parent and the code holds
+it: geographical region (`1`) > province or territory (`10`) > census
+division (`1001`) > census subdivision (`1001101`).
+
+**Variant units** are further values of the same enum, keyed with a prefix
+because their codes repeat SGC codes.  Two variants are **builtin** (hardcoded
+lookup tables, no IMDB crawl); three require **IMDB** pages in the zip:
+
+| Variant (IMDB TVD) | Values | Their is_a | Source |
+|---|---|---|---|
+| North and South (1372103) | `NS_N`, `NS_S`, `NS_T`, `NS_PN`, `NS_10N`–`NS_59N` (11 total) | `NS_N` or `NS_PN` | builtin |
+| Economic regions (1368923) | `ER_1010-ER`, `ER_1020-ER`, ... (78 total) | province | builtin |
+| Statistical area classification (1348193) | `SAC_A`, `SAC_505`, ... | their SAC parent | IMDB |
+| Statistical area classification by province and territory (1348372) | `SACP_...` | province, then their SACP parent | IMDB |
+| Agricultural regions (1368814) | `CAR_...`, `CCS_4701001`, ... | CAR: province; CCS: census division | IMDB |
+
+**mixins** place the SGC units in the variant units.  A mixin goes on the
+highest unit that lies wholly inside the variant unit: a census division
+whose every CSD is in one economic region gets `mixins: [ER_...]`; where a
+variant splits a division (Saskatchewan's agricultural regions are built from
+CCSs; Halton CD is split between two ERs at the CSD level), the mixin goes on
+the CCSs or CSDs instead.  So each mixin means "part of", each CSD reaches
+all its variant units through `is_a` and `mixins`, and mixins already implied
+by another parent are left out.  LinkML mixins on a permissible value name
+values of the same enum, which is why this is one enum.
+
+`-f` writes `sources/STATCAN_SGC.zip`: `sgc-cgt-2021-structure-eng.csv` and
+`sgc-cgt-2021-element-eng.csv` (downloaded, or local copies named by
+`reachable_from.structure_file` / `element_file` or found in `sources/`), plus
+French copies when `fr` is in `locales`.  IMDB pages (main page, each top
+category, its structure and definitions pages) are only crawled for IMDB
+variants listed in `variants`; builtin variants (NS, ER) and an absent `variants`
+key never trigger an IMDB crawl.  The base SGC IMDB pages are crawled only as
+a fallback when the structure CSV is absent.  `-c` reads only the zip.  CSDs
+list the place names inside them (the element CSV) in `comments`;
+`place_names: false` leaves them out.  The SGC CSVs are Windows-1252, not
+UTF-8; both encodings are read.
+
+**Duplicate titles** are automatically disambiguated during `-c` with a
+parenthetical province abbreviation (e.g. `"Aberdeen (NB)"` vs
+`"Aberdeen (SK)"`).  When a province qualifier alone is not enough (e.g. two
+CSDs with the same name in the same CD) the qualifier is extended to include
+the census-division name, the level type (`CSD`, `CCS`, `ER`, …), or as a last
+resort the SGC code itself (`"Murray Harbour (1101002)"`).
+
+```yaml
+  STATCAN_SGC:
+    title: Statistics Canada Standard Geographical Classification (SGC) 2021
+    name: STATCAN_SGC
+    content_type: STATCAN_SGC
+    reachable_from:
+      source_ontology: https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/index
+    variants: []           # default: base SGC only; add NS/ER (builtin) or SAC/SACP/CAR (IMDB)
+    place_names: true
+```
+
+`variants` may be a mapping that corrects a variant's `tvd` or `levels` (from
+the top: `region`, `province`, `division`, `subdivision` for SGC levels, any
+other name as that level's value prefix), e.g.
+`variants: {ER: {levels: [region, province, ER, division, subdivision]}}`.
+
+### Statistics Canada Census Dictionary tables (STATCAN_TABLE)
 
 Census Dictionary reference tables from Statistics Canada's 2021 Census (and
 other years), e.g. province/territory abbreviation tables.
@@ -483,11 +599,11 @@ other years), e.g. province/territory abbreviation tables.
 ```bash
 # Table 1.8 — Abbreviations and codes for provinces and territories
 python term_harvester.py -a "https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/tab/index-eng.cfm?ID=T1_8"
-python term_harvester.py -c STATSCAN_TABLE_T1_8
+python term_harvester.py -c STATCAN_TABLE_T1_8
 python term_harvester.py -b
 ```
 
-The source key is `STATSCAN_TABLE_{ID}` (e.g. `STATSCAN_TABLE_T1_8`).  The
+The source key is `STATCAN_TABLE_{ID}` (e.g. `STATCAN_TABLE_T1_8`).  The
 enum key and title are derived from the first column header of the table (the
 row-stub label, e.g. `ProvinceTerritory` / `Province/Territory`).  The alpha
 code column (header containing "alpha") is used as the permissible value key;
@@ -1388,6 +1504,788 @@ The source key is always `E_NUMBER`.  Results are cached in
 
 ---
 
+### USDA FDC Reference Terms (FoodData Central) (USDA_FDC)
+
+Builds enumerations from the tables of the USDA FoodData Central (FDC)
+Foundation Foods CSV release, rather than extracting text from a PDF.  The
+release zip is kept unmodified as `sources/USDA_FDC_Reference_Terms.zip`, and
+`-c` reads the FDC tables straight out of it.  The config entry's `enums` list
+names which enumerations to build; `USDA_FDC_Nutrient` is the first.
+[`sources/README_USDA_FDC_Reference_Terms.md`](sources/README_USDA_FDC_Reference_Terms.md)
+documents the generated YAML and lists its cross-mappings for review.
+
+```bash
+# Newest Foundation Foods CSV release linked from the FDC download page
+python term_harvester.py -a https://fdc.nal.usda.gov/download-datasets
+
+# A specific release
+python term_harvester.py -a https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip
+
+# A zip already downloaded by hand
+python term_harvester.py -a ~/Downloads/FoodData_Central_foundation_food_csv_2026-10-29.zip
+
+python term_harvester.py -b
+```
+
+The source key is always `USDA_FDC_Reference_Terms`, and `version` is the
+release date in the zip name.
+
+**`USDA_FDC_Nutrient`** (`enum_uri: CHEBI:33284`, nutrient) holds every row of the FDC
+`nutrient` table (`nutrient.csv`: `id`, `name`, `unit_name`, `nutrient_nbr`,
+`rank`), apart from FDC's own group-header rows, in a three-level tree: branch,
+group, nutrient.  Groups and nutrients are listed alphabetically under their
+parent.
+
+| Branch | `meaning` | Groups (`meaning`) |
+|---|---|---|
+| `macronutrient` | `CHEBI:33937` | amino acid (`CHEBI:33709`), carbohydrate (`CHEBI:16646`), lipid (`CHEBI:18059`), protein (`CHEBI:36080`) |
+| `micronutrient` | `CHEBI:27027` | mineral (`CHEBI:167164`), vitamin (`CHEBI:33229`) |
+| `other food component` | `CHEBI:78295` | carotenoid (`CHEBI:23044`), composition measure, flavonoid (`CHEBI:47916`), organic acid (`CHEBI:64709`), other bioactive compound, other compound, other element |
+
+Each nutrient's key is its FDC nutrient id (e.g. `1222`), its `title` is the
+FDC nutrient name (`Alanine`), its `is_a` is its group, its `exact_mappings`
+gives the legacy SR nutrient number as a `USDA_SR_Nutrient` CURIE, and its `unit`
+gives FDC's unit as a [UCUM](https://units-of-measurement.org/) code.  FDC
+publishes no IRIs for nutrients, so no `meaning` is set on them.
+
+```yaml
+      '1222':
+        title: Alanine
+        is_a: amino acid
+        exact_mappings:
+          - USDA_SR_Nutrient:513
+        unit:
+          ucum_code: g
+```
+
+USDA publishes no IRIs for SR nutrient numbers either, so the `USDA_SR_Nutrient`
+prefix expands to
+`https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` by
+default, and the `USDA_FDC_Nutrient` prefix used by the reverse mapping (below) to
+`https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/`; set
+`prefix_dict: {USDA_SR_Nutrient: ..., USDA_FDC_Nutrient: ...}` in the config entry to
+use other namespaces.
+
+FDC units map to UCUM as follows; units that FDC qualifies with an equivalence
+basis use a UCUM annotation in braces, which UCUM computes as the base unit.
+`ucum_codes: {MCG_RE: ug}` in the config entry overrides any of them.
+
+| FDC `unit_name` | `ucum_code` | `descriptive_name` |
+|---|---|---|
+| `G`, `MG`, `UG` | `g`, `mg`, `ug` | |
+| `KCAL`, `kJ` | `kcal`, `kJ` | |
+| `IU` | `[IU]` | international unit |
+| `MCG_RE` | `ug{RE}` | microgram retinol equivalent |
+| `MG_ATE` | `mg{ATE}` | milligram alpha-tocopherol equivalent |
+| `MG_GAE` | `mg{GAE}` | milligram gallic acid equivalent |
+| `UMOL_TE` | `umol{TE}` | micromole Trolox equivalent |
+| `PH` | `[pH]` | pH |
+| `SP_GR` | `1` | specific gravity (dimensionless) |  Rows that
+FDC marks "DO NOT USE" get `status: obsolete`.  `nutrient_nbr` is the legacy SR
+nutrient number; it is not an E-number.
+
+The FDC table has no macro/micro flag, so `classify_nutrient()` places each
+nutrient by name:
+
+- **macronutrient:** protein and amino acids; total lipid, fatty acids (SFA,
+  MUFA, PUFA, TFA, "Fatty acids, ..."), cholesterol and phytosterols;
+  carbohydrate, sugars, starch, fibre, sugar alcohols, inositol and
+  oligosaccharides.
+- **micronutrient:** minerals named `<Element>, <symbol>` with a nutritional
+  role (Ca, Fe, Mg, P, K, Na, Zn, Cu, Mn, Se, I, F, Mo, Cr, Co, B, Ni, S, Cl),
+  salt and heme/non-heme iron; vitamins and vitamers, folate and choline forms,
+  and provitamin A carotenoids.
+- **other food component:** composition measures (water, energy, ash,
+  nitrogen, solids, ORAC, total phenolics); organic acids; flavonoids;
+  carotenoids without vitamin A activity (lutein, zeaxanthin, lycopene, ...);
+  other bioactives (caffeine, betaine, taurine, phenolic acids, ...); other
+  elements (Pb, Cd, As, Hg, V, Si, ...); and a few other compounds.
+
+Every nutrient, its branch, group and the rule that placed it are written to
+`sources/USDA_FDC_Reference_Terms_nutrient_classification.tsv` for review.
+Config options adjust the result:
+
+```yaml
+  USDA_FDC_Reference_Terms:
+    enums: [USDA_FDC_Nutrient, USDA_SR_Nutrient, CDNO_Nutrient, USDA_Food_Category,
+            USDA_FDC_Derivation, USDA_Single_Taxon_Food, USDA_Multi_Component_Food,
+            Reference_Enumeration]
+    slots: all                    # a menu slot per enum, gathered into SlotLibrary
+    branches: [macronutrient, micronutrient]   # leave out "other food component"
+    nutrient_classes:           # overrides, by FDC nutrient id or exact name
+      lipid: [1253]             # group key; Cholesterol
+      vitamin: ['Lutein + zeaxanthin']
+      omit: ['Lead, Pb']
+```
+
+`-a` sets `slots: all` on the entry, so `-c` adds one single-valued menu slot
+per enum to `sources/USDA_FDC_Reference_Terms.yaml` (`usda_fdc_nutrient`,
+`usda_sr_nutrient`, `cdno_nutrient`, `usda_food_category`, `usda_single_taxon`, each with its enum
+as `range`) plus a `USDAFDCReferenceTerms` class (title "USDA FDC
+Reference Terms", or `class_title`) listing them, and `-b` gathers the slots into
+the demo `SlotLibrary` class of `schema.yaml`.  Remove the line to get the
+enumerations alone.
+
+**`USDA_SR_Nutrient`** (`enum_uri: CHEBI:33284`) lists the same nutrients by
+their legacy USDA Standard Reference (SR) nutrient number, the `nutrient_nbr`
+column.  Each key is the number (e.g. `203`), its `title` is the FDC nutrient
+name, its `exact_mappings` give the FDC nutrient id as a `USDA_FDC_Nutrient` CURIE
+(`USDA_FDC_Nutrient:1003` on SR number `203`), and its `unit` the UCUM code
+as above.  Values are in
+numeric order with no hierarchy.  FDC's group-header rows and the newer FDC
+nutrients that have no SR number are left out.
+
+**`CDNO_Nutrient`** (`enum_uri: CHEBI:33284`) is an ontology view of the same
+nutrients, built with the [Compositional Dietary Nutrition Ontology](https://github.com/CompositionalDietaryNutritionOntology/cdno)
+(CDNO).  `-a` and `-f` also download CDNO's `cdno.owl` (from `cdno_url`) to
+`sources/USDA_FDC_Reference_Terms_cdno.owl`; it is read with the standard
+library, so no OWL package is needed.  Each value is a ChEBI chemical, or a
+CDNO component class where CDNO has no ChEBI term:
+
+```yaml
+      CHEBI_15756:
+        title: hexadecanoic acid
+        description: A straight-chain, sixteen-carbon, saturated long-chain fatty acid.
+        is_a: CHEBI_18059
+        meaning: CHEBI:15756
+        related_mappings:
+          - CDNO:0200076
+        exact_mappings:
+          - USDA_FDC_Nutrient:1265
+```
+
+`related_mappings` holds the CDNO "concentration of ... in material entity"
+term, and `exact_mappings` the FDC nutrient(s) mapped to the chemical, as
+`USDA_FDC_Nutrient` CURIEs.  Branches and
+groups are those of `USDA_FDC_Nutrient`, keyed by their ChEBI codes.  An FDC
+nutrient is linked to CDNO by, in order: CDNO's own `USDA_fdc_id` cross-references
+(after the repair rules below; where there are several, the lowest CDNO id with
+a ChEBI chemical, with two hand-picked exceptions); a built-in crosswalk for individual fatty acids, which
+CDNO does not cross-reference; and an exact match of the FDC name to a chemical's
+label.  Close matches are of two kinds: an FDC fatty acid isomer group that is
+broader than the chemical (`MUFA 18:1 c` for oleic acid), and an FDC fraction
+that is narrower (`Vitamin C, added` for vitamin C).  `close_match` says where
+they go: `split` (the default: `broad_mappings` and `narrow_mappings`), `close`
+(`close_mappings`), `exact` (`exact_mappings`) or `comments` (listed as "close
+match").  FDC nutrients with no CDNO match are left out; every
+nutrient and its match are listed in
+`sources/USDA_FDC_Reference_Terms_cdno_mapping.tsv`.  `cdno_map` overrides a
+match:
+
+```yaml
+    cdno_map:
+      1087: CDNO:0200544        # Calcium -> dietary calcium (CDNO component class)
+      1270: omit                # leave PUFA 18:3 out
+```
+
+Some of CDNO's own `USDA_fdc_id` cross-references are wrong.  Repair rules in
+`source_usda_fdc.py` (`_CDNO_XREF_REPAIRS`) block them as soon as `cdno.owl` is
+parsed, before any matching, so they never reach the source YAML; the FDC
+nutrient then falls through to the crosswalk or a label match, or stays
+unmatched.  Two rules ship with the module: FDC 1048 Ursolic acid off
+`CDNO:0200438` (tartaric acid), after which it matches ursolic acid by label,
+and FDC 1216 Cystine off `CDNO:0200051` (cysteine), after which it has no CDNO
+match.  `-c` prints each blocked xref, notes a rule that no longer applies
+(fixed in CDNO), and lists blocked terms in the mapping TSV's
+`blocked_cdno_xrefs` column.  `cdno_xref_repairs` in the config entry adds
+rules of the same shape:
+
+```yaml
+    cdno_xref_repairs:
+      - fdc_id: 1048
+        cdno: CDNO:0200438
+        action: block
+        reason: Ursolic acid is not tartaric acid
+```
+
+**`USDA_Food_Category`** lists the rows of FDC's food category table
+(`food_category.csv`: id, code, description).  Each key is the 4-digit FDC
+food category code (e.g. `0100`, the legacy SR food group code) and its
+`title` the category name ("Dairy and Egg Products").  A row with no code is
+keyed by its numeric id, with a warning.  Values are in code order with no
+hierarchy.  The enum
+has no `enum_uri` unless the config entry sets `food_category_uri`.  If the zip
+has no `food_category.csv`, the enum is skipped with a warning.
+
+```yaml
+      '0100':
+        title: Dairy and Egg Products
+```
+
+**`USDA_FDC_Derivation`** lists FDC's ways of obtaining a nutrient value,
+the cells of the derivation data tables.  It reads `food_nutrient_derivation.csv`
+(id, code, description, source) and `food_nutrient_source.csv` (id, code,
+description) from this zip or, since the Foundation Foods release has neither,
+from the SR Legacy zip in `nutrient_value_zips`.  Each source is a top value
+keyed by its code (`1` "Analytical or derived from analytical", `4`
+"Calculated or imputed", and eight more), and each derivation is keyed by its
+code with `is_a` its source (`A` "Analytical", `AS` "Summed" and `PAK` under
+`1`; `NC` "Calculated" and `BFFN` under `4`): 10 sources and 64 derivations.
+
+```yaml
+      '1':
+        title: Analytical or derived from analytical
+      A:
+        title: Analytical
+        is_a: '1'
+```
+
+**`USDA_Single_Taxon_Food`** (title "USDA Single Taxon Food") lists the USDA SR Legacy
+and Foundation Foods items that are made from a single organism, with their
+FoodOn terms.  It comes from the Complete Mappings tab of the FoodOn / USDA
+mapping sheet
+([Google Sheet](https://docs.google.com/spreadsheets/d/1K3kwFqRYzQxJHssfdq7vTPOlq3TphnnENieJrseU27U)),
+not from the FDC zip.  `-a` and `-f` save that tab as
+`sources/USDA_FDC_Reference_Terms_single_taxon.csv`; set `single_taxon_url` to
+a local CSV or TSV export of the tab to use that instead.
+
+Each food's key is its `ndb_id` (the NDB number, e.g. `1138`) and its
+`title` the curated `object_label` (which corrects some USDA names).  Foods are
+grouped with `is_a` under their USDA food category, the sheet's
+`object_category`.  Those names are the FDC food category names, matched
+without regard to case, so each category value is keyed by its FDC category
+code and title as in `USDA_Food_Category`, with `exact_mappings` to that value
+(`USDA_Food_Category:1300`).  A name that is not an FDC category is kept as its
+own value, keyed by the name, with a warning.  The single taxon level goes on
+each food as the annotation `single_taxon`.  The sheet's `single taxon` column
+is a 0 to 7 scale, described at the top of its Stats tab:
+
+| Level | Title | Meaning |
+|---|---|---|
+| 0 | Multi-taxon | Left out of this enum |
+| 1 | Single taxon / varietal / cultivar, raw | Includes organism parts (possibly chilled) |
+| 2 | Single taxon & dried / frozen / blanched + frozen | Material preserved without fermentation or preservatives; gross mechanical operations like chopping |
+| 3 | Single taxon & slight processing | Simple extraction and processing of body fluids: milk without added ingredients and additives, light pasteurization of milk, eggs, blood |
+| 4 | Essentially single taxon & some processing | More significant physical transformations, and additives: milled, mashed, cooked, boiled, drained, ground beef, milk with additives, fortifications |
+| 5 | Essentially single taxon & more processing | Further transformation or secondary derivatives like syrup: canned, material in heavy syrup |
+| 6 | Fermented | Material subject to microorganism activity |
+| 7 | Organism extract | Extracts no longer representative of organism part material: oil, juice, refined product |
+| ? | Uncertain | Left out of this enum |
+
+The sheet's FoodOn term (`subject:id`, labelled `subject_label`) goes in one
+of the food's mapping lists.  The sheet reads in SSSOM direction, FoodOn term
+first, so its `match_type` is turned around for the USDA food:
+
+| Sheet `match_type` | Mapping on the USDA food |
+|---|---|
+| `skos:exactMatch` | `exact_mappings` |
+| `skos:broadMatch` (the USDA food is broader) | `narrow_mappings` |
+| `skos:narrowMatch` (the USDA food is narrower) | `broad_mappings` |
+| `skos:relatedMatch` | `related_mappings` |
+| `skos:closeMatch` or blank | re-judged, see below |
+
+A `closeMatch` or blank row is re-judged by comparing the words of the two
+labels, after dropping preparation notes in the USDA name ("(includes ...)"),
+a few synonyms (dehydrated = dried, skim = nonfat, pig = pork), country of
+origin parts of the USDA name ("New Zealand", "Australian", "imported"; but
+not "New Zealand spinach", which is a plant) and words that
+FoodOn labels add for the part or kind of material (food, product, leaf,
+fruit, ...).  If every FoodOn word is in the USDA name and the USDA name adds
+words, the FoodOn term is broader (`broad_mappings`).  If the USDA name's words
+are all in the FoodOn label, or the USDA name gives alternatives ("chops or
+roasts", "crookneck and straightneck") and the FoodOn label names one, the
+FoodOn term is narrower (`narrow_mappings`).  If the labels have the same
+words, it is an exact match (`exact_mappings`), unless several of the food's
+FoodOn terms match that way, in which case they stay in `close_mappings`
+for a repair rule to settle.  Otherwise, when each
+label has words the other lacks, it stays in `close_mappings` (ambiguous).
+
+Beef cut names are compared by the names of the USDA Institutional Meat
+Purchase Specifications (IMPS) 100 series (USDA AMS, draft 2020:
+https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf),
+which FoodOn follows for its beef cuts.  Older USDA SR names add the IMPS
+name before the words are compared (`_ST_CUT_PHRASES`):
+
+| USDA name | Compared as | IMPS item |
+|---|---|---|
+| top loin | strip loin | 175, 180 Strip Loin |
+| rib eye, "rib, eye" | ribeye | 112 Ribeye Roll |
+| tip round, round tip, knuckle | sirloin tip | 167 Sirloin Tip (Knuckle) |
+| clod | shoulder | 114 Shoulder (Clod) |
+| shoulder tender | shoulder petite tender | 114F Shoulder, Tender |
+| gooseneck | bottom round | 170 Bottom (Gooseneck) |
+| flat iron | top blade | 114D Top Blade |
+| hanger | hanging tender | 140 Hanging Tender |
+| mock tender | chuck tender | 116B Chuck Tender |
+| cube roll (New Zealand, Australian) | ribeye roll | 112 Ribeye Roll |
+
+Spelling variants are joined too (striploin, shortribs, crosscuts).  Some
+IMPS names are left out because they would claim a match the guide does not
+make: an "under blade steak" is not always the Denver cut (IMPS 116G, the
+centre cut), and a "top sirloin cap" is FoodOn's culotte only by common use.
+
+Foods from the American Indian/Alaska Native Foods category, or with a
+regional note in their USDA name ("(Navajo)", "(Southwest)", "(Shoshone
+Bannock)"), are never an exact match: FoodOn does not mark its classes as
+such foods, and their varieties and growing practices can set their nutrient
+profile apart.  An exact match there, given or judged, becomes
+`broad_mappings`.
+
+Repair rules in `source_usda_fdc.py` (`_SINGLE_TAXON_REPAIRS`) then fix
+mappings the sheet gets wrong.  Each rule names an NDB number and a FoodOn
+term and either blocks it or sets the list it goes in.  The rules shipped
+map the USDA celery foods, which are celery stalk, to celery stalk only,
+and "Taro, raw" and "Taro, cooked, without salt" to taro root only (USDA has
+separate taro leaf and taro shoot foods).
+`single_taxon_repairs` in the config entry adds rules of the same shape:
+
+```yaml
+    single_taxon_repairs:
+      - ndb_id: 11143
+        foodon: FOODON:03311166
+        action: block
+        reason: USDA celery is the stalk
+      - ndb_id: 11143
+        foodon: FOODON:03301727
+        action: set
+        slot: exact_mappings
+        label: celery stalk (raw)
+```
+
+```yaml
+      '0100':
+        title: Dairy and Egg Products
+        exact_mappings:
+          - USDA_Food_Category:0100
+      '1138':
+        title: Egg, duck, whole, fresh, raw
+        is_a: '0100'
+        broad_mappings:
+          - FOODON:02020117
+        annotations:
+          single_taxon: 1
+```
+
+Match types are read loosely (`skos: closeMatch`, `skos:BroadMatch` and the
+`skos:exatMatch` typo count as the SKOS predicate).  A row whose `subject:id`
+is "New FoodOn ID" has no FoodOn term yet; the food keeps its proposed FoodOn
+label in `comments` ("Awaiting a new FoodOn term: piece of european anchovy
+(raw)").  A few rows give an ENVO, UBERON or ChEBI id instead; those are left
+out.  Every mapping, with its sheet `match_type`, the list it went to and the
+reason, is written to
+`sources/USDA_FDC_Reference_Terms_single_taxon_mapping.tsv` for review.  A
+food listed twice in the sheet keeps its first row.  When the second row names a
+different food (a Foundation Foods sample filed under an SR Legacy NDB number,
+such as 1129), its FoodOn term is left out too, since it describes that other food.  The enum has no
+`enum_uri` unless the config entry sets `single_taxon_uri`.  `-c` adds the
+`FOODON` and `USDA_Food_Category` prefixes to the source and schema. 
+
+**Engineering ToolBox (ETB) tables.**  Foods that match a material in one
+of the four Engineering ToolBox food tables of the
+[Engineers_Toolbox source](#engineering-toolbox-food-tables-engineers_toolbox-etb)
+carry it as a CURIE under that table's prefix: `ETB_BD:grain_barley` for "Grain,
+Barley" in the bulk density table (the tables have no ids, so the local id is
+the material name in lower case with other characters turned into `_`; the
+prefix expands to the page URL plus `#`).  Each table has its own prefix
+because the same material name is a different row in each table.  The matches
+were checked by hand and are listed in `_ETB_MAPPINGS` (bulk density) and
+`_ETB_SHC_MAPPINGS`, `_ETB_PH_MAPPINGS` and `_ETB_WATER_MAPPINGS`:
+
+| Prefix | Table | Materials | Mapped | Exact (foods) |
+|---|---|---|---|---|
+| `ETB_BD` | [bulk density](https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html) (kg/m3) | 48 | 26 | 25 (20) |
+| `ETB_SHC_Isobaric_Food` | [specific heat](https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html) above and below freezing (kJ/(kg K)) | 232 | 165 | 141 (135) |
+| `ETB_PH` | [pH](https://www.engineeringtoolbox.com/food-ph-d_403.html) (approximate) | 109 | 78 | 59 (59) |
+| `ETB_WATER` | [water content](https://www.engineeringtoolbox.com/water-content-d_131.html) before and after drying (%) | 54 | 33 | 31 (31) |
+
+`exact_mappings` name the same food in the same state (where two ETB rows name
+the same material, such as "Oats" and "Grain, Oats", both map);
+`close_mappings` a near match that should not lend its values (another
+variety, a canned or cooked form, a related animal: ETB "Grapes" is close to
+USDA's European type grapes); `broad_mappings` an ETB material broader than
+the USDA food (ETB "Pike" for northern pike); `narrow_mappings` one narrower
+(ETB "Pears, Bartlet" for USDA's generic raw pears).  The unmatched materials
+of each table, and why (coffee beans, spent grain, rough rice, generic wheat
+and others have no USDA food of the same kind and state), are in a comment
+above its list.  A config entry's `etb_mappings` (`[material, ndb, slot]`
+rows, with a fourth field, the prefix, for a table other than `ETB_BD`) adds
+to the lists.
+
+```yaml
+      '20004':
+        title: Barley, hulled
+        is_a: '2000'
+        exact_mappings:
+          - FOODON:00004263
+          - ETB_BD:barley
+          - ETB_BD:grain_barley
+```
+
+**`USDA_Multi_Component_Food`** (title "USDA Multi-Component Food") holds
+multi-component foods (single taxon 0 in the sheet) that an Engineering
+ToolBox table names: the ETB tables' mayonnaise, light mayonnaise, shredded coconut, eel,
+dill, sweet and sour pickles, catsup, white bread, buttermilk, frankfurter,
+salted dry-roasted peanuts and soy sauce.  Every single taxon 0 food that an ETB
+list names joins the enum.
+They are keyed and grouped by food category like `USDA_Single_Taxon_Food`.  Where the
+sheet gives no FoodOn term, `_MULTI_COMPONENT_FOODS` gives one, found by
+searching FoodOn on OLS (for example mayonnaise (FOODON:03301440, exact), mayonnaise
+(reduced calorie, reduced fat) (FOODON:03311842, close for "light") and, for
+the sweetened shredded coconut, the broader coconut (sweetened, dried) and
+coconut (shredded)).  A config entry's `multi_component_foods` adds foods.
+
+```yaml
+      '4025':
+        title: Salad dressing, mayonnaise, regular
+        is_a: '0400'
+        exact_mappings:
+          - FOODON:03301440
+          - ETB_BD:mayonnaise
+        annotations:
+          single_taxon: 0
+```
+
+The same foods keyed by FoodOn term, `FOODON_FDC_Map`, are built by the
+[FoodOn reference ingredients source](#foodon-reference-ingredients-foodon_reference_ingredient-foodon_ref)
+(`FOODON_Reference_Ingredient`), which reads this source's foods.
+
+**`Reference_Enumeration`** (title "Reference Enumeration") lists the physical
+variables that the reference data tables give values in, each with its unit as
+a UCUM code and, where OLS gave one, an ontology term in `meaning`.  Variables
+of one kind sit under a group value (`is_a`).
+
+| Group | Variable | Unit | Ontology id | Filled from |
+|---|---|---|---|---|
+| specific heat capacity (AGROVOC:c_7282) | at ambient room temperature | `kJ/(kg.K)` | | ETB value above freezing |
+| | just below freezing | `kJ/(kg.K)` | | ETB value below freezing |
+| | at boiling point | `kJ/(kg.K)` | | no source yet |
+| | bulk density | `kg/m3` | NCIT:C134260 (Powder Bulk Density) | ETB bulk density |
+| | pH | `[pH]` | NCIT:C45997 | ETB pH |
+| water content (AGROVOC:c_4886) | before drying | `%` | | ETB water content |
+| | after drying | `%` | | ETB water content |
+| | true nutrient retention factor | `%` | FOODON:00003843 | USDA Nutrient Retention Factor table (`USDA_NRF`) |
+
+No OBO ontology on OLS has a specific heat capacity class (NCIT has only its
+unit), so the group takes AGROVOC's "specific heat".  `-c` adds the `AGROVOC`
+and `NCIT` prefixes.
+
+```yaml
+      specific_heat_capacity_ambient:
+        title: specific heat capacity at ambient room temperature
+        is_a: specific_heat_capacity
+        description: Specific heat capacity of the food at room temperature. Filled
+          from the ETB table's value above freezing, which names no temperature.
+        unit:
+          ucum_code: kJ/(kg.K)
+```
+
+**Data tables.**  `-c` also writes these TSVs into `sources/USDA_FDC_Reference_Terms.zip`
+when their inputs are at hand; the config's `data_tables:` list picks some
+(default: all seven).
+
+| Table | Rows | Columns | Read from |
+|---|---|---|---|
+| `USDA_FF_Analytic_Nutrients.tsv` | Foundation Foods foods, one per NDB number | one per nutrient, its mean amount per 100 g where that value is analytic | this zip (or a Foundation Foods CSV zip in `nutrient_value_zips`) |
+| `USDA_FF_Derived_Nutrients.tsv` | the same | the same, the values that are not analytic | the same |
+| `USDA_FF_Derivation.tsv` | the same | the same, the `USDA_FDC_Derivation` code of each value | the same, with the codes from the SR Legacy zip |
+| `USDA_SR_Analytic_Nutrients.tsv` | SR Legacy foods that `USDA_Single_Taxon_Food` gives a FoodOn term | one per nutrient, its amount per 100 g where that value is analytic | the SR Legacy CSV download, listed in `nutrient_value_zips` |
+| `USDA_SR_Derived_Nutrients.tsv` | the same | the same, the values that are not analytic | the same |
+| `USDA_SR_Derivation.tsv` | the same | the same, the `USDA_FDC_Derivation` code of each value | the same |
+| `USDA_NRF.tsv` (USDA Nutrient Retention Factors) | retention codes (a food and cooking method), with the FDC food category | one per nutrient, true retention % | `retn06.txt` in this zip, or `retention_factors_file` |
+
+All seven sit in `sources/USDA_FDC_Reference_Terms.zip`, beside the FDC
+files and `food_category.csv` they are built from.  The food category column
+holds the FDC food category code (`0100`), the key of its `USDA_Food_Category`
+value.  The nutrient and derivation tables have four header rows: the
+column's group (`food`, or the nutrient's group in `USDA_FDC_Nutrient`), its
+title (`rdfs:label` over the description), its ontology id (the nutrient's
+ChEBI `meaning` where it has one, else its `USDA_FDC_Nutrient` CURIE), and
+its UCUM unit (`mg/(100.g)`; empty in a derivation table).  `USDA_NRF` has
+no group row, so three: a title with `%` and the FDC nutrient id
+(`Calcium, Ca %, ID:1087`), the ontology id and the unit (`%`).  Nutrient
+columns follow `USDA_FDC_Nutrient` order, and food rows are sorted by food
+category then description.  A Foundation Foods value is the mean FDC gives for the food,
+over the samples `input_food.csv` lists for it.
+
+The three tables of a database have the same rows and columns, and each value
+is in exactly one of the two nutrient tables.  Its `derivation_id` in
+`food_nutrient.csv` gives its `USDA_FDC_Derivation` code, which the
+derivation table shows, and that code's source decides the table: sources
+`1` (Analytical or derived from analytical), `6` (aggregated from analytical
+sources), `12` (manufacturer's analytical) and `13` (analytical data from the
+literature) make it analytic (`analytic_sources:` changes the list); any
+other source (`4` Calculated or imputed, `7` Assumed zero, label claims and
+the rest), or no derivation at all, makes it derived.  In the 2026-10-29
+Foundation Foods release, `A` (Analytical) and `AS` (Summed, such as total
+sugars) give 20,222 analytic values; `NC` (Calculated, such as protein,
+energy and carbohydrate by difference) gives 1,661 derived ones, and 409
+more have no derivation.  Over a quarter of SR Legacy's values have no
+derivation.  SR Legacy is large, so its tables keep only the foods of
+`USDA_Single_Taxon_Food` that carry a FoodOn term (4042 foods, 149
+nutrients); `sr_legacy_foods: all` keeps all 7793.  `USDA_NRF` reads the USDA Table of Nutrient Retention
+Factors, Release 6 (`retn06.txt`: 270 retention codes, 26 nutrients, which
+`-f` downloads into the zip), links each SR nutrient number to its FDC
+nutrient through `nutrient.csv`'s `nutrient_nbr`, and turns its two-digit
+food group into the FDC food category code (`01` is `0100`).  The Engineering ToolBox tables are data tables of the
+Engineers_Toolbox source, in `sources/ETB.zip`.
+
+```yaml
+  USDA_FDC_Reference_Terms:
+    data_tables: [USDA_SR_Analytic_Nutrients, USDA_SR_Derived_Nutrients,
+                  USDA_SR_Derivation, USDA_NRF]
+    nutrient_value_zips:
+      - sources/FoodData_Central_sr_legacy_food_csv_2018-04.zip
+    retention_factors_file: downloads/retn06.txt   # if -f cannot download it
+```
+
+`USDA_FF_Analytic_Nutrients.tsv`, `USDA_FF_Derived_Nutrients.tsv` and
+`USDA_FF_Derivation.tsv` (two columns shown; the lipid value is analytic and
+the protein value calculated):
+
+```
+food	food	food	food	nutrient: lipid	nutrient: protein
+NDB_number	fdc_id	description	food category	Total lipid (fat)	Protein
+		rdfs:label		USDA_FDC_Nutrient:1004	USDA_FDC_Nutrient:1003
+				g/(100.g)	g/(100.g)
+1088	2259792	Buttermilk, low fat	0100	1.081	
+```
+
+```
+food	food	food	food	nutrient: lipid	nutrient: protein
+...
+1088	2259792	Buttermilk, low fat	0100		3.464978
+```
+
+```
+food	food	food	food	derivation: lipid	derivation: protein
+...
+1088	2259792	Buttermilk, low fat	0100	A	NC
+```
+---
+
+### Engineering ToolBox food tables (Engineers_Toolbox) (ETB)
+
+[The Engineering ToolBox](https://www.engineeringtoolbox.com/) "provides a
+wide range of free tools, calculators, and information resources aimed at
+engineers and designers. [...] The content in The Engineering ToolBox is
+copyrighted but can be used with NO WARRANTY or LIABILITY."  The
+`source_engineers_toolbox.py` module (content type `ETB`) reads nine of its
+tables, each with its own parser (`parse_etb_bd`, `parse_etb_shc_isobaric_food` and so on).
+Each table is an enum of its materials and a data table of its values, in
+metric units only:
+
+| Key | Title (from the page's citation) | Columns | Unit |
+|---|---|---|---|
+| `ETB_BD` | The Engineering ToolBox (2012). Food Products - Bulk Densities | `bulk_density_min/max_kg_per_m3` | `kg/m3` |
+| `ETB_SHC_Isobaric_Food` | The Engineering ToolBox (2003). Food and Foodstuff - Specific Heat | `specific_heat_above_freezing_min/max_kJ_per_kg_K`, `specific_heat_below_freezing_min/max_kJ_per_kg_K` | `kJ/(kg.K)` |
+| `ETB_SHC_Isobaric_Liquid` | The Engineering ToolBox (2003). Specific Heat of Common Liquids and Fluids | `temperature_min/max_C` (from a temperature in the name, "Ammonia, 238 oF"), `specific_heat_min/max_kJ_per_kg_K` | `Cel`, `kJ/(kg.K)` |
+| `ETB_SHC_Isobaric_Solid` | The Engineering ToolBox (2003). Solids - Specific Heats | `temperature_min/max_C` (from a temperature in the name, "Ice -40 oF", "Iron, 20 oC"), `specific_heat_min/max_kJ_per_kg_K` | `Cel`, `kJ/(kg.K)` |
+| `ETB_SHC_Isobaric_Water` | The Engineering ToolBox (2004). Specific Heat Capacity of Water: Temperature-Dependent Data and Calculator | `temperature_min/max_C`, `specific_heat_min/max_kJ_per_kg_K` (cp of liquid water as the page gives it, at 0.01, 20 and 100 °C only; below 0 °C water is ice, in `ETB_SHC_Isobaric_Solid`) | `Cel`, `kJ/(kg.K)` |
+| `ETB_DENSITY` | The Engineering ToolBox (2010). Densities of common Products | `density_min/max_kg_per_m3` (converted from lb/ft3) | `kg/m3` |
+| `ETB_PH` | The Engineering ToolBox (2003). Food and Foodstuff - pH Values | `ph_min/max` | `[pH]` |
+| `ETB_STORAGE` | The Engineering ToolBox (2004). Fruits and Vegetables - Optimal Storage Conditions | `storage_temperature_min/max_C`, `chill_point_C`, `freezing_point_C` (converted from °F), `relative_humidity_min/max_percent`, `top_ice_accepted`, `water_sprinkle_accepted`, `ethylene_production`, `ethylene_sensitive`, `storage_life` (as given), `storage_life_min/max_days` (a month as 30 days), `comments` | `Cel`, `%`, `d` |
+| `ETB_WATER` | The Engineering ToolBox (2003). Water Content in Food and other Products | `water_before_drying_min/max_percent`, `water_after_drying_min/max_percent` | `%` |
+
+Values the page gives in US customary units are read as such and converted
+here: °F to °C (one decimal) on the storage page and in liquid and solid names
+(a °C value in a name is kept as given), lb/ft3 to
+kg/m3 (four significant figures) on the density pages.  Their "(deg C)" and
+"(kg/m3)" header buttons show or hide metric values across several columns
+at once, so those values are not used.  The specific heat tables give the
+isobaric specific heat capacity, cp (the liquids and solids pages label it
+so), and are read from their kJ/(kg K) columns.  A storage comment's "35-40 F (2-4 C)" becomes
+"2-4 C".
+
+```bash
+# All nine tables under one ETB entry (the description is the site's own)
+python term_harvester.py -a https://www.engineeringtoolbox.com/
+# One table as its own entry, with the page URL as source_ontology
+python term_harvester.py -a https://www.engineeringtoolbox.com/food-ph-d_403.html
+# A table page saved from a browser (HTML or a .mhtml web archive), if the
+# site refuses the download
+python term_harvester.py -a downloads/Food_and_Foodstuff_-_pH_Values.mhtml
+python term_harvester.py -f ETB_PH
+```
+
+`-a` and `-f` download each table page as HTML and store its table as
+`{key}.tsv` in `sources/ETB.zip` (one row per material: `id`, `material`, then
+the table's columns; a single value fills both its min and max, and rows with
+no values are kept).  A material the table lists twice is kept once when its
+values are the same, and otherwise again as `_2` (`ETB_STORAGE:cauliflower_2`),
+with a warning.  The entry's `title` is the page's citation line ("The
+Engineering ToolBox (2003). Food and Foodstuff - pH Values"), read again on
+each download.  The main `ETB` entry lists its tables in `tables:` (default
+all nine) and skips any table that has its own entry.  `-c` writes
+`sources/{key}.yaml` with one enum per table (`ETB_PH` and so on): the key is
+the local id, `title` the material name and `meaning` the CURIE
+(`ETB_PH:apples`).  It also writes the tables' schema there, in place of the
+one-slot-per-enum menus other sources get:
+
+- **A slot per TSV column**, named for its header (`id`, `material`, `ph_min`,
+  `specific_heat_above_freezing_min_kJ_per_kg_K`, `storage_life`, ...), with a
+  title, description, `range` (`float`, or `string` for a text column; `id` is
+  the `uriorcurie` identifier) and `unit: {ucum_code: ...}`.  A column two
+  tables share (`temperature_min_C`) is one slot.
+- **A slot per variable** the tables measure (`ph`, `bulk_density`,
+  `specific_heat`, `storage_temperature`, `water_content`, ...): each min and
+  max column is `is_a` its variable, and a narrower variable `is_a` a broader
+  one (`specific_heat_above_freezing` is_a `specific_heat`).  A variable
+  carries its unit and, where known, its mappings (`ph` exact NCIT:C45997,
+  `bulk_density` exact NCIT:C134260, `water_content` exact AGROVOC:c_4886,
+  `specific_heat` broad AGROVOC:c_7282).
+- **A class per table**, named in `TABLES[key]["class"]` (`ETBpH`,
+  `ETBBulkDensity`, `ETBStorageConditions`, ...), whose slots are the table's
+  columns in TSV order.
+
+With `slots:` set on the entry (or globally), `-b` copies these slots and
+classes into `schema.yaml` as the source gives them, and drops the source's
+slots it no longer has (such as the old `etb_ph` menu slots).  Auto-slots
+leaves ETB yaml files alone.
+
+```yaml
+  ETB_PH:
+    title: The Engineering ToolBox (2003). Food and Foodstuff - pH Values
+    name: ETB_PH
+    content_type: ETB
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.engineeringtoolbox.com/food-ph-d_403.html
+    see_also: https://www.engineeringtoolbox.com/
+    slots: all
+```
+
+---
+
+### FoodOn reference ingredients (FOODON_Reference_Ingredient) (FOODON_REF)
+
+The `source_foodon_reference.py` module (content type `FOODON_REF`, key
+`FOODON_Reference_Ingredient`) makes FoodOn the hub that ties the food
+reference sources together: each FoodOn term lists the USDA FoodData Central
+foods ([USDA_FDC](#usda-fdc-reference-terms-fooddata-central-usda_fdc)) and
+the [Engineering ToolBox](#engineering-toolbox-food-tables-engineers_toolbox-etb)
+table rows it covers, and sits under its FoodOn parents, so a later step can
+join their values on FoodOn ids.
+
+It reads FoodOn's own edit file and its imports on GitHub, which are newer
+than the released `foodon.owl`.  `-f` downloads `foodon-edit.ofn`,
+`catalog-v001.xml` beside it and every file the catalog maps an import to
+(`components/*.ofn`, `imports/*.owl`, all OWL functional syntax) into
+`sources/FOODON_Reference_Ingredient.zip`; `source_ontology` may also name a
+fork, another branch or a local copy of the edit file (its catalog and
+imports are then read from the same folder).  `-c` reads labels, synonyms,
+`SubClassOf` parents (and the named classes of `EquivalentClasses`
+intersections) and `owl:deprecated` from the zip; no ontology service is used.
+Only food material (FOODON:00002403) and organism material (FOODON:03420116)
+are searched, leaving out agency food product type (FOODON:03400361, the
+EFSA FoodEx2 terms), deprecated classes and labels starting "obsolete".
+
+```bash
+python term_harvester.py -a https://raw.githubusercontent.com/FoodOntology/foodon/master/src/ontology/foodon-edit.ofn
+python term_harvester.py -f FOODON_Reference_Ingredient   # FoodOn edit file and imports
+python term_harvester.py -c FOODON_Reference_Ingredient   # match, enums, review tables
+python term_harvester.py -c ETB                           # ETB values pick up their FoodOn terms
+```
+
+`-a` on a `foodon-edit.ofn` URL or path makes this entry (any other FoodOn
+file, such as `foodon.owl`, still goes to the [OWL](#owl-ontologies) source).
+`uses:` names the USDA_FDC source and the main ETB entry it reads; their zips
+must be there first.
+
+```yaml
+  FOODON_Reference_Ingredient:
+    title: FoodOn Reference Ingredients
+    name: FOODON_Reference_Ingredient
+    content_type: FOODON_REF
+    reachable_from:
+      source_ontology: https://raw.githubusercontent.com/FoodOntology/foodon/master/src/ontology/foodon-edit.ofn
+      source_nodes: [FOODON:03420116, FOODON:00002403]
+      exclude_nodes: [FOODON:03400361]
+      relationship_types: [rdfs:subClassOf]
+    uses: [USDA_FDC_Reference_Terms, ETB]
+    enums: [FOODON_Reference_Food, FOODON_FDC_Map]
+    slots: all
+    # mapping_file: FOODON_Reference_Ingredient_mappings.tsv   (default)
+    # etb_foodon_overrides:                                    (add or replace curated rows)
+    #   - {subject_id: ETB_PH:pimento, object_id: FOODON:03301715, comment: ...}
+```
+
+**ETB rows to FoodOn.**  Engineering ToolBox names are generic ("Apples",
+"Figs, fresh"), so `-c` matches every row of every ETB table against FoodOn
+labels and synonyms, following natural semantics:
+
+- no state named, or raw / fresh named: the raw form (`apple (raw)`); FoodOn's
+  plain `apple` assumes no state, so it is kept only where FoodOn has no raw form
+- another state named (dried, cooked, roasted, canned, smoked, ground, ...):
+  the matching FoodOn state term (`fig (dried)`), or else a broad match to the
+  state category of the food's group (`fish (smoked)`); a state is never guessed
+- processed products (milk, cream, juice, honey, flour, oil, sugar, ...): no
+  raw form is assumed; milk, cream and juice take their usual liquid form
+  (`cow milk (liquid)`) where FoodOn has it
+- qualifiers are kept: "Tomatoes, mature green" maps to `green tomato (raw)`
+- curated overrides win (`_ETB_FOODON_OVERRIDES` in the module plus the
+  entry's `etb_foodon_overrides`), including draft FoodOn terms not yet in
+  the edit file (ground coffee FOODON:00005828, spent brewers grain (wet)
+  FOODON:00005829)
+
+Every row's best match, predicate, confidence (high, medium, low), the state
+words found, up to four other candidates and the term its USDA food maps to,
+if any, are written to `sources/FOODON_Reference_Ingredient_etb_candidates.tsv`
+on every `-c`, for review.
+
+**The curated mapping file.**  `sources/FOODON_Reference_Ingredient_mappings.tsv`
+holds the ETB to FoodOn mappings actually used, as SSSOM columns:
+`subject_id` (ETB CURIE), `subject_label`, `predicate_id` (`skos:exactMatch`,
+`skos:broadMatch` where FoodOn is broader, `skos:closeMatch`,
+`skos:narrowMatch`), `object_id` (FoodOn CURIE), `object_label`,
+`mapping_justification`, `confidence` and `comment`.  When it does not exist,
+`-c` seeds it from the candidates: curated overrides
+(`semapv:ManualMappingCuration`) and high and medium confidence matches
+(`semapv:LexicalMatching`).  After that `-c` only reads it, so edit it by
+hand: delete a row to drop a mapping, change `object_id` to repoint one, or
+add one.  The ETB source reads the same file (`foodon_mapping_file:` on the
+ETB entry to point elsewhere) and lists each value's FoodOn term in the
+value's own mapping lists.
+
+**USDA foods to FoodOn.**  The USDA side is the FoodOn / USDA SR Legacy mapping
+sheet as the USDA_FDC source reads it (`USDA_Single_Taxon_Food` and
+`USDA_Multi_Component_Food`, with the same re-judged match types and repairs).
+NDB numbers are reused across SR Legacy and Foundation Foods for different
+foods (9501 is golden delicious apples in SR Legacy and honeycrisp apples in
+Foundation Foods), so foods are named here by dataset: `USDA_SR_Food:9003`,
+`USDA_FF_Food:9501`.  The Foundation Foods rows that `USDA_Single_Taxon_Food`
+leaves out because SR Legacy uses the same number for another food are kept
+here; they carry the sheet's match type, without that source's repair rules.
+
+| Enum | Values | Key |
+|---|---|---|
+| `FOODON_Reference_Food` | 3,925 FoodOn terms (2,306 mapped to a USDA food or ETB row, the rest connecting parents up to food material and organism material) | FoodOn class name (`FOODON_03301727`) |
+| `FOODON_FDC_Map` | 2,045 FoodOn terms | FoodOn class name |
+
+**`FOODON_Reference_Food`** (title "FoodOn reference food") has every FoodOn
+term a USDA food or ETB row maps to and the FoodOn classes that connect it to
+food material or organism material.  `is_a` is its first parent (food
+material branch first, then by title), any further parents are `mixins`.  The
+USDA foods and ETB rows are listed from the FoodOn side: a food whose FoodOn
+term is broader is in the term's `narrow_mappings`, and the other way round.
+A deprecated term keeps `status: obsolete`; a draft term not in the edit
+file, or a term outside the two branches, is a top value with a `comments`
+note.
+
+```yaml
+      FOODON_00004607:
+        title: Honeycrisp apple (raw)
+        meaning: FOODON:00004607
+        is_a: FOODON_00003519
+        narrow_mappings:
+          - USDA_FF_Food:9501
+```
+
+**`FOODON_FDC_Map`** (title "FoodOn FDC Map") is `USDA_Single_Taxon_Food` and
+`USDA_Multi_Component_Food` turned around, flat and sorted by title: one value
+per FoodOn term the sheet maps a food to, `title` the sheet's FoodOn label
+(the most frequent one where it gives several), each food listed as a
+`USDA_Single_Taxon_Food` or `USDA_Multi_Component_Food` CURIE in the reverse
+list.  Blocked and repaired mappings follow `USDA_Single_Taxon_Food`;
+`foodon_fdc_map_uri` sets an `enum_uri`.
+
+With `slots: all`, `-c` adds a menu slot per enum (`foodon_reference_food`,
+`foodon_fdc_map`) and a `FOODONReferenceIngredient` class (title "FoodOn
+Reference Ingredient"); `-b` gathers the slots into `SlotLibrary`.  `-c` adds
+the `FOODON`, `USDA_SR_Food`, `USDA_FF_Food`, ETB and other used prefixes to
+the entry.
+
+---
+
 ### CANSIS Glossary of Terms in Soil Science (CANSIS_GLOSSARY)
 
 The Canadian National Soil DataBase [CANSIS Glossary](https://sis.agr.gc.ca/cansis/glossary/)
@@ -1522,7 +2420,7 @@ Claude (`claude-opus-4-8`) as the extraction engine.
 ### When to use
 
 Use FreeText when a controlled vocabulary exists only in human-readable form:
-no machine-readable OWL ontology, no LOINC JSON, no STATSCAN classification
+no machine-readable OWL ontology, no LOINC JSON, no STATCAN classification
 page.  Examples: a crop lodging scale described in a journal article, a soil
 pH interpretation table in a field guide PDF, a grain quality rating in a
 grower's manual.
@@ -2297,8 +3195,9 @@ echo $ANTHROPIC_API_KEY
 | `source_nasis.py` | `content_type: NASIS` — USDA NRCS NASIS Domains PDF parsing | [PDF file](https://www.nrcs.usda.gov/sites/default/files/2025-07/NASIS%207.4.3%20Domains.pdf) |
 | `source_nrcs.py` | `content_type: NRCSSoilFieldBook` — USDA NRCS Field Book PDF parsing | [PDF file](https://www.nrcs.usda.gov/sites/default/files/2025-05/Field-Book-for-Describing-and-Sampling-Soils-Ver4.pdf) |
 | `source_nsdb.py` | National Soil DataBase HTML parsing | [index](https://sis.agr.gc.ca/cansis/nsdb/index.html) |
-| `source_statscan.py` | Statistics Canada classification page scraping | |
-| `source_statscan_table.py` | `content_type: STATSCANTable` — Statistics Canada Census Dictionary table pages; auto-fetches French translations from the corresponding `index-fra.cfm` page | |
+| `source_statcan.py` | Statistics Canada classification page scraping | |
+| `source_statcan_sgc.py` | `content_type: STATCAN_SGC` — SGC 2021 (structure and element CSVs, or the SGC's IMDB pages as fallback) as `is_a`, with optional variant units as prefixed values that SGC units reach by `mixins`; ER and NS variants are **builtin** (hardcoded lookup tables, no IMDB crawl); SAC, SACP, CAR are **IMDB** variants (require `-f` to crawl IMDB pages); default `variants: []` produces base SGC only | [SGC 2021](https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/index) |
+| `source_statcan_table.py` | `content_type: STATCANTable` — Statistics Canada Census Dictionary table pages; auto-fetches French translations from the corresponding `index-fra.cfm` page | |
 | `source_iso_country.py` | `content_type: ISO_COUNTRY` — ISO 3166-2 country subdivision codes via Wikidata SPARQL (P297 for country name/QID; P300 for subdivision codes and labels; P31 for subdivision types used to generate group headers and a type-count description sentence); each PV carries its Wikidata QID as `meaning`; ISO OBP is a Vaadin SPA, not directly fetchable; accepts shorthand `ISO_COUNTRY_XX` or `ISO_COUNTRY` for all countries | [ISO OBP](https://www.iso.org/obp/ui/) |
 | `source_geonames.py` | `content_type: GeoNamesCountries / GeoNamesADM1 / GeoNamesADM2 / GeoNamesADM34 / GeoNamesSettlement` — GeoNames flat-file geopolitical vocabulary (countries, provinces, counties, municipalities, populated places); PV code = GeoNames numeric ID (`gnf:` URI); Wikidata P1566 crosswalk and GeoNames feature-type annotations written to `sources/GeoNames.sssom.tsv`; historical settlements (PPLH, PPLCH, PPLW feature codes) marked `status: historical`; shorthands `GeoNames_countries`, `GeoNames_ADM1_{CC}`, `GeoNames_ADM2_{CC}`, `GeoNames_ADM3_{CC}`, `GeoNames_PPL_{CC}`; oceans not included (use `GeoWikiOcean`) | [GeoNames downloads](https://download.geonames.org/export/dump/) |
 | `source_geowiki.py` | `content_type: GeoWikiCountries / GeoWikiADM1 / GeoWikiADM2 / GeoWikiSettlement` — Wikidata geopolitical vocabulary; PV code = Wikidata QID (`wd:` URI); GeoNames P1566 crosswalk, ISO code crosswalk, and feature-type annotations written to `sources/GeoWiki.sssom.tsv`; `GeoWiki_countries` produces `GeoWikiCountry` (sovereign states), `GeoWikiCountryExtended` (territories with `is_a` parent), `GeoWikiContinent`, and `GeoWikiOcean` (preferred ocean source); all non-current settlements (archaic P31 types and P576-dissolved) marked `status: historical` — excluded by default via `minus: {status: [historical]}`; shorthands `GeoWiki_countries`, `GeoWiki_ADM1_{CC}`, `GeoWiki_ADM2_{CC}`, `GeoWiki_PPL_{CC}` | [Wikidata](https://www.wikidata.org/) |
@@ -2309,6 +3208,9 @@ echo $ANTHROPIC_API_KEY
 | `source_loc_classification.py` | `content_type: LOC_CLASSIFICATION` — Library of Congress Classification; downloads HTML index + ~20 class PDFs; hierarchy via numeric range containment | [Index](https://www.loc.gov/catdir/cpso/lcco/) |
 | `source_codex.py` | `content_type: CODEX` — FAO/WHO Codex General Standard for Food Additives (CXS 192-1995) PDF; produces three enums per revision year: food categories (dotted-decimal hierarchy), TABLE ONE additives (INS codes), and footnotes | [GSFA PDF](https://www.fao.org/gsfaonline/docs/CXS_192e.pdf) |
 | `source_enumber.py` | `content_type: E_NUMBER` — EU/UK food additive E numbers via Wikidata SPARQL property P628; fetches labels, `schema:description`, and P366 functional-use values; produces a two-level enum with nine EU numeric range parent PVs; `meaning` compressed to `wd:Qxxx` | [Wikidata Q207810](https://www.wikidata.org/wiki/Q207810) |
+| `source_usda_fdc.py` | `content_type: USDA_FDC` — USDA FoodData Central Foundation Foods CSV zip; builds enums from its tables (`USDA_FDC_Nutrient` and `USDA_SR_Nutrient` from `nutrient.csv`, `CDNO_Nutrient` mapped to ChEBI via CDNO, `USDA_Food_Category` from `food_category.csv`; `USDA_Single_Taxon_Food` and `USDA_Multi_Component_Food` from the FoodOn / USDA mapping sheet with Engineering ToolBox bulk density, specific heat, pH and water content mappings, and `Reference_Enumeration`; writes Foundation Foods and SR Legacy analytic and derived nutrient tables and derivation code tables (`USDA_FF_Analytic_Nutrients`, `USDA_FF_Derived_Nutrients`, `USDA_FF_Derivation`, and the same for `USDA_SR`) and the USDA Nutrient Retention Factor table (`USDA_NRF`) into its zip) | [FDC download page](https://fdc.nal.usda.gov/download-datasets) |
+| `source_engineers_toolbox.py` | `content_type: ETB` — Engineering ToolBox tables (bulk density, specific heat of foods, liquids, solids and water, density, pH, storage conditions, water content), one parser per table; stores each table page's table, metric columns only, as `{key}.tsv` in `sources/ETB.zip`; one enum per table keyed by material; a main `ETB` entry or one entry per table (`ETB_BD`, `ETB_SHC_Isobaric_Food`, `ETB_SHC_Isobaric_Liquid`, `ETB_SHC_Isobaric_Solid`, `ETB_DENSITY`, `ETB_PH`, `ETB_STORAGE`, `ETB_WATER`); `-a` also takes a saved page (HTML or .mhtml) | [Engineering ToolBox](https://www.engineeringtoolbox.com/) |
+| `source_foodon_reference.py` | `content_type: FOODON_REF` — FoodOn `foodon-edit.ofn` and its catalog imports in one zip; matches Engineering ToolBox rows to FoodOn (review table `{key}_etb_candidates.tsv`, curated SSSOM file `{key}_mappings.tsv`); builds `FOODON_Reference_Food` (FoodOn terms with their USDA SR Legacy / Foundation Foods foods and ETB rows, `is_a` FoodOn parents) and `FOODON_FDC_Map` (the USDA_FDC source's FoodOn mappings turned around) | [FoodOn on GitHub](https://github.com/FoodOntology/foodon) |
 | `source_cansis_glossary.py` | `content_type: CANSIS_GLOSSARY` — CANSIS Glossary of Terms in Soil Science; downloads all A-Z letter pages (EN + FR) into a zip; parses `<dl>` term/definition pairs; FR locale extensions handled by `source_cansis_translate.py` (separate utility, requires `deep-translator`) | [Glossary index](https://sis.agr.gc.ca/cansis/glossary/) |
 | `source_cansis_translate.py` | Standalone utility (not a source module); bridges the independent CANSIS French glossary to the EN enum via Google Translate + fuzzy label matching; run manually after `-c` to produce and apply `CANSIS_GLOSSARY_translated_fr.tsv` | |
 | `source_cssc.py` | `content_type: CSSC` — Canadian System of Soil Classification (Third Edition); crawls index, chapters 4–13, and all Great Group pages (EN + FR); stores all 84 pages in `sources/CSSCv3_SoilOrder.zip`; produces a unified three-level `CSSC_SoilOrder` enum (10 orders → ~31 great groups → ~231 subgroups) with `is_a` hierarchy and bilingual EN/FR titles and descriptions | [CSSC index](https://sis.agr.gc.ca/cansis/taxa/cssc3/index.html) |

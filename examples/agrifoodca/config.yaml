@@ -11,7 +11,7 @@
 #            standards_stages superseded by FreeText StandardsMaturityLevel
 #   NSDBSNTv2 — NSDB Soil Name Table v2; include-filtered to the 4 enums with NSDB authority
 #   StandardsMaturityLevel — LinkML computing/maturity_levels.yaml; include-filtered to one enum
-#   STATSCAN_HighestLevelEducation — Statistics Canada "Highest level of education" (TVD 1313722)
+#   STATCAN_HighestLevelEducation — Statistics Canada "Highest level of education" (TVD 1313722)
 #   NRCSSoilFieldBook — USDA NRCS Field Book Ver. 4; include-filtered to ReactionPH
 
 output: agrifoodca_schema.yaml
@@ -321,11 +321,11 @@ sources:
       concepts:
         - StandardsMaturityLevel
     prefixes: {}
-  STATSCAN_HighestLevelEducation:
+  STATCAN_HighestLevelEducation:
     title: Highest level of education
-    name: STATSCAN_HighestLevelEducation
+    name: STATCAN_HighestLevelEducation
     version: null
-    content_type: STATSCAN
+    content_type: STATCAN
     file_format: zip
     reachable_from:
       source_ontology: https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD=1313722

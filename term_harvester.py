@@ -94,13 +94,13 @@
 #     # LOINCValuesets (LOINC valueset listing page — run -c after to fetch all enums)
 #     python term_harvester.py -a https://terminology.hl7.org/en/valuesets.html
 #
-#   Fetch enum YAML for a STATSCAN source (follows each classification code's
+#   Fetch enum YAML for a STATCAN source (follows each classification code's
 #   Display structure and Display definitions pages to build the full hierarchy):
 #   Get variable page URI from https://www.statcan.gc.ca/en/concepts/search, by 
 #   clicking on a variable name.
 #
 #     python term_harvester.py -a "https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD=1368814"
-#     python term_harvester.py -c STATSCAN_1441857
+#     python term_harvester.py -c STATCAN_1441857
 #    
 #   North American Product Classification System (NAPCS) Canada 2022 Version 1.0
 #   See https://www.statcan.gc.ca/en/subjects/standard/napcs/2022/index
@@ -236,19 +236,19 @@ from source_agrifoodca import (
     match_agrifood_csv,
     match_agrifood_dir,
 )
-from source_statscan import (
-    statscan_fr_url,
-    parse_statscan_definitions,
-    parse_statscan_structure,
-    fetch_statscan_source,
-    process_statscan_source,
-    match_statscan,
-    match_statscan_catalog,
-    ENUM_DEFINITIONS as STATSCAN_CATALOG,
+from source_statcan import (
+    statcan_fr_url,
+    parse_statcan_definitions,
+    parse_statcan_structure,
+    fetch_statcan_source,
+    process_statcan_source,
+    match_statcan,
+    match_statcan_catalog,
+    ENUM_DEFINITIONS as STATCAN_CATALOG,
 )
-from source_statscan_table import (
-    process_statscan_table_source,
-    match_statscan_table,
+from source_statcan_table import (
+    process_statcan_table_source,
+    match_statcan_table,
 )
 from source_iso_country import (
     process_iso_country_source,
@@ -327,6 +327,26 @@ from source_enumber import (
     fetch_enumber_source,
     match_enumber,
 )
+from source_usda_fdc import (
+    process_usda_fdc_source,
+    fetch_usda_fdc_source,
+    match_usda_fdc,
+)
+from source_engineers_toolbox import (
+    process_etb_source,
+    fetch_etb_source,
+    match_etb,
+)
+from source_foodon_reference import (
+    process_foodon_reference_source,
+    fetch_foodon_reference_source,
+    match_foodon_reference,
+)
+from source_statcan_sgc import (
+    process_statcan_sgc_source,
+    fetch_statcan_sgc_source,
+    match_statcan_sgc,
+)
 from source_loc_classification import (
     process_loc_source,
     fetch_loc_source,
@@ -366,6 +386,7 @@ from source_utils import (
     write_config,
     update_source_config,
     rename_source_key,
+    migrate_statscan_keys,
     keys_from_minus,
     is_curie,
     rank_and_sort_permissible_values,
@@ -1001,6 +1022,26 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
                                 and isinstance(slot_def, dict)
                                 and slot_def.get("description")):
                             existing["description"] = slot_def["description"]
+                        # A source that writes its own schema keeps its slots
+                        # as it gives them.
+                        if (source.get("content_type") in _OWN_SCHEMA_TYPES
+                                and existing.get("slot_group") == key
+                                and isinstance(slot_def, dict)):
+                            schema["slots"][slot_name] = {**slot_def, "slot_group": key}
+                if source.get("content_type") in _OWN_SCHEMA_TYPES:
+                    # Drop this source's slots that its yaml no longer has (old
+                    # names, the old one-slot-per-enum menus), and copy its
+                    # classes, other than a tree_root class.
+                    _own = set(source_data.get("slots") or {})
+                    for _sn in [n for n, d in schema["slots"].items()
+                                if isinstance(d, dict) and d.get("slot_group") == key
+                                and n not in _own]:
+                        del schema["slots"][_sn]
+                        print(f"  {key}: removed slot {_sn}, no longer in {source_path}")
+                    for _cn, _cd in (source_data.get("classes") or {}).items():
+                        if isinstance(_cd, dict) and not _cd.get("tree_root"):
+                            schema.setdefault("classes", {})
+                            schema["classes"][_cn] = dict(_cd)
 
             # Merge slot locale translations from source YAML extensions block
             _src_locale_value = (
@@ -1755,24 +1796,24 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
         # Unescape HTML entities (e.g. &amp; → &) so the server receives a valid URL
         url = html.unescape(url)
 
-        # Resolve a bare STATSCAN key (e.g. STATSCAN_1313722) to its full URL.
+        # Resolve a bare STATCAN key (e.g. STATCAN_1313722) to its full URL.
         # Prefers the catalog-stored URL so Variables route to p3Var.pl (not
         # a constructed p3VD.pl URL).  Falls back to p3VD.pl when not cached.
-        _statscan_key_m = re.match(r'^(STATSCAN_(\d+))$', url, re.IGNORECASE)
-        if _statscan_key_m:
-            _numeric_id = _statscan_key_m.group(2)
+        _statcan_key_m = re.match(r'^(STATCAN_(\d+))$', url, re.IGNORECASE)
+        if _statcan_key_m:
+            _numeric_id = _statcan_key_m.group(2)
             _catalog_entry = next(
-                (e for e in STATSCAN_CATALOG if e["tvd_id"] == _numeric_id), None
+                (e for e in STATCAN_CATALOG if e["tvd_id"] == _numeric_id), None
             )
             if _catalog_entry:
                 url = _catalog_entry["url"]
-                print(f"  {_statscan_key_m.group(1)} → {_catalog_entry['title']}"
+                print(f"  {_statcan_key_m.group(1)} → {_catalog_entry['title']}"
                       f" [{_catalog_entry.get('entry_type', 'Classification')}]"
                       f" ({_catalog_entry['subject']})")
             else:
                 url = (f"https://www23.statcan.gc.ca/imdb/p3VD.pl"
                        f"?Function=getVD&TVD={_numeric_id}")
-                print(f"  {_statscan_key_m.group(1)} → {url}")
+                print(f"  {_statcan_key_m.group(1)} → {url}")
 
         # Resolve the bare shorthand "CODEX" to the canonical GSFA URL.
         if re.match(r'^CODEX$', url, re.IGNORECASE):
@@ -1830,13 +1871,21 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_enumber(url, config_file):
             continue
+        if match_usda_fdc(url, config_file):
+            continue
+        if match_etb(url, config_file):
+            continue
+        if match_foodon_reference(url, config_file):
+            continue
+        if match_statcan_sgc(url, config_file):
+            continue
         if match_credit(url, config_file):
             continue
         if match_loc(url, config_file):
             continue
         if match_cansis_glossary(url, config_file):
             continue
-        if match_statscan_catalog(url, config_file):
+        if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
             continue
@@ -1914,8 +1963,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
                 match_nsdb_slc(url, tmp_path, config_file) or
                 match_cssc(url, tmp_path, config_file) or
                 match_loinc_table(url, tmp_path, config_file) or
-                match_statscan_table(url, tmp_path, config_file) or
-                match_statscan(url, tmp_path, config_file) or
+                match_statcan_table(url, tmp_path, config_file) or
+                match_statcan(url, tmp_path, config_file) or
                 match_iso_country(url, tmp_path, config_file) or
                 match_napcs_csv(url, tmp_path, config_file, downloaded_filename) or
                 match_agrifood_csv(url, tmp_path, config_file)):
@@ -2236,7 +2285,7 @@ def _require_source_file(key, ext, fallback_ext=None):
 
     When fallback_ext is given, also accepts sources/{key}.{fallback_ext} if the
     primary extension is not found (used for sources that migrated from one format
-    to another, e.g. STATSCAN html → zip).
+    to another, e.g. STATCAN html → zip).
     """
     path = f"sources/{key}.{ext}"
     if os.path.exists(path):
@@ -2310,14 +2359,14 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
             process_owl_source(key, source, config_file)
             continue
 
-        if content_type == "STATSCAN":
+        if content_type == "STATCAN":
             if not _require_source_file(key, "zip", fallback_ext="html"): continue
-            process_statscan_source(key, source, config_file, locales=locales)
+            process_statcan_source(key, source, config_file, locales=locales)
             continue
 
-        if content_type == "STATSCAN_TABLE":
+        if content_type == "STATCAN_TABLE":
             if not _require_source_file(key, "zip", fallback_ext="html"): continue
-            process_statscan_table_source(key, source, config_file, locales=locales)
+            process_statcan_table_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "ISO_COUNTRY":
@@ -2431,6 +2480,26 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
             process_enumber_source(key, source, locales=locales)
             continue
 
+        if content_type == "USDA_FDC":
+            if not _require_source_file(key, "zip"): continue
+            process_usda_fdc_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "ETB":
+            # Every ETB entry shares sources/ETB.zip.
+            process_etb_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "FOODON_REF":
+            if not _require_source_file(key, "zip"): continue
+            process_foodon_reference_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "STATCAN_SGC":
+            if not _require_source_file(key, "zip"): continue
+            process_statcan_sgc_source(key, source, config_file, locales=locales)
+            continue
+
         if content_type in {"CREDIT", "CRediT"}:
             process_credit_source(key, source, config_file=config_file, locales=locales)
             continue
@@ -2458,7 +2527,7 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         process_linkml_source(key, source, config_file)
 
     # Backfill missing prefix dicts for source processors that don't store them
-    # themselves (e.g. AgriFoodCA, NSDB, STATSCAN, FreeText, NRCSSoilFieldBook).
+    # themselves (e.g. AgriFoodCA, NSDB, STATCAN, FreeText, NRCSSoilFieldBook).
     # Reads each processed source's YAML, collects the prefixes actually used in
     # CURIE meanings, and stores the result in harvester_config.yaml so -b can
     # run prefix sync without skipping.
@@ -2522,6 +2591,12 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
 # TDWG_DWC_Simple: yaml is generated from the embedded versioned .txt file via -c.
 _REGEN_C_TYPES = {"OWL", "OntologyAPI", "TDWG_DWC_Simple"}
 
+# Content types whose source module writes its own slots and classes into
+# sources/{key}.yaml (ETB: a slot per table column and variable, a class per
+# table).  Auto-slots leaves their yaml alone, and -b copies their slots and
+# classes into schema.yaml as the source gives them.
+_OWN_SCHEMA_TYPES = {"ETB"}
+
 
 def _key_to_class_name(key: str) -> str:
     """Convert a source key (underscore-separated) to a CamelCase class name.
@@ -2574,9 +2649,16 @@ def _apply_auto_slots(keys_to_process: list, config_file: str) -> int:
     Returns the total number of new slots written across all files.
     """
     total = 0
+    try:
+        with open(config_file) as f:
+            _srcs = (yaml.safe_load(f) or {}).get("sources") or {}
+    except OSError:
+        _srcs = {}
     for key in keys_to_process:
         path = f"sources/{key}.yaml"
         if not os.path.exists(path):
+            continue
+        if (_srcs.get(key) or {}).get("content_type") in _OWN_SCHEMA_TYPES:
             continue
         with open(path) as f:
             data = yaml.safe_load(f) or {}
@@ -2623,7 +2705,9 @@ def _apply_auto_slots(keys_to_process: list, config_file: str) -> int:
             classes.pop(derived_name, None)
         class_name = existing_root or derived_name
 
+        # Keep any other keys a source module set on its own class (e.g. title).
         updated_class = {
+            **(classes.get(class_name) or {}),
             "name":        class_name,
             "description": description,
             "tree_root":   True,
@@ -3096,15 +3180,15 @@ def _rebuild_fts_index(config_file=MENU_CONFIG):
         total += len(rows)
 
     # Also index the StatsCan classification catalog for discovery
-    _STATSCAN_CATALOG = "sources/sources_statscan_terms.yaml"
-    if os.path.exists(_STATSCAN_CATALOG):
+    _STATCAN_CATALOG = "sources/sources_statcan_terms.yaml"
+    if os.path.exists(_STATCAN_CATALOG):
         try:
-            with open(_STATSCAN_CATALOG) as f:
+            with open(_STATCAN_CATALOG) as f:
                 cat_data = yaml.safe_load(f) or {}
             cat_rows = []
             for entry in cat_data.get("classifications", []):
                 cat_rows.append((
-                    "__statscan_catalog__",
+                    "__statcan_catalog__",
                     entry.get("key", ""),
                     "catalog",
                     entry.get("subject", ""),
@@ -4522,6 +4606,9 @@ def main():
     os.makedirs(_config_folder, exist_ok=True)
     os.chdir(_config_folder)
 
+    # One-time migration: rename any legacy STATSCAN_ source keys to STATCAN_.
+    migrate_statscan_keys(config_file)
+
     if args.add:
         _expanded_add = [p.strip() for arg in args.add for p in arg.split(",") if p.strip()]
         add_source(_expanded_add, config_file, free_text=args.free_text)
@@ -4653,10 +4740,33 @@ def main():
                 fetch_enumber_source(key, source, config_file)
                 process_enumber_source(key, source, locales=locales_cfg)
                 continue
-            # STATSCAN: multi-page crawl — build sources/{key}.zip.
-            if content_type == "STATSCAN":
-                fetch_statscan_source(key, source, config_file, locales=locales_cfg)
-                process_statscan_source(key, source, config_file, locales=locales_cfg)
+            # USDA_FDC: download the FoodData Central CSV zip; then rebuild YAML.
+            if content_type == "USDA_FDC":
+                fetch_usda_fdc_source(key, source, config_file)
+                process_usda_fdc_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # ETB: download the entry's Engineering ToolBox table pages into
+            # sources/ETB.zip as TSVs; then rebuild YAML.
+            if content_type == "ETB":
+                fetch_etb_source(key, source, config_file)
+                process_etb_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # FOODON_REF: download foodon-edit.ofn and its imports into
+            # sources/{key}.zip; then rebuild YAML.
+            if content_type == "FOODON_REF":
+                fetch_foodon_reference_source(key, source, config_file)
+                process_foodon_reference_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # STATCAN_SGC: SGC 2021 CSVs plus the IMDB pages of the SGC and its
+            # variants into sources/{key}.zip; then rebuild YAML.
+            if content_type == "STATCAN_SGC":
+                fetch_statcan_sgc_source(key, source, config_file, locales=locales_cfg)
+                process_statcan_sgc_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # STATCAN: multi-page crawl — build sources/{key}.zip.
+            if content_type == "STATCAN":
+                fetch_statcan_source(key, source, config_file, locales=locales_cfg)
+                process_statcan_source(key, source, config_file, locales=locales_cfg)
                 continue
             # ISO_COUNTRY: source_ontology is a Vaadin SPA URL; fetch Wikipedia instead.
             if content_type == "ISO_COUNTRY":
