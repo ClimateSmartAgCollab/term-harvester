@@ -505,6 +505,25 @@ sources:
     place_names: true
     download_date: '2026-12-17'
     file_format: zip
+  USCENSUS_GEO:
+    title: US Census Bureau geographic areas (2025)
+    name: USCENSUS_GEO
+    content_type: USCENSUS_GEO
+    reachable_from:
+      source_ontology: https://www2.census.gov/geo/tiger/GENZ2025/
+    year: 2025
+    resolution: 500k
+    layers:
+      - nation
+      - region
+      - division
+      - state
+      - county
+      - cbsa
+      - csa
+    states: []
+    download_date: '2026-12-21'
+    file_format: zip
   USDA_FDC_Reference_Terms:
     title: USDA FDC Reference Terms (FoodData Central Foundation Foods)
     name: USDA_FDC_Reference_Terms

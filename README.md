@@ -51,6 +51,7 @@ The term_harvester.py script fetches vocabulary sources, processes them into Lin
   - [OWL ontologies](#owl-ontologies)
   - [NSDB (National Soil DataBase)](#nsdb-national-soil-database)
   - [Statistics Canada](#statistics-canada)
+  - [US Census Bureau geographic areas](#us-census-bureau-geographic-areas-uscensus_geo)
   - [Statistics Canada Census Dictionary tables](#statistics-canada-census-dictionary-tables-statcan_table)
   - [ISO 3166-2 country subdivisions](#iso-3166-2-country-subdivisions-iso_country)
   - [GeoNames and GeoWiki geopolitical vocabularies](#geonames-and-geowiki-geopolitical-vocabularies)
@@ -369,6 +370,7 @@ Check source section for details on command line configuration.
 | [`STATCAN`](#statistics-canada)<br>varies (~20–7,000+ per classification) | Statistics Canada classification variable with hierarchical codes from the IMDB concepts portal.<br>(URL from `statcan.gc.ca` containing `p3VD.pl` and `Function=getVD`) |
 | [`STATCAN_SGC`](#statistics-canada-standard-geographical-classification-2021-statcan_sgc)<br>~5,500 SGC units; +11 NS / +78 ER units (builtin); +more for IMDB variants | Statistics Canada Standard Geographical Classification 2021 in one enum: regions, provinces and territories, census divisions and census subdivisions by `is_a`, with optional variant units (economic regions, North/South, statistical area classification, census agricultural regions) as further values that the SGC units point to with `mixins`.  ER and NS variants require no IMDB crawl; SAC, SACP, CAR do.<br>(The SGC 2021 page `statcan.gc.ca/en/subjects/standard/sgc/2021/...`, or a path to `sgc-cgt-2021-structure-eng.csv`) |
 | [`STATCAN_TABLE`](#statistics-canada-census-dictionary-tables-statcan_table)<br>typically <100 terms | Statistics Canada Census Dictionary reference table such as province/territory abbreviations.<br>(URL from `www12.statcan.gc.ca/.../ref/dict/tab/index-eng.cfm?ID=`) |
+| [`USCENSUS_GEO`](#us-census-bureau-geographic-areas-uscensus_geo)<br>~3,300 by default (nation to county); ~36,000 county subdivisions, ~32,000 places, ~85,000 tracts, ~240,000 block groups when added | US Census Bureau geographic area codes (GEOID) and names from the attribute tables of the cartographic boundary files, in one enum: nation > region > division > state > county > county subdivision, tract > block group by `is_a`; places, districts and other areas within their state; CBSAs, CSAs and AIANNH areas in their own groups; `mixins` to the metropolitan areas and congressional districts a county lies wholly in. No polygons.<br>(`USCENSUS_GEO`, the `census.gov/geo/tiger/GENZyyyy/` folder or its `yyyy_file_name_def.pdf`, a `cb_yyyy_*.zip`, or a folder of them) |
 
 ---
 
@@ -590,6 +592,83 @@ resort the SGC code itself (`"Murray Harbour (1101002)"`).
 the top: `region`, `province`, `division`, `subdivision` for SGC levels, any
 other name as that level's value prefix), e.g.
 `variants: {ER: {levels: [region, province, ER, division, subdivision]}}`.
+
+### US Census Bureau geographic areas (USCENSUS_GEO)
+
+The `source_uscensus_geo.py` module (content type and key `USCENSUS_GEO`)
+builds one enum, `USCENSUS_GEO`, of the geographic areas in the Census
+Bureau's [cartographic boundary (CB) files](https://www2.census.gov/geo/tiger/GENZ2025/2025_file_name_def.pdf):
+each area's GEOID code and name, placed in the Census hierarchy.  Only the
+attribute table (`.dbf`) of each CB shapefile zip is kept; the polygons are
+dropped, and a later version can take them from the same downloads.
+
+```bash
+python term_harvester.py -a USCENSUS_GEO     # shorthand alias (2025 files)
+# equivalent:
+python term_harvester.py -a https://www2.census.gov/geo/tiger/GENZ2025/2025_file_name_def.pdf
+# or a folder of CB zips (or .dbf files) already downloaded:
+python term_harvester.py -a ~/Downloads/cb_2025
+# add one area type ("layer"): fetches only its files, then rebuilds
+python term_harvester.py -a USCENSUS_GEO_TRACT
+python term_harvester.py -a USCENSUS_GEO_CBSA
+```
+
+The default layers are `nation`, `region`, `division`, `state` and `county`
+(about 3,300 values).  Other layers, named as in the CB file names:
+`cousub`, `subbarrio`, `estate`, `place`, `concity`, `tract`, `bg`, `cbsa`,
+`csa`, `metdiv`, `cd119` (or `cd` for the newest congress), `county_within_cd119`,
+`sldu`, `sldl`, `elsd`, `scsd`, `unsd`, `sdadm`, `aiannh`, `aitsn`, `anrc`,
+`ttract`, `tbg`.  Tracts and block groups are large; `states` limits every
+state-based layer (and the CBSAs, CSAs and metropolitan divisions to those
+with a county in those states).
+
+**Keys** are the layer in capitals plus the GEOID (`STATE_06`,
+`COUNTY_06001`, `TRACT_06001400100`, `PLACE_0606000`, `CBSA_41860`,
+`CD119_0612`), because GEOIDs repeat across layers.  **Titles** follow the
+Census display style (`Alameda County, California`; `Census Tract 4001;
+Alameda County; California`).  Each value's `meaning` is its fully
+qualified GEOID (`census_geo:0500000US06001`, which opens the area on
+data.census.gov).
+
+**is_a** is the Census hierarchy: nation > region > division > state >
+county > county subdivision > subbarrio or estate; county > tract > block
+group.  Puerto Rico and the Island Areas are in no region and sit under the
+nation.  Places, consolidated cities, congressional and state legislative
+districts, school districts and Alaska Native Regional Corporations are
+`is_a` their state; CBSAs, CSAs and AIANNH areas are `is_a` a group value
+(`CBSA`, `CSA`, `AIANNH`); metropolitan divisions are `is_a` their CBSA;
+tribal subdivisions and tribal tracts their AIANNH area; tribal block groups
+their tribal tract.  Region and division membership of each state is built
+in (fixed since 1984).
+
+**mixins**, as in `STATCAN_SGC`, mean "lies wholly in": a CBSA gets its CSA;
+a county gets its metropolitan division, CBSA or CSA (the lowest present)
+from the OMB delineation workbook `list1_2023.xlsx`; a county with a single
+part in `county_within_cd119` gets that congressional district, and each part
+is `is_a` its district with a mixin to its county.  Mixins already implied
+by another parent are dropped.
+
+`-f` writes `sources/USCENSUS_GEO.zip` with `dbf/cb_{year}_{us|ss}_{layer}_{res}.dbf`
+for each layer (the national file where the Census Bureau offers one, else
+one file per state), plus `list1_2023.xlsx` when a CBSA, CSA or metropolitan
+division layer is asked for.  Zips or `.dbf` files already in
+`reachable_from.local_folder`, `sources/` or the working folder are used
+instead of downloading.  `-c` reads only the zip.
+
+```yaml
+  USCENSUS_GEO:
+    title: US Census Bureau geographic areas (2025)
+    name: USCENSUS_GEO
+    content_type: USCENSUS_GEO
+    reachable_from:
+      source_ontology: https://www2.census.gov/geo/tiger/GENZ2025/
+      # local_folder: ~/Downloads/cb_2025     # optional: CB zips already downloaded
+      # delineation_file: sources/list1_2023.xlsx
+    year: 2025
+    resolution: 500k     # 500k, 5m or 20m; the attributes are the same
+    layers: [nation, region, division, state, county]
+    states: []           # e.g. [CA, '41']; empty = all
+```
 
 ### Statistics Canada Census Dictionary tables (STATCAN_TABLE)
 
@@ -3198,6 +3277,7 @@ echo $ANTHROPIC_API_KEY
 | `source_statcan.py` | Statistics Canada classification page scraping | |
 | `source_statcan_sgc.py` | `content_type: STATCAN_SGC` — SGC 2021 (structure and element CSVs, or the SGC's IMDB pages as fallback) as `is_a`, with optional variant units as prefixed values that SGC units reach by `mixins`; ER and NS variants are **builtin** (hardcoded lookup tables, no IMDB crawl); SAC, SACP, CAR are **IMDB** variants (require `-f` to crawl IMDB pages); default `variants: []` produces base SGC only | [SGC 2021](https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/index) |
 | `source_statcan_table.py` | `content_type: STATCANTable` — Statistics Canada Census Dictionary table pages; auto-fetches French translations from the corresponding `index-fra.cfm` page | |
+| `source_uscensus_geo.py` | `content_type: USCENSUS_GEO` — US Census Bureau geographic areas from the attribute tables (`.dbf`) of the cartographic boundary shapefile zips (geometry dropped), one enum keyed `LAYER_GEOID`: the Census hierarchy by `is_a`, other areas within their state or in a group value, `mixins` to CSAs, CBSAs / metropolitan divisions (OMB delineation `list1_2023.xlsx`) and congressional districts; layers and `states` chosen in config | [CB files 2025](https://www2.census.gov/geo/tiger/GENZ2025/) |
 | `source_iso_country.py` | `content_type: ISO_COUNTRY` — ISO 3166-2 country subdivision codes via Wikidata SPARQL (P297 for country name/QID; P300 for subdivision codes and labels; P31 for subdivision types used to generate group headers and a type-count description sentence); each PV carries its Wikidata QID as `meaning`; ISO OBP is a Vaadin SPA, not directly fetchable; accepts shorthand `ISO_COUNTRY_XX` or `ISO_COUNTRY` for all countries | [ISO OBP](https://www.iso.org/obp/ui/) |
 | `source_geonames.py` | `content_type: GeoNamesCountries / GeoNamesADM1 / GeoNamesADM2 / GeoNamesADM34 / GeoNamesSettlement` — GeoNames flat-file geopolitical vocabulary (countries, provinces, counties, municipalities, populated places); PV code = GeoNames numeric ID (`gnf:` URI); Wikidata P1566 crosswalk and GeoNames feature-type annotations written to `sources/GeoNames.sssom.tsv`; historical settlements (PPLH, PPLCH, PPLW feature codes) marked `status: historical`; shorthands `GeoNames_countries`, `GeoNames_ADM1_{CC}`, `GeoNames_ADM2_{CC}`, `GeoNames_ADM3_{CC}`, `GeoNames_PPL_{CC}`; oceans not included (use `GeoWikiOcean`) | [GeoNames downloads](https://download.geonames.org/export/dump/) |
 | `source_geowiki.py` | `content_type: GeoWikiCountries / GeoWikiADM1 / GeoWikiADM2 / GeoWikiSettlement` — Wikidata geopolitical vocabulary; PV code = Wikidata QID (`wd:` URI); GeoNames P1566 crosswalk, ISO code crosswalk, and feature-type annotations written to `sources/GeoWiki.sssom.tsv`; `GeoWiki_countries` produces `GeoWikiCountry` (sovereign states), `GeoWikiCountryExtended` (territories with `is_a` parent), `GeoWikiContinent`, and `GeoWikiOcean` (preferred ocean source); all non-current settlements (archaic P31 types and P576-dissolved) marked `status: historical` — excluded by default via `minus: {status: [historical]}`; shorthands `GeoWiki_countries`, `GeoWiki_ADM1_{CC}`, `GeoWiki_ADM2_{CC}`, `GeoWiki_PPL_{CC}` | [Wikidata](https://www.wikidata.org/) |

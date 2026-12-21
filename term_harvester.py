@@ -347,6 +347,11 @@ from source_statcan_sgc import (
     fetch_statcan_sgc_source,
     match_statcan_sgc,
 )
+from source_uscensus_geo import (
+    process_uscensus_geo_source,
+    fetch_uscensus_geo_source,
+    match_uscensus_geo,
+)
 from source_loc_classification import (
     process_loc_source,
     fetch_loc_source,
@@ -1879,6 +1884,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_statcan_sgc(url, config_file):
             continue
+        if match_uscensus_geo(url, config_file):
+            continue
         if match_credit(url, config_file):
             continue
         if match_loc(url, config_file):
@@ -2498,6 +2505,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "STATCAN_SGC":
             if not _require_source_file(key, "zip"): continue
             process_statcan_sgc_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "USCENSUS_GEO":
+            if not _require_source_file(key, "zip"): continue
+            process_uscensus_geo_source(key, source, config_file, locales=locales)
             continue
 
         if content_type in {"CREDIT", "CRediT"}:
@@ -4762,6 +4774,12 @@ def main():
             if content_type == "STATCAN_SGC":
                 fetch_statcan_sgc_source(key, source, config_file, locales=locales_cfg)
                 process_statcan_sgc_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # USCENSUS_GEO: attribute tables (.dbf) of the Census cartographic
+            # boundary files into sources/{key}.zip; then rebuild YAML.
+            if content_type == "USCENSUS_GEO":
+                fetch_uscensus_geo_source(key, source, config_file, locales=locales_cfg)
+                process_uscensus_geo_source(key, source, config_file, locales=locales_cfg)
                 continue
             # STATCAN: multi-page crawl — build sources/{key}.zip.
             if content_type == "STATCAN":
