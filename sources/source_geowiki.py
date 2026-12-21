@@ -162,28 +162,32 @@ _WD_ENTITY_BASE  = "http://www.wikidata.org/entity/"
 _WDQS_ENDPOINT   = "https://query.wikidata.org/sparql"
 _QLEVER_ENDPOINT = "https://qlever.dev/api/wikidata"
 _ISO_URI_BASE    = "https://www.iso.org/obp/ui/#iso:code:3166:"
+_SGC_URI_BASE    = "https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/element/"
 
 _GN_ONTOLOGY_BASE = "http://www.geonames.org/ontology#"
 
 _SOURCE_PREFIXES = {
-    "wd":  _WD_ENTITY_BASE,
-    "gnf": _GN_URI_BASE,
-    "gno": _GN_ONTOLOGY_BASE,
-    "iso": _ISO_URI_BASE,
+    "wd":           _WD_ENTITY_BASE,
+    "gnf":          _GN_URI_BASE,
+    "gno":          _GN_ONTOLOGY_BASE,
+    "iso":          _ISO_URI_BASE,
+    "STATCAN_SGC": _SGC_URI_BASE,
 }
 
 # SSSOM output file for GeoWiki → GeoNames / ISO exact-match cross-references
 _GEOWIKI_SSSOM      = os.path.join("sources", "GeoWiki.sssom.zip")
 _GEOWIKI_SSSOM_ID   = "https://w3id.org/wikidata-geo/mappings"
 _GEOWIKI_SSSOM_DESC = ("Exact-match cross-references between Wikidata geographic entities "
-                       "(wd: URIs) and GeoNames IDs (gnf:) / ISO 3166 codes (iso:).")
+                       "(wd: URIs) and GeoNames IDs (gnf:) / ISO 3166 codes (iso:) / "
+                       "Statistics Canada SGC codes (STATCAN_SGC:).")
 _SSSOM_PREFIXES     = {
-    "gnf":    _GN_URI_BASE,
-    "gno":    _GN_ONTOLOGY_BASE,
-    "iso":    _ISO_URI_BASE,
-    "semapv": "https://w3id.org/semapv/vocab/",
-    "skos":   "http://www.w3.org/2004/02/skos/core#",
-    "wd":     _WD_ENTITY_BASE,
+    "gnf":          _GN_URI_BASE,
+    "gno":          _GN_ONTOLOGY_BASE,
+    "iso":          _ISO_URI_BASE,
+    "STATCAN_SGC": _SGC_URI_BASE,
+    "semapv":       "https://w3id.org/semapv/vocab/",
+    "skos":         "http://www.w3.org/2004/02/skos/core#",
+    "wd":           _WD_ENTITY_BASE,
 }
 
 # Canonical GeoNames download URL (used as source_ontology reference)
@@ -1273,7 +1277,7 @@ LIMIT 1
     )
 
     adm1_sparql = f"""
-SELECT ?item {label_vars} ?desc ?gnid ?typeLabel WHERE {{
+SELECT ?item {label_vars} ?desc ?gnid ?typeLabel ?sgc WHERE {{
   ?item wdt:P17 wd:{country_qid} .
   ?item wdt:P131 wd:{country_qid} .
   ?item wdt:P31/wdt:P279* wd:Q10864048 .
@@ -1284,6 +1288,7 @@ SELECT ?item {label_vars} ?desc ?gnid ?typeLabel WHERE {{
     FILTER(LANG(?desc) = "en")
   }}
   OPTIONAL {{ ?item wdt:P1566 ?gnid . }}
+  OPTIONAL {{ ?item wdt:P3012 ?sgc . }}
   OPTIONAL {{
     ?item wdt:P31 ?type .
     ?type rdfs:label ?typeLabel .
@@ -1308,6 +1313,7 @@ ORDER BY ?item
         seen.add(qid)
         gnid   = row.get("gnid",      {}).get("value", "")
         tlabel = row.get("typeLabel", {}).get("value", "")
+        sgc    = row.get("sgc",       {}).get("value", "")
         labels = {
             lang: row[f"label_{lang}"]["value"]
             for lang in locales if row.get(f"label_{lang}", {}).get("value")
@@ -1315,7 +1321,7 @@ ORDER BY ?item
         desc = row.get("desc", {}).get("value", "")
         entries.append({
             "qid": qid, "labels": labels, "desc": desc, "gnid": gnid,
-            "type_label": tlabel, "country_qid": country_qid,
+            "type_label": tlabel, "country_qid": country_qid, "sgc": sgc,
         })
 
     print(f"    Found {len(entries)} ADM1 items for {alpha2}.")
@@ -1369,7 +1375,7 @@ LIMIT 1
     )
 
     sparql = f"""
-SELECT ?item ?stype {label_vars} ?desc ?gnid ?dissolved ?parent WHERE {{
+SELECT ?item ?stype {label_vars} ?desc ?gnid ?dissolved ?parent ?sgc WHERE {{
   ?item wdt:P17 wd:{country_qid} .
   VALUES ?stype {{ {all_types_str} }}
   ?item wdt:P31 ?stype .
@@ -1381,6 +1387,7 @@ SELECT ?item ?stype {label_vars} ?desc ?gnid ?dissolved ?parent WHERE {{
   OPTIONAL {{ ?item wdt:P1566 ?gnid . }}
   OPTIONAL {{ ?item wdt:P576 ?dissolved . }}
   OPTIONAL {{ ?item wdt:P131 ?parent . }}
+  OPTIONAL {{ ?item wdt:P3012 ?sgc . }}
 }}
 ORDER BY ?item
 """
@@ -1402,6 +1409,7 @@ ORDER BY ?item
             continue
         stype        = _qid_from_uri(row.get("stype", {}).get("value", ""))
         gnid         = row.get("gnid",      {}).get("value", "")
+        sgc          = row.get("sgc",       {}).get("value", "")
         is_dissolved = bool(row.get("dissolved", {}).get("value", ""))
         parent       = _qid_from_uri(row.get("parent", {}).get("value", ""))
         labels = {
@@ -1420,9 +1428,11 @@ ORDER BY ?item
             # priority active stype row was already recorded for this QID.
             if is_archaic:
                 seen_map[qid]["is_archaic"] = True
-            # Merge gnid / dissolved / labels / parent_qids if missing
+            # Merge gnid / dissolved / labels / parent_qids / sgc if missing
             if not seen_map[qid]["gnid"] and gnid:
                 seen_map[qid]["gnid"] = gnid
+            if not seen_map[qid].get("sgc") and sgc:
+                seen_map[qid]["sgc"] = sgc
             if is_dissolved:
                 seen_map[qid]["is_dissolved"] = True
             for lang, lbl in labels.items():
@@ -1436,6 +1446,7 @@ ORDER BY ?item
                 "labels":       labels,
                 "desc":         desc,
                 "gnid":         gnid,
+                "sgc":          sgc,
                 "is_dissolved": is_dissolved,
                 "is_archaic":   is_archaic,
                 "country_qid":  country_qid,
@@ -2454,15 +2465,17 @@ def _build_adm1_yaml(key, source, data, locales=None, include_indigenous=False):
 
                 group = [e for e in entries if e.get("type_label") == tl]
                 for entry in sorted(group, key=lambda e: _title_sort_key(_lbl(e))):
-                    qid  = entry["qid"]
-                    gnid = entry.get("gnid", "")
-                    lbl  = normalize_text(_lbl(entry))
+                    qid      = entry["qid"]
+                    gnid     = entry.get("gnid", "")
+                    sgc_code = entry.get("sgc", "")
+                    lbl      = normalize_text(_lbl(entry))
                     add_permissible_value(
                         pvs, qid,
                         title=lbl,
                         meaning=f"wd:{qid}",
                         description=normalize_text(entry.get("desc", "")) or None,
                         is_a=hdr_key,
+                        exact_mappings=[f"STATCAN_SGC:{sgc_code}"] if sgc_code else None,
                     )
                     sssom_rows.append({
                         "subject_id":            f"wd:{qid}",
@@ -2481,20 +2494,31 @@ def _build_adm1_yaml(key, source, data, locales=None, include_indigenous=False):
                             "subject_label":         lbl,
                             "object_label":          "",
                         })
+                    if sgc_code:
+                        sssom_rows.append({
+                            "subject_id":            f"wd:{qid}",
+                            "predicate_id":          "skos:exactMatch",
+                            "object_id":             f"STATCAN_SGC:{sgc_code}",
+                            "mapping_justification": "semapv:ManualMappingCuration",
+                            "subject_label":         lbl,
+                            "object_label":          "",
+                        })
                     _adm1_sssom(qid, gnid, lbl)
 
             # Entries with no type label or a rare type: append sorted
             ungrouped = [e for e in entries
                          if e.get("type_label", "") not in active_types]
             for entry in sorted(ungrouped, key=lambda e: _title_sort_key(_lbl(e))):
-                qid  = entry["qid"]
-                gnid = entry.get("gnid", "")
-                lbl  = normalize_text(_lbl(entry))
+                qid      = entry["qid"]
+                gnid     = entry.get("gnid", "")
+                sgc_code = entry.get("sgc", "")
+                lbl      = normalize_text(_lbl(entry))
                 add_permissible_value(
                     pvs, qid,
                     title=lbl,
                     meaning=f"wd:{qid}",
                     description=normalize_text(entry.get("desc", "")) or None,
+                    exact_mappings=[f"STATCAN_SGC:{sgc_code}"] if sgc_code else None,
                 )
                 sssom_rows.append({
                     "subject_id":            f"wd:{qid}",
@@ -2513,18 +2537,29 @@ def _build_adm1_yaml(key, source, data, locales=None, include_indigenous=False):
                         "subject_label":         lbl,
                         "object_label":          "",
                     })
+                if sgc_code:
+                    sssom_rows.append({
+                        "subject_id":            f"wd:{qid}",
+                        "predicate_id":          "skos:exactMatch",
+                        "object_id":             f"STATCAN_SGC:{sgc_code}",
+                        "mapping_justification": "semapv:ManualMappingCuration",
+                        "subject_label":         lbl,
+                        "object_label":          "",
+                    })
                 _adm1_sssom(qid, gnid, lbl)
         else:
             # Single type or no type data: flat sorted list
             for entry in sorted(entries, key=lambda e: _title_sort_key(_lbl(e))):
-                qid  = entry["qid"]
-                gnid = entry.get("gnid", "")
-                lbl  = normalize_text(_lbl(entry))
+                qid      = entry["qid"]
+                gnid     = entry.get("gnid", "")
+                sgc_code = entry.get("sgc", "")
+                lbl      = normalize_text(_lbl(entry))
                 add_permissible_value(
                     pvs, qid,
                     title=lbl,
                     meaning=f"wd:{qid}",
                     description=normalize_text(entry.get("desc", "")) or None,
+                    exact_mappings=[f"STATCAN_SGC:{sgc_code}"] if sgc_code else None,
                 )
                 sssom_rows.append({
                     "subject_id":            f"wd:{qid}",
@@ -2539,6 +2574,15 @@ def _build_adm1_yaml(key, source, data, locales=None, include_indigenous=False):
                         "subject_id":            f"gnf:{gnid}",
                         "predicate_id":          "skos:broadMatch",
                         "object_id":             "gno:A.ADM1",
+                        "mapping_justification": "semapv:ManualMappingCuration",
+                        "subject_label":         lbl,
+                        "object_label":          "",
+                    })
+                if sgc_code:
+                    sssom_rows.append({
+                        "subject_id":            f"wd:{qid}",
+                        "predicate_id":          "skos:exactMatch",
+                        "object_id":             f"STATCAN_SGC:{sgc_code}",
                         "mapping_justification": "semapv:ManualMappingCuration",
                         "subject_label":         lbl,
                         "object_label":          "",
@@ -3149,9 +3193,10 @@ def _build_ppl_yaml(key, source, data, locales=None):
 
     def _emit_settlement(entry: dict) -> None:
         """Emit one settlement entry into pvs and sssom_rows."""
-        qid   = entry["qid"]
-        gnid  = entry.get("gnid", "")
-        lbl   = normalize_text(_lbl(entry))
+        qid      = entry["qid"]
+        gnid     = entry.get("gnid", "")
+        sgc_code = entry.get("sgc", "")
+        lbl      = normalize_text(_lbl(entry))
         stype_qid = entry.get("stype") or None
         best_adm  = settlement_adm[qid]
         pv = add_permissible_value(
@@ -3161,6 +3206,7 @@ def _build_ppl_yaml(key, source, data, locales=None):
             description=normalize_text(entry.get("desc", "")) or None,
             is_a=best_adm,
             mixins=[stype_qid] if stype_qid else None,
+            exact_mappings=[f"STATCAN_SGC:{sgc_code}"] if sgc_code else None,
         )
         if entry.get("is_archaic") or entry.get("is_dissolved"):
             pv["status"] = "historical"
@@ -3169,6 +3215,15 @@ def _build_ppl_yaml(key, source, data, locales=None):
                 "subject_id":           f"wd:{qid}",
                 "predicate_id":         "skos:exactMatch",
                 "object_id":            f"gnf:{gnid}",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "subject_label":        lbl,
+                "object_label":         "",
+            })
+        if sgc_code:
+            sssom_rows.append({
+                "subject_id":           f"wd:{qid}",
+                "predicate_id":         "skos:exactMatch",
+                "object_id":            f"STATCAN_SGC:{sgc_code}",
                 "mapping_justification": "semapv:ManualMappingCuration",
                 "subject_label":        lbl,
                 "object_label":         "",
@@ -3748,7 +3803,7 @@ def _enrich_adm2_with_wikidata(gn_rows, locales=None, endpoint=_WDQS_ENDPOINT, u
         batch = gnids[i : i + batch_size]
         values = " ".join(f'"{g}"' for g in batch)
         sparql = f"""
-SELECT ?item ?gnid {label_vars} ?desc ?adm1 WHERE {{
+SELECT ?item ?gnid {label_vars} ?desc ?adm1 ?sgc WHERE {{
   VALUES ?gnid {{ {values} }}
   ?item wdt:P1566 ?gnid .
   FILTER NOT EXISTS {{ ?item wdt:P576 ?end . }}
@@ -3758,6 +3813,7 @@ SELECT ?item ?gnid {label_vars} ?desc ?adm1 WHERE {{
     FILTER(LANG(?desc) = "en")
   }}
   OPTIONAL {{ ?item wdt:P131 ?adm1 . }}
+  OPTIONAL {{ ?item wdt:P3012 ?sgc . }}
 }}
 """
         try:
@@ -3775,13 +3831,14 @@ SELECT ?item ?gnid {label_vars} ?desc ?adm1 WHERE {{
             qid      = _qid_from_uri(row.get("item", {}).get("value", ""))
             adm1_uri = row.get("adm1", {}).get("value", "")
             adm1_qid = _qid_from_uri(adm1_uri) if adm1_uri else ""
+            sgc      = row.get("sgc",  {}).get("value", "")
             labels = {
                 lang: row[f"label_{lang}"]["value"]
                 for lang in locales if row.get(f"label_{lang}", {}).get("value")
             }
             desc = row.get("desc", {}).get("value", "")
             wd_by_gnid[gnid] = {"qid": qid, "labels": labels, "desc": desc,
-                                 "adm1_qid": adm1_qid}
+                                 "adm1_qid": adm1_qid, "sgc": sgc}
 
     n_matched = sum(1 for v in wd_by_gnid.values() if v.get("qid"))
     print(f"    Wikidata P1566 crosswalk: {n_matched}/{len(gnids)} ADM2 entries matched.")
@@ -3814,7 +3871,7 @@ def _fetch_indigenous_entities(country_qid, p31_types, locales=None,
     type_values = " ".join(f"wd:{t}" for t in p31_types)
 
     sparql = f"""
-SELECT ?item ?gnid {label_vars} ?desc ?native_label ?adm1 WHERE {{
+SELECT ?item ?gnid {label_vars} ?desc ?native_label ?adm1 ?sgc WHERE {{
   ?item wdt:P17 wd:{country_qid} .
   ?item wdt:P31 ?type .
   VALUES ?type {{ {type_values} }}
@@ -3827,6 +3884,7 @@ SELECT ?item ?gnid {label_vars} ?desc ?native_label ?adm1 WHERE {{
   OPTIONAL {{ ?item wdt:P1566 ?gnid . }}
   OPTIONAL {{ ?item wdt:P1705 ?native_label . }}
   OPTIONAL {{ ?item wdt:P131 ?adm1 . }}
+  OPTIONAL {{ ?item wdt:P3012 ?sgc . }}
 }}
 """
     try:
@@ -3843,6 +3901,7 @@ SELECT ?item ?gnid {label_vars} ?desc ?native_label ?adm1 WHERE {{
             continue
         seen.add(qid)
         gnid         = row.get("gnid", {}).get("value", "")
+        sgc          = row.get("sgc",  {}).get("value", "")
         adm1_uri     = row.get("adm1", {}).get("value", "")
         adm1_qid     = _qid_from_uri(adm1_uri) if adm1_uri else ""
         native_label = row.get("native_label", {}).get("value", "")
@@ -3860,6 +3919,7 @@ SELECT ?item ?gnid {label_vars} ?desc ?native_label ?adm1 WHERE {{
             "labels":        labels,
             "desc":          desc,
             "adm1_qid":      adm1_qid,
+            "sgc":           sgc,
             "country_qid":   country_qid,
             "native_label":  native_label,
             "entity_type":   "indigenous",
@@ -3966,6 +4026,7 @@ SELECT ?item ?label WHERE {{
             "labels":       wd.get("labels", {}),
             "desc":         wd.get("desc", ""),
             "adm1_qid":     wd.get("adm1_qid", ""),
+            "sgc":          wd.get("sgc", ""),
             "country_qid":  country_qid,
         })
 
@@ -4592,6 +4653,7 @@ def _build_adm2_yaml(key, source, data, locales=None, include_indigenous=False):
             meaning = f"gnf:{gnid}"
         else:
             return   # nothing to key on
+        sgc_code = entry.get("sgc", "")
         lbl = normalize_text(_lbl(entry))
         _desc = normalize_text(entry.get("desc", "")) or ""
         _native = entry.get("native_label", "")
@@ -4605,6 +4667,7 @@ def _build_adm2_yaml(key, source, data, locales=None, include_indigenous=False):
             meaning=meaning,
             description=_desc or None,
             is_a=is_a,
+            exact_mappings=[f"STATCAN_SGC:{sgc_code}"] if sgc_code else None,
         )
         if qid:
             sssom_rows.append({
@@ -4629,6 +4692,15 @@ def _build_adm2_yaml(key, source, data, locales=None, include_indigenous=False):
                 "subject_id":           f"wd:{qid}",
                 "predicate_id":         "skos:exactMatch",
                 "object_id":            f"gnf:{gnid}",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "subject_label":        lbl,
+                "object_label":         "",
+            })
+        if qid and sgc_code:
+            sssom_rows.append({
+                "subject_id":           f"wd:{qid}",
+                "predicate_id":         "skos:exactMatch",
+                "object_id":            f"STATCAN_SGC:{sgc_code}",
                 "mapping_justification": "semapv:ManualMappingCuration",
                 "subject_label":        lbl,
                 "object_label":         "",
@@ -4978,7 +5050,7 @@ def _fetch_wikidata_by_qids(qids, locales=None, endpoint=_WDQS_ENDPOINT, use_pos
         batch  = qid_list[i : i + batch_size]
         values = " ".join(f"wd:{q}" for q in batch)
         sparql = f"""
-SELECT ?item {label_vars} ?desc ?parent WHERE {{
+SELECT ?item {label_vars} ?desc ?parent ?sgc WHERE {{
   VALUES ?item {{ {values} }}
   FILTER NOT EXISTS {{ ?item wdt:P576 ?end . }}
 {label_optionals}
@@ -4987,6 +5059,7 @@ SELECT ?item {label_vars} ?desc ?parent WHERE {{
     FILTER(LANG(?desc) = "en")
   }}
   OPTIONAL {{ ?item wdt:P131 ?parent . }}
+  OPTIONAL {{ ?item wdt:P3012 ?sgc . }}
 }}
 """
         try:
@@ -5003,9 +5076,10 @@ SELECT ?item {label_vars} ?desc ?parent WHERE {{
                 for lang in locales if row.get(f"label_{lang}", {}).get("value")
             }
             desc       = row.get("desc",   {}).get("value", "")
+            sgc        = row.get("sgc",    {}).get("value", "")
             parent_uri = row.get("parent", {}).get("value", "")
             parent_qid = _qid_from_uri(parent_uri) if parent_uri else ""
-            result[qid] = {"labels": labels, "desc": desc, "parent_qid": parent_qid}
+            result[qid] = {"labels": labels, "desc": desc, "parent_qid": parent_qid, "sgc": sgc}
     return result
 
 
@@ -5065,7 +5139,7 @@ def _enrich_adm34_with_wikidata(gn_rows, locales=None, endpoint=_WDQS_ENDPOINT,
             batch  = unmatched_gnids[i : i + batch_size]
             values = " ".join(f'"{g}"' for g in batch)
             sparql = f"""
-SELECT ?item ?gnid {label_vars} ?desc ?parent WHERE {{
+SELECT ?item ?gnid {label_vars} ?desc ?parent ?sgc WHERE {{
   VALUES ?gnid {{ {values} }}
   ?item wdt:P1566 ?gnid .
   FILTER NOT EXISTS {{ ?item wdt:P576 ?end . }}
@@ -5075,6 +5149,7 @@ SELECT ?item ?gnid {label_vars} ?desc ?parent WHERE {{
     FILTER(LANG(?desc) = "en")
   }}
   OPTIONAL {{ ?item wdt:P131 ?parent . }}
+  OPTIONAL {{ ?item wdt:P3012 ?sgc . }}
 }}
 """
             try:
@@ -5093,13 +5168,14 @@ SELECT ?item ?gnid {label_vars} ?desc ?parent WHERE {{
                 qid        = _qid_from_uri(row.get("item",   {}).get("value", ""))
                 parent_uri = row.get("parent", {}).get("value", "")
                 parent_qid = _qid_from_uri(parent_uri) if parent_uri else ""
+                sgc        = row.get("sgc",    {}).get("value", "")
                 labels     = {
                     lang: row[f"label_{lang}"]["value"]
                     for lang in locales if row.get(f"label_{lang}", {}).get("value")
                 }
                 desc = row.get("desc", {}).get("value", "")
                 wd_by_gnid[gnid] = {"qid": qid, "labels": labels, "desc": desc,
-                                    "parent_qid": parent_qid}
+                                    "parent_qid": parent_qid, "sgc": sgc}
                 if qid:
                     n_sparql += 1
         print(f"    P1566 fallback matched: {n_sparql}/{len(unmatched_gnids)}")
@@ -5330,6 +5406,7 @@ def _fetch_adm34_payload(alpha2, levels, locales, endpoint=_WDQS_ENDPOINT, use_p
             "labels":          wd.get("labels", {}),
             "desc":            wd.get("desc", ""),
             "parent_qid":      wd.get("parent_qid", ""),
+            "sgc":             wd.get("sgc", ""),
         })
 
     return {
@@ -5440,8 +5517,9 @@ def _build_adm34_yaml(key, source, data, locales=None, only_levels=None):
         with no QID (not matched by P1566 or the secondary lookup) are skipped.
         GeoNames IDs (gnid) are stored only in the SSSOM cross-reference file.
         """
-        qid  = entry.get("qid", "")
-        gnid = entry.get("gnid", "")
+        qid      = entry.get("qid", "")
+        gnid     = entry.get("gnid", "")
+        sgc_code = entry.get("sgc", "")
         if not qid:
             # GeoWiki entries must use Wikidata QID keys; skip if no QID found
             return None
@@ -5455,6 +5533,7 @@ def _build_adm34_yaml(key, source, data, locales=None, only_levels=None):
             meaning=meaning,
             description=normalize_text(entry.get("desc", "")) or None,
             is_a=is_a_code or None,
+            exact_mappings=[f"STATCAN_SGC:{sgc_code}"] if sgc_code else None,
         )
         sssom_rows.append({
             "subject_id":            f"wd:{qid}",
@@ -5477,6 +5556,15 @@ def _build_adm34_yaml(key, source, data, locales=None, only_levels=None):
                 "subject_id":            f"wd:{qid}",
                 "predicate_id":          "skos:exactMatch",
                 "object_id":             f"gnf:{gnid}",
+                "mapping_justification": "semapv:ManualMappingCuration",
+                "subject_label":         lbl,
+                "object_label":          "",
+            })
+        if sgc_code:
+            sssom_rows.append({
+                "subject_id":            f"wd:{qid}",
+                "predicate_id":          "skos:exactMatch",
+                "object_id":             f"STATCAN_SGC:{sgc_code}",
                 "mapping_justification": "semapv:ManualMappingCuration",
                 "subject_label":         lbl,
                 "object_label":          "",
