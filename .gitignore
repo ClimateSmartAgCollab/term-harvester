@@ -1,2 +1,6 @@
 /sources/__pycache__
 *.pyc
+/examples/agrifoodca/sources
+/examples/dwc/sources
+/examples/food/sources
+/examples/sawgraph/sources
