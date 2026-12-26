@@ -610,6 +610,7 @@ capacity class (NCIT has only its unit), so that group takes AGROVOC's "specific
 | `specific_heat_capacity_below_freezing` | specific heat capacity just below freezing | specific_heat_capacity | `kJ/(kg.K)` |  |
 | `specific_heat_capacity_boiling` | specific heat capacity at boiling point | specific_heat_capacity | `kJ/(kg.K)` |  |
 | `bulk_density` | bulk density |  | `kg/m3` | NCIT:C134260 |
+| `household_density` | household measure density |  | `g/mL` |  |
 | `ph` | pH |  | `[pH]` | NCIT:C45997 |
 | `water_content` | water content |  |  | AGROVOC:c_4886 |
 | `water_content_before_drying` | water content before drying | water_content | `%` |  |
@@ -630,7 +631,7 @@ capacity class (NCIT has only its unit), so that group takes AGROVOC's "specific
 #### Data tables
 
 `-c` also writes these TSVs into `sources/USDA_FDC_Reference_Terms.zip` when their inputs
-are at hand; the config's `data_tables:` list picks some (default: all seven).
+are at hand; the config's `data_tables:` list picks some (default: all nine).
 
 | Table | Rows | Columns | Read from |
 |---|---|---|---|
@@ -641,8 +642,10 @@ are at hand; the config's `data_tables:` list picks some (default: all seven).
 | `USDA_SR_Derived_Nutrients.tsv` | the same | the same, the values that are not analytic | the same |
 | `USDA_SR_Derivation.tsv` | the same | the same, the `USDA_FDC_Derivation` code of each value | the same |
 | `USDA_NRF.tsv` (USDA Nutrient Retention Factors) | retention codes (a food and cooking method), with the FDC food category | one per nutrient, true retention % | `retn06.txt` in this zip (`-f` downloads it), or `retention_factors_file` |
+| `USDA_FF_Portions.tsv` | Foundation Foods household measures (portions), one per row | amount, measure unit and modifier, gram weight; for a volume measure its UCUM code, volume (mL) and household density (g/mL) | this zip's `food_portion.csv` |
+| `USDA_SR_Portions.tsv` | SR Legacy portions of the foods that `USDA_Single_Taxon_Food` gives a FoodOn term | the same | the SR Legacy CSV download, in `nutrient_value_zips` |
 
-All seven sit in `sources/USDA_FDC_Reference_Terms.zip`, beside the FDC files they
+All nine sit in `sources/USDA_FDC_Reference_Terms.zip`, beside the FDC files they
 are built from.  The food category column holds the FDC food category code (`0100`),
 the key of its `USDA_Food_Category` value.  The nutrient and derivation tables have
 four header rows: the column's group (`food`, or the nutrient's group in
@@ -667,6 +670,40 @@ nutrient number to its FDC nutrient through `nutrient.csv`'s `nutrient_nbr`, and
 two-digit food group into the FDC food category code (`01` is `0100`).
 The Engineering ToolBox values are
 data tables of the Engineers_Toolbox source, in `sources/ETB.zip`.
+
+The portion tables, `USDA_FF_Portions.tsv` and `USDA_SR_Portions.tsv`, list
+FDC's household measures (`food_portion.csv`): one row per portion of a food,
+with its amount, measure unit and modifier as FDC gives them, and its gram
+weight.  Where the measure is a volume (cup, tablespoon, teaspoon, fl oz,
+pint, quart, gallon, liter, milliliter, cubic inch, cubic centimeter),
+`measure unit UCUM` gives its UCUM code (`[cup_us]`), `measure volume` the
+volume in mL (US customary measures: a cup is 236.59 mL, not the 240 mL
+labelling cup) and `household density` the gram weight divided by that
+volume, in g/mL.  SR Legacy portions name their measure only in the modifier
+(`cup, chopped`, `tbsp`), so the measure is read from its first words.  No
+density is given where the modifier says the measure holds something other
+than the food weighed: what the food makes (`cup (makes 1 cup reconstituted
+milk)`, `cup, dry, yields`) or the food with its refuse (`cup, with pits,
+yields`, `cup, in shell, edible yield`); `cup, fluid (yields 2 cups whipped)`
+keeps its density.  A household density is a bulk density for pieces and
+powders, loose in the measure, so it changes with how the food is cut (compare
+`cup, chopped` and `cup, sliced`), and a mass density for liquids.  The
+portion tables have three header rows: title, ontology id (`rdfs:label` over
+the description) and unit (`g`, `mL`, `g/mL`).  The Foundation Foods table
+has the portions of the foods in `foundation_food.csv` only (2026-10-29
+release: 123 portions of 83 foods, 48 with a density); FDC's other portions
+in that zip weigh single sample items.  SR Legacy rows follow
+`sr_legacy_foods:` as the nutrient tables do: 7645 portions of 3889 foods,
+2289 densities for 1646 foods (all foods: 14,449 portions, 4384 densities for
+3214 foods).
+
+```
+NDB_number	fdc_id	description	food category	seq_num	amount	measure unit	measure unit UCUM	modifier	portion description	gram weight	measure volume	household density	data points	footnote
+		rdfs:label
+										g	mL	g/mL
+1001	173410	Butter, salted	0100	2	1	tablespoon	[tbs_us]	tbsp		14.2	14.79	0.96
+1001	173410	Butter, salted	0100	4	1			stick		113
+```
 
 ### Prefixes, slots and class
 

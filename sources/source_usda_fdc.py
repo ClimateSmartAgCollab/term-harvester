@@ -99,7 +99,14 @@ Data tables  (written into sources/{key}.zip by -c, not enums)
     (0100), the USDA_Food_Category key.  The nutrient and derivation tables
     have four header rows: the column's group, its title, its ontology id,
     its UCUM unit; USDA_NRF has no group row and titles its columns
-    "Calcium, Ca %, ID:1087".  ``data_tables:`` picks some.
+    "Calcium, Ca %, ID:1087".
+    ``USDA_FF_Portions.tsv`` and ``USDA_SR_Portions.tsv``: FDC's household
+    measures (food_portion.csv), one row per portion of a food: amount,
+    measure unit, modifier, gram weight, and for a volume measure (cup,
+    tablespoon, fl oz ...; for SR Legacy read from the modifier's first
+    words) its UCUM code, its volume in mL and the household density (gram
+    weight / volume, g/mL).  Three header rows (title, ontology id, unit).
+    ``data_tables:`` picks some.
     The Engineering ToolBox tables are data tables of the Engineers_Toolbox
     source, in sources/ETB.zip.
 
@@ -2585,6 +2592,14 @@ _REFERENCE_VARIABLES = {
         "description": "Mass of a powdered, milled or granular food divided by the "
                        "volume it fills, spaces between particles included.",
         "etb": ("ETB_BD", "bulk_density_min_kg_per_m3", "bulk_density_max_kg_per_m3")},
+    "household_density": {
+        "title": "household measure density",
+        "ucum": "g/mL",
+        "description": "Gram weight of a household volume measure of the food (a cup, "
+                       "tablespoon, fluid ounce ...) divided by that volume: pieces or "
+                       "powder loose in the measure, so a bulk density for solids and a "
+                       "mass density for liquids. From the FDC portion tables "
+                       "(USDA_FF_Portions, USDA_SR_Portions)."},
     "ph": {
         "title": "pH",
         "meaning": "NCIT:C45997", "ucum": "[pH]",
@@ -2637,10 +2652,10 @@ def _build_reference_enumeration(key, source, zip_path):
         "title": "Reference Enumeration",
         "description": (
             "Physical variables that reference values for USDA foods are given in "
-            "(specific heat capacity, bulk density, pH, water content, nutrient "
-            "retention), each with its unit as a UCUM code: the columns of the "
-            "Engineering ToolBox tables in sources/ETB.zip and of the retention "
-            f"factor table in sources/{key}.zip."),
+            "(specific heat capacity, bulk density, household measure density, pH, "
+            "water content, nutrient retention), each with its unit as a UCUM code: "
+            "the columns of the Engineering ToolBox tables in sources/ETB.zip and of "
+            f"the retention factor and portion tables in sources/{key}.zip."),
         "permissible_values": pvs,
     }
     log_extraction(enum_key, doc_detail="hand-built", count=len(pvs))
@@ -2670,6 +2685,10 @@ def _build_reference_enumeration(key, source, zip_path):
 #   USDA_NRF.tsv            USDA Nutrient Retention Factors: one row per
 #                           retention code (food and cooking method), one
 #                           column per nutrient
+#   USDA_FF_Portions.tsv, USDA_SR_Portions.tsv
+#                           FDC household measures (food_portion.csv): one
+#                           row per portion, with the volume and household
+#                           density (g/mL) of a volume measure
 # The nutrient tables read food.csv, foundation_food.csv / sr_legacy_food.csv,
 # food_nutrient.csv and food_category.csv from this source's zip and the
 # config's nutrient_value_zips (the SR Legacy CSV download, and a Foundation
@@ -2690,8 +2709,11 @@ def _build_reference_enumeration(key, source, zip_path):
 _NUTRIENT_TABLES = (("USDA_FF", "Foundation Foods", "foundation_food.csv"),
                     ("USDA_SR", "SR Legacy", "sr_legacy_food.csv"))
 _NUTRIENT_PARTS = ("Analytic_Nutrients", "Derived_Nutrients", "Derivation")
-_DATA_TABLES = tuple(f"{p}_{part}" for p, _db, _f in _NUTRIENT_TABLES
-                     for part in _NUTRIENT_PARTS) + ("USDA_NRF",)
+_NUTRIENT_DATA_TABLES = tuple(f"{p}_{part}" for p, _db, _f in _NUTRIENT_TABLES
+                              for part in _NUTRIENT_PARTS)
+# {prefix}_Portions: the database's household measures (food_portion.csv).
+_PORTION_DATA_TABLES = tuple(f"{p}_Portions" for p, _db, _f in _NUTRIENT_TABLES)
+_DATA_TABLES = _NUTRIENT_DATA_TABLES + ("USDA_NRF",) + _PORTION_DATA_TABLES
 # FDC food_nutrient_source codes of analytical values: 1 Analytical or derived
 # from analytical, 6 aggregated from codes 1, 6, 12 and 13, 12 manufacturer's
 # analytical, 13 analytical data from the literature.  analytic_sources:
@@ -2706,6 +2728,27 @@ def _zip_rows(z, names, name):
     if name not in names:
         return []
     return csv.DictReader(io.TextIOWrapper(z.open(names[name]), encoding="utf-8-sig"))
+
+
+def _zip_foods(z, names, out, part):
+    """Add the foods of each FDC database list in open zip *z* to *out*.
+
+    out[database]["foods"][fdc_id] = {ndb, description, category}; also sets
+    out[database][part] to {} when new.  Returns {fdc_id: database}."""
+    cats = {r["id"]: (r.get("code", ""), r.get("description", ""))
+            for r in _zip_rows(z, names, "food_category.csv")}
+    food = {r["fdc_id"]: r for r in _zip_rows(z, names, "food.csv")}
+    which = {}
+    for _p, db, name in _NUTRIENT_TABLES:
+        for r in _zip_rows(z, names, name):
+            f = food.get(r["fdc_id"], {})
+            code, cdesc = cats.get(f.get("food_category_id") or "", ("", ""))
+            which[r["fdc_id"]] = db
+            out.setdefault(db, {"foods": {}, part: {}})["foods"][r["fdc_id"]] = {
+                "ndb": _ndb_key(r.get("NDB_number") or ""),
+                "description": f.get("description", ""),
+                "category": code or cdesc}
+    return which
 
 
 def _read_fdc_values(key, source):
@@ -2726,19 +2769,7 @@ def _read_fdc_values(key, source):
                      if not os.path.basename(n).startswith(".")}
             if "food_nutrient.csv" not in names:
                 continue
-            cats = {r["id"]: (r.get("code", ""), r.get("description", ""))
-                    for r in _zip_rows(z, names, "food_category.csv")}
-            food = {r["fdc_id"]: r for r in _zip_rows(z, names, "food.csv")}
-            which = {}
-            for _p, db, name in _NUTRIENT_TABLES:
-                for r in _zip_rows(z, names, name):
-                    f = food.get(r["fdc_id"], {})
-                    code, cdesc = cats.get(f.get("food_category_id") or "", ("", ""))
-                    which[r["fdc_id"]] = db
-                    out.setdefault(db, {"foods": {}, "values": {}})["foods"][r["fdc_id"]] = {
-                        "ndb": _ndb_key(r.get("NDB_number") or ""),
-                        "description": f.get("description", ""),
-                        "category": code or cdesc}
+            which = _zip_foods(z, names, out, "values")
             kept = 0
             for r in _zip_rows(z, names, "food_nutrient.csv"):
                 db = which.get(r.get("fdc_id"))
@@ -2924,12 +2955,165 @@ def _retention_table(key, source, zip_path, enums):
     return text, len(rows), len(cols)
 
 
+# Household measures that are volumes: FDC measure unit name -> (UCUM code,
+# millilitres).  US customary measures, as FDC and SR Legacy use them (a cup
+# is 8 US fluid ounces, 236.59 mL, not the 240 mL nutrition labelling cup).
+_VOLUME_MEASURES = {
+    "cup": ("[cup_us]", 236.5882365),
+    "tablespoon": ("[tbs_us]", 14.78676478125),
+    "teaspoon": ("[tsp_us]", 4.92892159375),
+    "fl oz": ("[foz_us]", 29.5735295625),
+    "pint": ("[pt_us]", 473.176473),
+    "quart": ("[qt_us]", 946.352946),
+    "gallon": ("[gal_us]", 3785.411784),
+    "liter": ("L", 1000.0),
+    "milliliter": ("mL", 1.0),
+    "cubic inch": ("[cin_i]", 16.387064),
+    "cubic centimeter": ("cm3", 1.0),
+}
+# Other spellings of those measures, as SR Legacy writes them in a portion's
+# modifier ("tbsp", "cups, chopped").
+_VOLUME_ALIASES = {
+    "cups": "cup", "tbsp": "tablespoon", "tablespoons": "tablespoon",
+    "tsp": "teaspoon", "teaspoons": "teaspoon", "fluid ounce": "fl oz",
+    "fluid ounces": "fl oz", "pints": "pint", "quarts": "quart", "gallons": "gallon",
+    "liters": "liter", "litre": "liter", "litres": "liter", "l": "liter",
+    "ml": "milliliter", "milliliters": "milliliter", "cubic inches": "cubic inch",
+    "cc": "cubic centimeter", "cubic centimeters": "cubic centimeter",
+}
+_VOLUME_RE = re.compile(
+    r"^\s*(" + "|".join(sorted((re.escape(n) for n in list(_VOLUME_MEASURES)
+                                 + list(_VOLUME_ALIASES)), key=len, reverse=True))
+    + r")\b", re.I)
+# A modifier that says the measure holds something other than the food
+# weighed gives no household density: what the food makes ("cup (makes 1 cup
+# reconstituted milk)", "cup, dry, yields": cooked weight from a cup of dry),
+# or the food with its refuse ("cup, with pits, yields", "cup, in shell, edible
+# yield").  "cup, fluid (yields 2 cups whipped)" weighs the measured fluid, so
+# it keeps its density.
+_NOT_DENSITY_RE = re.compile(
+    r"\b(makes|to make|reconstitut\w*|yields?|in shells?|with (pits|hulls|refuse|shells?))\b",
+    re.I)
+_DENSITY_ANYWAY_RE = re.compile(r"\bfluid \(yields\b", re.I)
+
+
+def _volume_measure(unit_name, modifier):
+    """(measure name, UCUM code, mL) of a portion's volume measure, or None.
+
+    The FDC measure unit names it (Foundation Foods); where FDC gives none
+    ("undetermined", as for every SR Legacy portion), the modifier's first
+    words do ("cup, chopped", "tbsp")."""
+    name = (unit_name or "").strip().lower()
+    name = _VOLUME_ALIASES.get(name, name)
+    if name not in _VOLUME_MEASURES:
+        m = _VOLUME_RE.match(modifier or "")
+        if not m:
+            return None
+        name = m.group(1).lower()
+        name = _VOLUME_ALIASES.get(name, name)
+    return (name,) + _VOLUME_MEASURES[name]
+
+
+def _number(value, places):
+    """*value* rounded to *places* decimals, written without trailing zeros."""
+    text = f"{value:.{places}f}".rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def _read_fdc_portions(key, source):
+    """{database: {"foods": {fdc_id: info}, "portions": {portion id: row}}}
+    from food_portion.csv in this zip and nutrient_value_zips; a row is
+    food_portion.csv's with "unit" set to its measure unit name."""
+    out = {}
+    paths = [f"sources/{key}.zip"] + list(source.get("nutrient_value_zips") or [])
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        with zipfile.ZipFile(path) as z:
+            names = {os.path.basename(n): n for n in z.namelist()
+                     if not os.path.basename(n).startswith(".")}
+            if "food_portion.csv" not in names:
+                continue
+            units = {r["id"]: r.get("name", "") for r in _zip_rows(z, names, "measure_unit.csv")}
+            which = _zip_foods(z, names, out, "portions")
+            kept = 0
+            for r in _zip_rows(z, names, "food_portion.csv"):
+                db = which.get(r.get("fdc_id"))
+                if not db:
+                    continue
+                r = dict(r)
+                r["unit"] = units.get(r.get("measure_unit_id") or "", "")
+                out[db]["portions"][r.get("id") or str(len(out[db]["portions"]))] = r
+                kept += 1
+            print(f"  Read {kept} portions for {len(which)} foods from {path}")
+    return out
+
+
+_PORTION_TITLES = ["NDB_number", "fdc_id", "description", "food category", "seq_num",
+                   "amount", "measure unit", "measure unit UCUM", "modifier",
+                   "portion description", "gram weight", "measure volume",
+                   "household density", "data points", "footnote"]
+
+
+def _portion_table(db, data, keep=None):
+    """(table text, rows, foods, rows with a household density) for *db*.
+
+    One row per FDC portion (household measure) of a food: its amount, measure
+    unit and modifier as FDC gives them, its gram weight, and, where the
+    measure is a volume (cup, tablespoon, fl oz ...), that volume in mL and
+    the household density gram weight / volume in g/mL.  *keep*, if given,
+    is the set of NDB numbers whose rows are kept."""
+    foods = data["foods"]
+    rows, dense, fed = [], 0, set()
+    portions = sorted(data["portions"].values(),
+                      key=lambda r: (_natural_key(foods[r["fdc_id"]]["category"]),
+                                     foods[r["fdc_id"]]["description"].lower(),
+                                     _natural_key(r.get("seq_num") or ""),
+                                     _natural_key(r.get("id") or "")))
+    for r in portions:
+        f = foods[r["fdc_id"]]
+        if keep is not None and f["ndb"] not in keep:
+            continue
+        unit = r.get("unit") or ""
+        modifier = (r.get("modifier") or "").strip()
+        ucum = volume = density = ""
+        measure = _volume_measure(unit, modifier)
+        if measure:
+            unit, ucum, ml = measure
+            try:
+                amount = float(r.get("amount") or 1)
+                grams = float(r.get("gram_weight") or "")
+            except ValueError:
+                amount = grams = 0
+            if amount > 0:
+                volume = _number(amount * ml, 2)
+                if grams > 0 and (not _NOT_DENSITY_RE.search(modifier)
+                                  or _DENSITY_ANYWAY_RE.search(modifier)):
+                    density = _number(grams / (amount * ml), 3)
+                    dense += 1
+        elif unit.lower() == "undetermined":
+            unit = ""
+        fed.add(r["fdc_id"])
+        rows.append([f["ndb"], r["fdc_id"], f["description"], f["category"],
+                     r.get("seq_num") or "", r.get("amount") or "", unit, ucum, modifier,
+                     (r.get("portion_description") or "").strip(), r.get("gram_weight") or "",
+                     volume, density, r.get("data_points") or "",
+                     (r.get("footnote") or "").strip()])
+    ids = [""] * len(_PORTION_TITLES)
+    ids[2] = "rdfs:label"
+    units = [""] * len(_PORTION_TITLES)
+    units[_PORTION_TITLES.index("gram weight")] = "g"
+    units[_PORTION_TITLES.index("measure volume")] = "mL"
+    units[_PORTION_TITLES.index("household density")] = "g/mL"
+    return _table_text(None, _PORTION_TITLES, ids, units, rows), len(rows), len(fed), dense
+
+
 def _write_data_tables(key, source, enums):
     """Write the data tables listed in data_tables: into sources/{key}.zip."""
     wanted = list(source.get("data_tables") or _DATA_TABLES)
     zip_path = f"sources/{key}.zip"
     members = {}
-    if set(_DATA_TABLES[:-1]) & set(wanted):
+    if set(_NUTRIENT_DATA_TABLES) & set(wanted):
         data = _read_fdc_values(key, source)
         info = _derivation_info(zip_path, source)
         analytic = {str(x) for x in (source.get("analytic_sources") or _ANALYTIC_SOURCES)}
@@ -2958,6 +3142,24 @@ def _write_data_tables(key, source, enums):
                 if name in wanted:
                     members[f"{name}.tsv"] = texts[part]
                     print(f"  {name}.tsv ({db}): {n} foods, {c} nutrients")
+    portion_names = [n for n in _PORTION_DATA_TABLES if n in wanted]
+    if portion_names:
+        portions = _read_fdc_portions(key, source)
+        for prefix, db, _list in _NUTRIENT_TABLES:
+            name = f"{prefix}_Portions"
+            if name not in portion_names:
+                continue
+            if not (portions.get(db) or {}).get("portions"):
+                print(f"  Note: no {db} portions (food_portion.csv); {name}.tsv skipped. "
+                      f"Add that CSV download to nutrient_value_zips.")
+                continue
+            keep = None
+            if db == "SR Legacy" and str(source.get("sr_legacy_foods") or "foodon") != "all":
+                keep = _foodon_ndbs(enums)
+            text, n, nf, dense = _portion_table(db, portions[db], keep)
+            members[f"{name}.tsv"] = text
+            print(f"  {name}.tsv ({db}): {n} portions of {nf} foods, {dense} with a "
+                  f"household density")
     if "USDA_NRF" in wanted:
         text, n, c = _retention_table(key, source, zip_path, enums)
         if text:

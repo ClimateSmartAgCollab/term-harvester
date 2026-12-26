@@ -352,7 +352,7 @@ Check source section for details on command line configuration.
 | **Human and animal health** | |
 | [`CODEX`](#codex-alimentarius-gsfa-food-additives-codex)<br>~640 terms | FAO/WHO Codex General Standard for Food Additives listing all internationally permitted additives by food category.<br>(URL from `fao.org/gsfaonline/docs/` or `fao.org/input/download/standards/4/CXS_192`, pre-download) |
 | [`E_NUMBER`](#e-numbers-wikidata-p628-e_number)<br>~580 terms | EU/UK food additive E numbers with functional-use annotations, organised by numeric range category, sourced from Wikidata.<br>(URL matches `wikidata.org/wiki/Q207810` or Wikidata SPARQL URL containing `P628`, pre-download) |
-| [`USDA_FDC`](#usda-fdc-reference-terms-fooddata-central-usda_fdc)<br>~470 nutrients | USDA FoodData Central Foundation Foods CSV release; enumerations built from its tables, `USDA_FDC_Nutrient` (all FDC nutrients grouped under macronutrient / micronutrient / other food component), `USDA_SR_Nutrient` (the same nutrients by legacy SR nutrient number), `CDNO_Nutrient` (ChEBI/CDNO view), `USDA_Food_Category` (FDC food categories), `USDA_FDC_Derivation` (FDC's nutrient value derivation codes under their sources), `USDA_Single_Taxon_Food` (single-organism SR Legacy and Foundation foods with FoodOn mappings, from the FoodOn / USDA mapping sheet, and Engineering ToolBox bulk density, specific heat, pH and water content mappings), `USDA_Multi_Component_Food` (multi-component foods such as mayonnaise that a reference table names) and `Reference_Enumeration` (the physical variables of the reference data tables, with UCUM units); also writes Foundation Foods and SR Legacy nutrient tables, analytic and derived values apart, each with a derivation code table (`USDA_FF_Analytic_Nutrients`, `USDA_FF_Derived_Nutrients`, `USDA_FF_Derivation`, and the same for `USDA_SR`), and the USDA Nutrient Retention Factor table (`USDA_NRF`) into its zip.<br>(URL `fdc.nal.usda.gov/download-datasets`, an `fdc-datasets/FoodData_Central_foundation_food_csv_*.zip` URL, or a local copy of that zip; pre-download) |
+| [`USDA_FDC`](#usda-fdc-reference-terms-fooddata-central-usda_fdc)<br>~470 nutrients | USDA FoodData Central Foundation Foods CSV release; enumerations built from its tables, `USDA_FDC_Nutrient` (all FDC nutrients grouped under macronutrient / micronutrient / other food component), `USDA_SR_Nutrient` (the same nutrients by legacy SR nutrient number), `CDNO_Nutrient` (ChEBI/CDNO view), `USDA_Food_Category` (FDC food categories), `USDA_FDC_Derivation` (FDC's nutrient value derivation codes under their sources), `USDA_Single_Taxon_Food` (single-organism SR Legacy and Foundation foods with FoodOn mappings, from the FoodOn / USDA mapping sheet, and Engineering ToolBox bulk density, specific heat, pH and water content mappings), `USDA_Multi_Component_Food` (multi-component foods such as mayonnaise that a reference table names) and `Reference_Enumeration` (the physical variables of the reference data tables, with UCUM units); also writes Foundation Foods and SR Legacy nutrient tables, analytic and derived values apart, each with a derivation code table (`USDA_FF_Analytic_Nutrients`, `USDA_FF_Derived_Nutrients`, `USDA_FF_Derivation`, and the same for `USDA_SR`), the USDA Nutrient Retention Factor table (`USDA_NRF`), and FDC portion tables (`USDA_FF_Portions`, `USDA_SR_Portions`: household measures with gram weights, and the volume and household density of volume measures) into its zip.<br>(URL `fdc.nal.usda.gov/download-datasets`, an `fdc-datasets/FoodData_Central_foundation_food_csv_*.zip` URL, or a local copy of that zip; pre-download) |
 | [`ETB`, `ETB_BD`, `ETB_SHC_Isobaric_Food`, `ETB_SHC_Isobaric_Liquid`, `ETB_SHC_Isobaric_Solid`, `ETB_SHC_Isobaric_Water`, `ETB_DENSITY`, `ETB_PH`, `ETB_STORAGE`, `ETB_WATER`](#engineering-toolbox-food-tables-engineers_toolbox-etb)<br>3 to 398 materials per table | Engineering ToolBox tables: bulk density, specific heat of foods, liquids, solids and water, density of common products, pH, fruit and vegetable storage conditions and water content, each an enum of its materials, with the table values (metric) stored as TSVs in `sources/ETB.zip`.<br>(URL `www.engineeringtoolbox.com/` for all nine, one of the table page URLs, or a saved copy of a table page) |
 | [`FOODON_REF`](#foodon-reference-ingredients-foodon_reference_ingredient-foodon_ref)<br>~3,900 FoodOn terms | FoodOn's edit file and imports as the hub for the food reference sources: `FOODON_Reference_Food` (the FoodOn terms that USDA FDC foods and Engineering ToolBox rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn / USDA mapping sheet keyed by FoodOn term); matches every ETB row to FoodOn and keeps the curated result in an SSSOM file.<br>(URL or path ending `foodon-edit.ofn`; needs the USDA_FDC and ETB sources) |
 | [`LOINC`](#loinc-codesystems-and-valuesets)<br>varies by ValueSet | HL7 LOINC listing page covering all available clinical observation, lab test, and measurement code systems and value sets.<br>(URL from `terminology.hl7.org` with `.html` extension — listing page, not a single ValueSet/CodeSystem detail) |
@@ -2029,6 +2029,7 @@ of one kind sit under a group value (`is_a`).
 | | just below freezing | `kJ/(kg.K)` | | ETB value below freezing |
 | | at boiling point | `kJ/(kg.K)` | | no source yet |
 | | bulk density | `kg/m3` | NCIT:C134260 (Powder Bulk Density) | ETB bulk density |
+| | household measure density | `g/mL` | | FDC portion tables (`USDA_FF_Portions`, `USDA_SR_Portions`) |
 | | pH | `[pH]` | NCIT:C45997 | ETB pH |
 | water content (AGROVOC:c_4886) | before drying | `%` | | ETB water content |
 | | after drying | `%` | | ETB water content |
@@ -2050,7 +2051,7 @@ and `NCIT` prefixes.
 
 **Data tables.**  `-c` also writes these TSVs into `sources/USDA_FDC_Reference_Terms.zip`
 when their inputs are at hand; the config's `data_tables:` list picks some
-(default: all seven).
+(default: all nine).
 
 | Table | Rows | Columns | Read from |
 |---|---|---|---|
@@ -2061,8 +2062,10 @@ when their inputs are at hand; the config's `data_tables:` list picks some
 | `USDA_SR_Derived_Nutrients.tsv` | the same | the same, the values that are not analytic | the same |
 | `USDA_SR_Derivation.tsv` | the same | the same, the `USDA_FDC_Derivation` code of each value | the same |
 | `USDA_NRF.tsv` (USDA Nutrient Retention Factors) | retention codes (a food and cooking method), with the FDC food category | one per nutrient, true retention % | `retn06.txt` in this zip, or `retention_factors_file` |
+| `USDA_FF_Portions.tsv` | Foundation Foods household measures (portions), one per row | amount, measure unit and modifier, gram weight; for a volume measure its UCUM code, volume (mL) and household density (g/mL) | this zip's `food_portion.csv` |
+| `USDA_SR_Portions.tsv` | SR Legacy portions of the foods that `USDA_Single_Taxon_Food` gives a FoodOn term | the same | the SR Legacy CSV download, in `nutrient_value_zips` |
 
-All seven sit in `sources/USDA_FDC_Reference_Terms.zip`, beside the FDC
+All nine sit in `sources/USDA_FDC_Reference_Terms.zip`, beside the FDC
 files and `food_category.csv` they are built from.  The food category column
 holds the FDC food category code (`0100`), the key of its `USDA_Food_Category`
 value.  The nutrient and derivation tables have four header rows: the
@@ -2097,6 +2100,40 @@ Factors, Release 6 (`retn06.txt`: 270 retention codes, 26 nutrients, which
 nutrient through `nutrient.csv`'s `nutrient_nbr`, and turns its two-digit
 food group into the FDC food category code (`01` is `0100`).  The Engineering ToolBox tables are data tables of the
 Engineers_Toolbox source, in `sources/ETB.zip`.
+
+The portion tables, `USDA_FF_Portions.tsv` and `USDA_SR_Portions.tsv`, list
+FDC's household measures (`food_portion.csv`): one row per portion of a food,
+with its amount, measure unit and modifier as FDC gives them, and its gram
+weight.  Where the measure is a volume (cup, tablespoon, teaspoon, fl oz,
+pint, quart, gallon, liter, milliliter, cubic inch, cubic centimeter),
+`measure unit UCUM` gives its UCUM code (`[cup_us]`), `measure volume` the
+volume in mL (US customary measures: a cup is 236.59 mL, not the 240 mL
+labelling cup) and `household density` the gram weight divided by that
+volume, in g/mL.  SR Legacy portions name their measure only in the modifier
+(`cup, chopped`, `tbsp`), so the measure is read from its first words.  No
+density is given where the modifier says the measure holds something other
+than the food weighed: what the food makes (`cup (makes 1 cup reconstituted
+milk)`, `cup, dry, yields`) or the food with its refuse (`cup, with pits,
+yields`, `cup, in shell, edible yield`); `cup, fluid (yields 2 cups whipped)`
+keeps its density.  A household density is a bulk density for pieces and
+powders, loose in the measure, so it changes with how the food is cut (compare
+`cup, chopped` and `cup, sliced`), and a mass density for liquids.  The
+portion tables have three header rows: title, ontology id (`rdfs:label` over
+the description) and unit (`g`, `mL`, `g/mL`).  The Foundation Foods table
+has the portions of the foods in `foundation_food.csv` only (2026-10-29
+release: 123 portions of 83 foods, 48 with a density); FDC's other portions
+in that zip weigh single sample items.  SR Legacy rows follow
+`sr_legacy_foods:` as the nutrient tables do: 7645 portions of 3889 foods,
+2289 densities for 1646 foods (all foods: 14,449 portions, 4384 densities for
+3214 foods).
+
+```
+NDB_number	fdc_id	description	food category	seq_num	amount	measure unit	measure unit UCUM	modifier	portion description	gram weight	measure volume	household density	data points	footnote
+		rdfs:label
+										g	mL	g/mL
+1001	173410	Butter, salted	0100	2	1	tablespoon	[tbs_us]	tbsp		14.2	14.79	0.96
+1001	173410	Butter, salted	0100	4	1			stick		113
+```
 
 ```yaml
   USDA_FDC_Reference_Terms:
@@ -3288,7 +3325,7 @@ echo $ANTHROPIC_API_KEY
 | `source_loc_classification.py` | `content_type: LOC_CLASSIFICATION` — Library of Congress Classification; downloads HTML index + ~20 class PDFs; hierarchy via numeric range containment | [Index](https://www.loc.gov/catdir/cpso/lcco/) |
 | `source_codex.py` | `content_type: CODEX` — FAO/WHO Codex General Standard for Food Additives (CXS 192-1995) PDF; produces three enums per revision year: food categories (dotted-decimal hierarchy), TABLE ONE additives (INS codes), and footnotes | [GSFA PDF](https://www.fao.org/gsfaonline/docs/CXS_192e.pdf) |
 | `source_enumber.py` | `content_type: E_NUMBER` — EU/UK food additive E numbers via Wikidata SPARQL property P628; fetches labels, `schema:description`, and P366 functional-use values; produces a two-level enum with nine EU numeric range parent PVs; `meaning` compressed to `wd:Qxxx` | [Wikidata Q207810](https://www.wikidata.org/wiki/Q207810) |
-| `source_usda_fdc.py` | `content_type: USDA_FDC` — USDA FoodData Central Foundation Foods CSV zip; builds enums from its tables (`USDA_FDC_Nutrient` and `USDA_SR_Nutrient` from `nutrient.csv`, `CDNO_Nutrient` mapped to ChEBI via CDNO, `USDA_Food_Category` from `food_category.csv`; `USDA_Single_Taxon_Food` and `USDA_Multi_Component_Food` from the FoodOn / USDA mapping sheet with Engineering ToolBox bulk density, specific heat, pH and water content mappings, and `Reference_Enumeration`; writes Foundation Foods and SR Legacy analytic and derived nutrient tables and derivation code tables (`USDA_FF_Analytic_Nutrients`, `USDA_FF_Derived_Nutrients`, `USDA_FF_Derivation`, and the same for `USDA_SR`) and the USDA Nutrient Retention Factor table (`USDA_NRF`) into its zip) | [FDC download page](https://fdc.nal.usda.gov/download-datasets) |
+| `source_usda_fdc.py` | `content_type: USDA_FDC` — USDA FoodData Central Foundation Foods CSV zip; builds enums from its tables (`USDA_FDC_Nutrient` and `USDA_SR_Nutrient` from `nutrient.csv`, `CDNO_Nutrient` mapped to ChEBI via CDNO, `USDA_Food_Category` from `food_category.csv`; `USDA_Single_Taxon_Food` and `USDA_Multi_Component_Food` from the FoodOn / USDA mapping sheet with Engineering ToolBox bulk density, specific heat, pH and water content mappings, and `Reference_Enumeration`; writes Foundation Foods and SR Legacy analytic and derived nutrient tables and derivation code tables (`USDA_FF_Analytic_Nutrients`, `USDA_FF_Derived_Nutrients`, `USDA_FF_Derivation`, and the same for `USDA_SR`) the USDA Nutrient Retention Factor table (`USDA_NRF`) and the FDC portion tables (`USDA_FF_Portions`, `USDA_SR_Portions`) into its zip) | [FDC download page](https://fdc.nal.usda.gov/download-datasets) |
 | `source_engineers_toolbox.py` | `content_type: ETB` — Engineering ToolBox tables (bulk density, specific heat of foods, liquids, solids and water, density, pH, storage conditions, water content), one parser per table; stores each table page's table, metric columns only, as `{key}.tsv` in `sources/ETB.zip`; one enum per table keyed by material; a main `ETB` entry or one entry per table (`ETB_BD`, `ETB_SHC_Isobaric_Food`, `ETB_SHC_Isobaric_Liquid`, `ETB_SHC_Isobaric_Solid`, `ETB_DENSITY`, `ETB_PH`, `ETB_STORAGE`, `ETB_WATER`); `-a` also takes a saved page (HTML or .mhtml) | [Engineering ToolBox](https://www.engineeringtoolbox.com/) |
 | `source_foodon_reference.py` | `content_type: FOODON_REF` — FoodOn `foodon-edit.ofn` and its catalog imports in one zip; matches Engineering ToolBox rows to FoodOn (review table `{key}_etb_candidates.tsv`, curated SSSOM file `{key}_mappings.tsv`); builds `FOODON_Reference_Food` (FoodOn terms with their USDA SR Legacy / Foundation Foods foods and ETB rows, `is_a` FoodOn parents) and `FOODON_FDC_Map` (the USDA_FDC source's FoodOn mappings turned around) | [FoodOn on GitHub](https://github.com/FoodOntology/foodon) |
 | `source_cansis_glossary.py` | `content_type: CANSIS_GLOSSARY` — CANSIS Glossary of Terms in Soil Science; downloads all A-Z letter pages (EN + FR) into a zip; parses `<dl>` term/definition pairs; FR locale extensions handled by `source_cansis_translate.py` (separate utility, requires `deep-translator`) | [Glossary index](https://sis.agr.gc.ca/cansis/glossary/) |
