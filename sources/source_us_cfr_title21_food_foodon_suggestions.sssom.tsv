@@ -1,0 +1,204 @@
+#curie_map:
+#  CFR21: https://www.ecfr.gov/current/title-21/section-
+#  FOODON: http://purl.obolibrary.org/obo/FOODON_
+#  semapv: https://w3id.org/semapv/vocab/
+#  skos: http://www.w3.org/2004/02/skos/core#
+#mapping_set_id: https://github.com/ClimateSmartAgCollab/term-harvester/cfr_title21_food_foodon_suggestions
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+#comment: Unreviewed, scripted suggestions (FoodOn master 81363ed, 2026-12-24). predicate_id is a guess from the kind of match; set it and add author_id once reviewed.
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+CFR21:102.23	Peanut spreads	skos:exactMatch	FOODON:03315707	peanut spread	semapv:LexicalMatching	label match
+CFR21:102.26	Frozen “heat and serve” dinners	skos:closeMatch	FOODON:03400139	multicomponent meal (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:102.28	Foods packaged for use in the preparation of “main dishes” or “dinners”	skos:closeMatch	FOODON:03400139	multicomponent meal (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:102.46	Pacific whiting	skos:exactMatch	FOODON:03411137	pacific whiting	semapv:LexicalMatching	label match
+CFR21:102.47	Bonito	skos:exactMatch	FOODON:03411264	bonito	semapv:LexicalMatching	label match
+CFR21:102.54	Seafood cocktails	skos:exactMatch	FOODON:03308813	seafood cocktail	semapv:LexicalMatching	label match
+CFR21:131.110	Milk	skos:exactMatch	FOODON:03420113	mammalian milk or milk component	semapv:UnspecifiedMatching	FoodOn definition cites this section
+CFR21:131.120	Sweetened condensed milk	skos:exactMatch	FOODON:03304384	sweetened condensed milk	semapv:LexicalMatching	label match
+CFR21:131.125	Nonfat dry milk	skos:exactMatch	FOODON:03301657	nonfat dry milk	semapv:LexicalMatching	label match
+CFR21:131.127	Nonfat dry milk fortified with vitamins A and D	skos:exactMatch	FOODON:03316775	nonfat dry milk (vitamin a and d fortified)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:131.130	Evaporated milk	skos:exactMatch	FOODON:03301505	evaporated milk	semapv:LexicalMatching	label match
+CFR21:131.150	Heavy cream	skos:exactMatch	FOODON:03420161	mammalian heavy cream (36%+)	semapv:UnspecifiedMatching	FoodOn definition cites this section
+CFR21:131.155	Light cream	skos:exactMatch	FOODON:03420160	mammalian light cream (18%-30%)	semapv:UnspecifiedMatching	FoodOn definition cites this section
+CFR21:131.157	Light whipping cream	skos:exactMatch	FOODON:03301796	light whipping cream	semapv:LexicalMatching	label match
+CFR21:131.160	Sour cream	skos:exactMatch	FOODON:03302515	sour cream	semapv:LexicalMatching	label match
+CFR21:131.162	Acidified sour cream	skos:exactMatch	FOODON:03301491	sour cream (acidified)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:131.170	Eggnog	skos:exactMatch	FOODON:03301802	eggnog	semapv:LexicalMatching	label match
+CFR21:131.180	Half-and-half	skos:exactMatch	FOODON:03301794	half and half	semapv:LexicalMatching	label match
+CFR21:131.200	Yogurt	skos:exactMatch	FOODON:00001014	yogurt food product	semapv:LexicalMatching	exact synonym match
+CFR21:133.103	Asiago medium cheese	skos:exactMatch	FOODON:03315066	cheese asiago medium	semapv:LexicalMatching	label match (same words, other order)
+CFR21:133.106	Blue cheese	skos:exactMatch	FOODON:00001065	blue cheese food product	semapv:LexicalMatching	"label match (with ""food product"" added)"
+CFR21:133.108	Brick cheese	skos:exactMatch	FOODON:03310297	brick cheese	semapv:LexicalMatching	label match
+CFR21:133.109	Brick cheese for manufacturing	skos:exactMatch	FOODON:03316847	brick cheese for manufacturing	semapv:LexicalMatching	label match
+CFR21:133.111	Caciocavallo siciliano cheese	skos:exactMatch	FOODON:03315068	caciocavallo siciliano cheese	semapv:LexicalMatching	label match
+CFR21:133.113	Cheddar cheese	skos:exactMatch	FOODON:03302458	cheddar cheese	semapv:LexicalMatching	label match
+CFR21:133.114	Cheddar cheese for manufacturing	skos:exactMatch	FOODON:03316848	cheddar cheese (for manufacturing)	semapv:LexicalMatching	label match
+CFR21:133.116	Low sodium cheddar cheese	skos:exactMatch	FOODON:03316849	cheddar cheese (low sodium)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:133.118	Colby cheese	skos:exactMatch	FOODON:03303856	colby cheese	semapv:LexicalMatching	label match
+CFR21:133.119	Colby cheese for manufacturing	skos:exactMatch	FOODON:03316853	colby cheese (for manufacturing)	semapv:LexicalMatching	label match
+CFR21:133.121	Low sodium colby cheese	skos:exactMatch	FOODON:03316854	cheese colby low sodium	semapv:LexicalMatching	label match (same words, other order)
+CFR21:133.123	Cold-pack and club cheese	skos:exactMatch	FOODON:03301742	cold-pack cheese	semapv:LexicalMatching	label match (first name of a combined heading)
+CFR21:133.123	Cold-pack and club cheese	skos:closeMatch	FOODON:03400116	cold-pack cheese product (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.123	Cold-pack and club cheese	skos:closeMatch	FOODON:03400280	cold-pack cheese (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.124	Cold-pack cheese food	skos:exactMatch	FOODON:03302989	cold-pack cheese food	semapv:LexicalMatching	label match
+CFR21:133.124	Cold-pack cheese food	skos:closeMatch	FOODON:03400126	cold-pack cheese food (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:133.125	Cold-pack cheese food with fruits, vegetables, or meats	skos:closeMatch	FOODON:03400126	cold-pack cheese food (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.128	Cottage cheese	skos:exactMatch	FOODON:03301605	cottage cheese	semapv:LexicalMatching	label match
+CFR21:133.133	Cream cheese	skos:exactMatch	FOODON:03301889	cream cheese	semapv:LexicalMatching	label match
+CFR21:133.136	Washed curd and soaked curd cheese	skos:exactMatch	FOODON:03301731	washed curd cheese	semapv:LexicalMatching	label match (first name of a combined heading)
+CFR21:133.138	Edam cheese	skos:exactMatch	FOODON:03302971	edam cheese	semapv:LexicalMatching	label match
+CFR21:133.140	Gammelost cheese	skos:exactMatch	FOODON:03301737	gammelost cheese	semapv:LexicalMatching	label match
+CFR21:133.141	Gorgonzola cheese	skos:exactMatch	FOODON:03303502	gorgonzola cheese	semapv:LexicalMatching	label match
+CFR21:133.142	Gouda cheese	skos:exactMatch	FOODON:03303514	gouda cheese	semapv:LexicalMatching	label match
+CFR21:133.144	Granular and stirred curd cheese	skos:exactMatch	FOODON:03301732	granular cheese	semapv:LexicalMatching	label match (first name of a combined heading)
+CFR21:133.145	Granular cheese for manufacturing	skos:exactMatch	FOODON:03316859	granular cheese (for manufacturing)	semapv:LexicalMatching	label match
+CFR21:133.146	Grated cheeses	skos:exactMatch	FOODON:03302803	grated cheese	semapv:LexicalMatching	label match
+CFR21:133.147	Grated American cheese food	skos:closeMatch	FOODON:03400291	grated cheese food (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.148	Hard grating cheeses	skos:exactMatch	FOODON:00001946	hard grating cheese food product	semapv:LexicalMatching	"label match (with ""food product"" added)"
+CFR21:133.148	Hard grating cheeses	skos:closeMatch	FOODON:03400290	hard grating cheese (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:133.149	Gruyere cheese	skos:exactMatch	FOODON:03303686	gruyere cheese	semapv:LexicalMatching	label match
+CFR21:133.150	Hard cheeses	skos:exactMatch	FOODON:03301738	hard cheese	semapv:LexicalMatching	label match
+CFR21:133.150	Hard cheeses	skos:closeMatch	FOODON:03400186	hard cheese (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:133.152	Limburger cheese	skos:exactMatch	FOODON:03303664	Limburger cheese	semapv:LexicalMatching	label match
+CFR21:133.153	Monterey cheese and monterey jack cheese	skos:exactMatch	FOODON:03302918	Monterey Jack cheese (pasteurized)	semapv:LexicalMatching	exact synonym match (same words, other order)
+CFR21:133.155	Mozzarella cheese and scamorza cheese	skos:exactMatch	FOODON:03303578	mozzarella cheese	semapv:LexicalMatching	label match (first name of a combined heading)
+CFR21:133.160	Muenster and munster cheese	skos:exactMatch	FOODON:03303682	muenster cheese	semapv:LexicalMatching	label match (first name of a combined heading)
+CFR21:133.164	Nuworld cheese	skos:exactMatch	FOODON:03316864	cheese nuworld	semapv:LexicalMatching	label match (same words, other order)
+CFR21:133.167	Pasteurized blended cheese	skos:exactMatch	FOODON:00002088	pasteurized blended cheese food product	semapv:LexicalMatching	"label match (with ""food product"" added)"
+CFR21:133.167	Pasteurized blended cheese	skos:closeMatch	FOODON:03400117	pasteurized cheese product (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.167	Pasteurized blended cheese	skos:closeMatch	FOODON:03400145	pasteurized blended cheese (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:133.168	Pasteurized blended cheese with fruits, vegetables, or meats	skos:exactMatch	FOODON:03316865	pasteurized blended cheese with fruits vegetables or meats	semapv:LexicalMatching	label match
+CFR21:133.169	Pasteurized process cheese	skos:exactMatch	FOODON:03301740	pasteurized process cheese	semapv:LexicalMatching	label match
+CFR21:133.169	Pasteurized process cheese	skos:closeMatch	FOODON:03400110	pasteurized process cheese (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:133.170	Pasteurized process cheese with fruits, vegetables, or meats	skos:exactMatch	FOODON:03316866	pasteurized process cheese with fruits vegetables or meats	semapv:LexicalMatching	label match
+CFR21:133.170	Pasteurized process cheese with fruits, vegetables, or meats	skos:closeMatch	FOODON:03400110	pasteurized process cheese (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.171	Pasteurized process pimento cheese	skos:exactMatch	FOODON:03316867	pasteurized process pimento cheese	semapv:LexicalMatching	label match
+CFR21:133.171	Pasteurized process pimento cheese	skos:closeMatch	FOODON:03400110	pasteurized process cheese (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.173	Pasteurized process cheese food	skos:exactMatch	FOODON:03303517	pasteurized process cheese food	semapv:LexicalMatching	label match
+CFR21:133.173	Pasteurized process cheese food	skos:closeMatch	FOODON:03400111	pasteurized process cheese food (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:133.175	Pasteurized cheese spread	skos:exactMatch	FOODON:00002090	pasteurized cheese spread food product	semapv:LexicalMatching	"label match (with ""food product"" added)"
+CFR21:133.175	Pasteurized cheese spread	skos:closeMatch	FOODON:03400266	pasteurized cheese spread (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:133.176	Pasteurized cheese spread with fruits, vegetables, or meats	skos:exactMatch	FOODON:03315194	cheese spread with fruits vegetables or meats pasteurized	semapv:LexicalMatching	label match (word order changed)
+CFR21:133.176	Pasteurized cheese spread with fruits, vegetables, or meats	skos:closeMatch	FOODON:03400266	pasteurized cheese spread (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.178	Pasteurized neufchatel cheese spread with other foods	skos:exactMatch	FOODON:03316869	pasteurized neufchatel cheese spread with other foods	semapv:LexicalMatching	label match
+CFR21:133.179	Pasteurized process cheese spread	skos:exactMatch	FOODON:03303047	pasteurized process cheese spread	semapv:LexicalMatching	label match
+CFR21:133.179	Pasteurized process cheese spread	skos:closeMatch	FOODON:03400109	pasteurized process cheese spread (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:133.180	Pasteurized process cheese spread with fruits, vegetables, or meats	skos:exactMatch	FOODON:03315196	pasteurized process cheese spread with fruits vegetables or meats	semapv:LexicalMatching	label match
+CFR21:133.180	Pasteurized process cheese spread with fruits, vegetables, or meats	skos:closeMatch	FOODON:03400109	pasteurized process cheese spread (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:133.181	Provolone cheese	skos:exactMatch	FOODON:03302916	provolone cheese	semapv:LexicalMatching	label match
+CFR21:133.182	Soft ripened cheeses	skos:exactMatch	FOODON:03301039	soft-ripened cheese	semapv:LexicalMatching	label match
+CFR21:133.183	Romano cheese	skos:exactMatch	FOODON:03000473	romano cheese	semapv:LexicalMatching	label match
+CFR21:133.185	Samsoe cheese	skos:exactMatch	FOODON:03301733	samsoe cheese	semapv:LexicalMatching	label match
+CFR21:133.186	Sap sago cheese	skos:exactMatch	FOODON:03301735	sap sago cheese	semapv:LexicalMatching	label match
+CFR21:133.187	Semisoft cheeses	skos:exactMatch	FOODON:03304494	semisoft cheese	semapv:LexicalMatching	label match
+CFR21:133.187	Semisoft cheeses	skos:closeMatch	FOODON:03400281	semisoft cheese (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:133.188	Semisoft part-skim cheeses	skos:exactMatch	FOODON:03301739	semisoft part skim cheese	semapv:LexicalMatching	label match
+CFR21:133.188	Semisoft part-skim cheeses	skos:closeMatch	FOODON:03401219	semisoft part skim cheese (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:133.189	Skim milk cheese for manufacturing	skos:exactMatch	FOODON:03316873	cheese skim milk for manufacturing	semapv:LexicalMatching	label match (same words, other order)
+CFR21:133.190	Spiced cheeses	skos:exactMatch	FOODON:03303662	spiced cheese	semapv:LexicalMatching	label match
+CFR21:133.191	Part-skim spiced cheeses	skos:exactMatch	FOODON:03307845	spiced cheese (part-skim)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:133.195	Swiss and emmentaler cheese	skos:exactMatch	FOODON:03303659	swiss cheese	semapv:LexicalMatching	label match (first name of a combined heading)
+CFR21:133.196	Swiss cheese for manufacturing	skos:exactMatch	FOODON:03316874	swiss cheese (for manufacturing)	semapv:LexicalMatching	label match
+CFR21:135.110	Ice cream and frozen custard	skos:closeMatch	FOODON:03400137	ice cream or frozen custard (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:135.110	Ice cream and frozen custard	skos:closeMatch	FOODON:03400165	frozen custard (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:135.110	Ice cream and frozen custard	skos:closeMatch	FOODON:03400227	ice cream (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:135.115	Goat's milk ice cream	skos:exactMatch	FOODON:03304699	goat's milk ice cream	semapv:LexicalMatching	label match
+CFR21:135.130	Mellorine	skos:exactMatch	FOODON:03305470	mellorine	semapv:LexicalMatching	label match
+CFR21:135.130	Mellorine	skos:closeMatch	FOODON:03400232	mellorine (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:135.140	Sherbet	skos:exactMatch	FOODON:03302854	sherbet	semapv:LexicalMatching	label match
+CFR21:135.140	Sherbet	skos:closeMatch	FOODON:03400245	sherbet (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:135.140	Sherbet	skos:closeMatch	FOODON:03400230	water ice (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:135.160	Water ices	skos:closeMatch	FOODON:03400230	water ice (us cfr)	semapv:LexicalMatching	"FoodOn (us cfr) category: label match (without ""(us cfr)"")"
+CFR21:137.105	Flour	skos:exactMatch	FOODON:00004510	flour	semapv:LexicalMatching	label match
+CFR21:137.190	Cracked wheat	skos:exactMatch	FOODON:03317228	wheat (cracked)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:137.195	Crushed wheat	skos:exactMatch	FOODON:03317229	wheat (crushed)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:137.200	Whole wheat flour	skos:exactMatch	FOODON:03302340	whole wheat flour	semapv:LexicalMatching	label match
+CFR21:137.205	Bromated whole wheat flour	skos:exactMatch	FOODON:03304477	whole wheat flour (bromated)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:137.211	White corn flour	skos:exactMatch	FOODON:03310833	white corn flour	semapv:LexicalMatching	label match
+CFR21:137.215	Yellow corn flour	skos:exactMatch	FOODON:03306290	yellow corn flour	semapv:LexicalMatching	label match
+CFR21:137.220	Durum flour	skos:exactMatch	FOODON:03304478	durum flour	semapv:LexicalMatching	label match
+CFR21:137.225	Whole durum flour	skos:exactMatch	FOODON:03316844	whole durum flour	semapv:LexicalMatching	label match
+CFR21:137.300	Farina	skos:exactMatch	FOODON:03302621	farina	semapv:LexicalMatching	label match
+CFR21:137.305	Enriched farina	skos:exactMatch	FOODON:03305187	farina (enriched)	semapv:LexicalMatching	label match (word order changed)
+CFR21:137.320	Semolina	skos:exactMatch	FOODON:03303411	coarse semolina (durum wheat)	semapv:LexicalMatching	exact synonym match
+CFR21:137.350	Enriched rice	skos:exactMatch	FOODON:03305184	rice (enriched)	semapv:LexicalMatching	label match (word order changed)
+CFR21:139.115	Enriched macaroni products	skos:exactMatch	FOODON:03316948	macaroni product (enriched)	semapv:LexicalMatching	label match (word order changed)
+CFR21:139.117	Enriched macaroni products with fortified protein	skos:exactMatch	FOODON:03316964	macaroni product (enriched with fortified protein)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.120	Milk macaroni products	skos:exactMatch	FOODON:03316949	macaroni product (milk)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.121	Nonfat milk macaroni products	skos:exactMatch	FOODON:03316950	macaroni product (nonfat milk)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.122	Enriched nonfat milk macaroni products	skos:exactMatch	FOODON:03316945	macaroni product (nonfat milk, enriched)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.125	Vegetable macaroni products	skos:exactMatch	FOODON:03316952	macaroni product (vegetable)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.135	Enriched vegetable macaroni products	skos:exactMatch	FOODON:03316953	macaroni product (vegetable, enriched)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.138	Whole wheat macaroni products	skos:exactMatch	FOODON:03316954	macaroni product (whole wheat)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:139.140	Wheat and soy macaroni products	skos:exactMatch	FOODON:03316955	macaroni product (wheat and soy)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:145.110	Canned applesauce	skos:exactMatch	FOODON:03307550	applesauce (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.115	Canned apricots	skos:exactMatch	FOODON:03301200	apricot (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.120	Canned berries	skos:exactMatch	FOODON:03317103	berry (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.125	Canned cherries	skos:exactMatch	FOODON:03301241	cherry (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.130	Canned figs	skos:exactMatch	FOODON:03316796	fig (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.135	Canned fruit cocktail	skos:exactMatch	FOODON:03302899	fruit cocktail (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.145	Canned grapefruit	skos:exactMatch	FOODON:03305994	grapefruit (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.170	Canned peaches	skos:exactMatch	FOODON:03301271	peach (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.175	Canned pears	skos:exactMatch	FOODON:03301611	pear (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.180	Canned pineapple	skos:exactMatch	FOODON:03301003	pineapple (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:145.185	Canned plums	skos:exactMatch	FOODON:03301279	plum (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:146.114	Lemon juice	skos:exactMatch	FOODON:03305428	lemon juice	semapv:LexicalMatching	label match
+CFR21:146.132	Grapefruit juice	skos:exactMatch	FOODON:03306174	grapefruit juice	semapv:LexicalMatching	label match
+CFR21:146.135	Orange juice	skos:exactMatch	FOODON:03301103	orange juice	semapv:LexicalMatching	label match
+CFR21:146.137	Frozen orange juice	skos:exactMatch	FOODON:03305389	orange juice (frozen)	semapv:LexicalMatching	label match (word order changed)
+CFR21:146.140	Pasteurized orange juice	skos:exactMatch	FOODON:03305663	orange juice (pasteurized)	semapv:LexicalMatching	label match (word order changed)
+CFR21:146.141	Canned orange juice	skos:exactMatch	FOODON:03305981	orange juice (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:146.151	Orange juice for manufacturing	skos:exactMatch	FOODON:03317231	orange juice for manufacturing	semapv:LexicalMatching	label match
+CFR21:146.152	Orange juice with preservative	skos:exactMatch	FOODON:03316786	orange juice with preservative	semapv:LexicalMatching	label match
+CFR21:146.185	Pineapple juice	skos:exactMatch	FOODON:00002120	pineapple juice food product	semapv:LexicalMatching	"label match (with ""food product"" added)"
+CFR21:146.187	Canned prune juice	skos:exactMatch	FOODON:03316789	prune juice (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:150.110	Fruit butter	skos:exactMatch	FOODON:03301507	fruit butter	semapv:LexicalMatching	label match
+CFR21:150.110	Fruit butter	skos:closeMatch	FOODON:03400184	fruit butter (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:150.140	Fruit jelly	skos:exactMatch	FOODON:03301811	fruit jelly	semapv:LexicalMatching	label match
+CFR21:150.140	Fruit jelly	skos:closeMatch	FOODON:03400209	fruit jelly (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:150.160	Fruit preserves and jams	skos:closeMatch	FOODON:03400251	fruit preserve or jam (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:155.170	Canned peas	skos:exactMatch	FOODON:03306809	pea (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:155.190	Canned tomatoes	skos:exactMatch	FOODON:03301452	tomato (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:155.191	Tomato concentrates	skos:exactMatch	FOODON:03304887	tomato concentrate	semapv:LexicalMatching	label match
+CFR21:155.194	Catsup	skos:exactMatch	FOODON:03301460	tomato ketchup	semapv:LexicalMatching	label match
+CFR21:155.201	Canned mushrooms	skos:exactMatch	FOODON:03301391	mushroom (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:156.145	Tomato juice	skos:exactMatch	FOODON:03301454	tomato juice	semapv:LexicalMatching	label match
+CFR21:158.170	Frozen peas	skos:exactMatch	FOODON:03306808	pea (frozen)	semapv:LexicalMatching	label match (word order changed)
+CFR21:160.100	Eggs	skos:exactMatch	FOODON:00001274	egg food product	semapv:LexicalMatching	"label match (with ""food product"" added)"
+CFR21:161.130	Oysters	skos:exactMatch	FOODON:03411224	oyster	semapv:LexicalMatching	label match
+CFR21:161.136	Olympia oysters	skos:exactMatch	FOODON:03411958	olympia flat oyster	semapv:LexicalMatching	exact synonym match
+CFR21:161.145	Canned oysters	skos:exactMatch	FOODON:03301834	oyster (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:161.170	Canned Pacific salmon	skos:exactMatch	FOODON:03311020	pacific salmon (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:161.175	Frozen raw breaded shrimp	skos:exactMatch	FOODON:03301836	shrimp (raw, breaded, frozen)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:161.176	Frozen raw lightly breaded shrimp	skos:exactMatch	FOODON:03316774	shrimp (raw, lightly breaded, frozen)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:161.190	Canned tuna	skos:exactMatch	FOODON:03301668	tuna (canned)	semapv:LexicalMatching	label match (word order changed)
+CFR21:163.110	Cacao nibs	skos:exactMatch	FOODON:03311325	cacao nib	semapv:LexicalMatching	label match
+CFR21:163.111	Chocolate liquor	skos:exactMatch	FOODON:03301070	chocolate liquor	semapv:LexicalMatching	label match
+CFR21:163.112	Breakfast cocoa	skos:exactMatch	FOODON:03316771	cocoa (breakfast)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:163.113	Cocoa	skos:exactMatch	FOODON:03301072	cocoa	semapv:LexicalMatching	label match
+CFR21:163.123	Sweet chocolate	skos:exactMatch	FOODON:03310448	sweet chocolate	semapv:LexicalMatching	label match
+CFR21:163.124	White chocolate	skos:exactMatch	FOODON:03301329	white chocolate	semapv:LexicalMatching	label match
+CFR21:163.130	Milk chocolate	skos:exactMatch	FOODON:03302806	milk chocolate	semapv:LexicalMatching	label match
+CFR21:163.135	Buttermilk chocolate	skos:exactMatch	FOODON:03316773	buttermilk chocolate	semapv:LexicalMatching	label match
+CFR21:163.140	Skim milk chocolate	skos:exactMatch	FOODON:03316770	milk chocolate (skim)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:163.150	Sweet cocoa and vegetable fat coating	skos:exactMatch	FOODON:03316769	cocoa and vegetable fat coating sweet	semapv:LexicalMatching	label match (same words, other order)
+CFR21:163.153	Sweet chocolate and vegetable fat coating	skos:exactMatch	FOODON:03316768	chocolate and vegetable fat coating sweet	semapv:LexicalMatching	label match (same words, other order)
+CFR21:164.110	Mixed nuts	skos:exactMatch	FOODON:03301367	nuts (mixed)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:164.150	Peanut butter	skos:exactMatch	FOODON:03306867	peanut butter	semapv:LexicalMatching	label match
+CFR21:165.110	Bottled water	skos:exactMatch	FOODON:03301258	water (bottled)	semapv:LexicalMatching	label match (same words, other order)
+CFR21:166.110	Margarine	skos:exactMatch	FOODON:03301672	margarine	semapv:LexicalMatching	label match
+CFR21:166.110	Margarine	skos:closeMatch	FOODON:03400231	margarine (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section; label match
+CFR21:168.110	Dextrose anhydrous	skos:exactMatch	FOODON:03316755	dextrose anhydrous	semapv:LexicalMatching	label match
+CFR21:168.111	Dextrose monohydrate	skos:exactMatch	FOODON:03316756	dextrose monohydrate	semapv:LexicalMatching	label match
+CFR21:168.120	Glucose sirup	skos:exactMatch	FOODON:00005790	glucose syrup	semapv:LexicalMatching	label match
+CFR21:168.121	Dried glucose sirup	skos:exactMatch	FOODON:03311016	glucose syrup (dried)	semapv:LexicalMatching	label match (word order changed)
+CFR21:168.130	Cane sirup	skos:exactMatch	FOODON:03301847	cane syrup	semapv:LexicalMatching	label match
+CFR21:168.140	Maple sirup	skos:exactMatch	FOODON:03301848	maple syrup	semapv:LexicalMatching	label match
+CFR21:168.160	Sorghum sirup	skos:exactMatch	FOODON:03301849	sorghum syrup	semapv:LexicalMatching	label match
+CFR21:168.180	Table sirup	skos:exactMatch	FOODON:03307572	table syrup	semapv:LexicalMatching	label match
+CFR21:169.140	Mayonnaise	skos:exactMatch	FOODON:03301440	mayonnaise	semapv:LexicalMatching	label match
+CFR21:169.140	Mayonnaise	skos:closeMatch	FOODON:03400292	standardized dressing (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:169.150	Salad dressing	skos:exactMatch	FOODON:00001290	salad dressing	semapv:LexicalMatching	label match
+CFR21:169.150	Salad dressing	skos:closeMatch	FOODON:03400292	standardized dressing (us cfr)	semapv:UnspecifiedMatching	FoodOn (us cfr) category: FoodOn definition cites this section
+CFR21:169.176	Concentrated vanilla extract	skos:exactMatch	FOODON:03316763	vanilla extract (concentrated)	semapv:LexicalMatching	label match (word order changed)
+CFR21:169.179	Vanilla powder	skos:exactMatch	FOODON:03316761	vanilla powder	semapv:LexicalMatching	label match
