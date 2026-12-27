@@ -1208,6 +1208,15 @@ def process_foodon_reference_source(key, source, config_file=MENU_CONFIG, locale
         counts = collections.Counter(r["confidence"] or "none" for r in cands)
         print(f"  Wrote {cpath}: {len(cands)} ETB rows ("
               + ", ".join(f"{counts[c]} {c}" for c in ("high", "medium", "low", "none")) + ")")
+        unmatched = [r for r in cands if not r["object_id"]]
+        if unmatched:
+            by_table = collections.defaultdict(list)
+            for r in unmatched:
+                by_table[r["table"]].append(r["subject_label"])
+            print(f"  {len(unmatched)} ETB rows with no FoodOn match"
+                  f" (add to etb_foodon_overrides or expand reachable_from.source_nodes):")
+            for table in sorted(by_table):
+                print(f"    {table}: " + ", ".join(by_table[table]))
         if not os.path.exists(mfile):
             seeded = seed_mappings(cands)
             _write_tsv(mfile, _MAPPING_COLUMNS, seeded)
