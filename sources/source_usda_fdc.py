@@ -106,6 +106,10 @@ Data tables  (written into sources/{key}.zip by -c, not enums)
     tablespoon, fl oz ...; for SR Legacy read from the modifier's first
     words) its UCUM code, its volume in mL and the household density (gram
     weight / volume, g/mL).  Three header rows (title, ontology id, unit).
+    ``USDA_FF_Household_Density.tsv`` and ``USDA_SR_Household_Density.tsv``:
+    one row per food with a household density: the median of its cup
+    measures' densities, else of its other volume measures', with min, max,
+    count, basis and the modifiers they were measured as.
     ``data_tables:`` picks some.
     The Engineering ToolBox tables are data tables of the Engineers_Toolbox
     source, in sources/ETB.zip.
@@ -2689,6 +2693,9 @@ def _build_reference_enumeration(key, source, zip_path):
 #                           FDC household measures (food_portion.csv): one
 #                           row per portion, with the volume and household
 #                           density (g/mL) of a volume measure
+#   USDA_FF_Household_Density.tsv, USDA_SR_Household_Density.tsv
+#                           one household density per food: the median of
+#                           its cup measures (else other volume measures)
 # The nutrient tables read food.csv, foundation_food.csv / sr_legacy_food.csv,
 # food_nutrient.csv and food_category.csv from this source's zip and the
 # config's nutrient_value_zips (the SR Legacy CSV download, and a Foundation
@@ -2712,7 +2719,8 @@ _NUTRIENT_PARTS = ("Analytic_Nutrients", "Derived_Nutrients", "Derivation")
 _NUTRIENT_DATA_TABLES = tuple(f"{p}_{part}" for p, _db, _f in _NUTRIENT_TABLES
                               for part in _NUTRIENT_PARTS)
 # {prefix}_Portions: the database's household measures (food_portion.csv).
-_PORTION_DATA_TABLES = tuple(f"{p}_Portions" for p, _db, _f in _NUTRIENT_TABLES)
+_PORTION_DATA_TABLES = tuple(f"{p}_{part}" for p, _db, _f in _NUTRIENT_TABLES
+                             for part in ("Portions", "Household_Density"))
 _DATA_TABLES = _NUTRIENT_DATA_TABLES + ("USDA_NRF",) + _PORTION_DATA_TABLES
 # FDC food_nutrient_source codes of analytical values: 1 Analytical or derived
 # from analytical, 6 aggregated from codes 1, 6, 12 and 13, 12 manufacturer's
@@ -3105,7 +3113,46 @@ def _portion_table(db, data, keep=None):
     units[_PORTION_TITLES.index("gram weight")] = "g"
     units[_PORTION_TITLES.index("measure volume")] = "mL"
     units[_PORTION_TITLES.index("household density")] = "g/mL"
-    return _table_text(None, _PORTION_TITLES, ids, units, rows), len(rows), len(fed), dense
+    return (_table_text(None, _PORTION_TITLES, ids, units, rows), len(rows), len(fed), dense,
+            rows)
+
+
+_DENSITY_TITLES = ["NDB_number", "fdc_id", "description", "food category",
+                   "household density", "household density min", "household density max",
+                   "measures", "measure basis", "measured as"]
+
+
+def _household_density_table(portion_rows):
+    """(table text, foods) with one household density per food: the median of
+    the densities of its cup measures, else of its other volume measures
+    (tablespoon, fl oz ...), with their min, max and count, the basis (cup or
+    the other measure names) and the modifiers they were measured as."""
+    col = {t: i for i, t in enumerate(_PORTION_TITLES)}
+    by_food = {}
+    for r in portion_rows:
+        if r[col["household density"]]:
+            by_food.setdefault(r[col["fdc_id"]], []).append(r)
+    rows = []
+    for fdc_id, rs in by_food.items():
+        cups = [r for r in rs if r[col["measure unit"]] == "cup"]
+        use = cups or rs
+        values = sorted(float(r[col["household density"]]) for r in use)
+        basis = "cup" if cups else ", ".join(sorted({r[col["measure unit"]] for r in use}))
+        how = "; ".join(dict.fromkeys(r[col["modifier"]] or r[col["measure unit"]]
+                                      for r in use))
+        first = rs[0]
+        rows.append(first[:4] + [_number(_median(values), 3), _number(values[0], 3),
+                                 _number(values[-1], 3), str(len(values)), basis, how])
+    ids = [""] * len(_DENSITY_TITLES)
+    ids[2] = "rdfs:label"
+    units = [""] * 4 + ["g/mL"] * 3 + [""] * 3
+    return _table_text(None, _DENSITY_TITLES, ids, units, rows), len(rows)
+
+
+def _median(values):
+    """Median of sorted *values*."""
+    n = len(values)
+    return values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2
 
 
 def _write_data_tables(key, source, enums):
@@ -3146,20 +3193,30 @@ def _write_data_tables(key, source, enums):
     if portion_names:
         portions = _read_fdc_portions(key, source)
         for prefix, db, _list in _NUTRIENT_TABLES:
-            name = f"{prefix}_Portions"
-            if name not in portion_names:
+            names = [n for n in (f"{prefix}_Portions", f"{prefix}_Household_Density")
+                     if n in portion_names]
+            if not names:
                 continue
             if not (portions.get(db) or {}).get("portions"):
-                print(f"  Note: no {db} portions (food_portion.csv); {name}.tsv skipped. "
+                print(f"  Note: no {db} portions (food_portion.csv); "
+                      f"{', '.join(n + '.tsv' for n in names)} skipped. "
                       f"Add that CSV download to nutrient_value_zips.")
                 continue
             keep = None
             if db == "SR Legacy" and str(source.get("sr_legacy_foods") or "foodon") != "all":
                 keep = _foodon_ndbs(enums)
-            text, n, nf, dense = _portion_table(db, portions[db], keep)
-            members[f"{name}.tsv"] = text
-            print(f"  {name}.tsv ({db}): {n} portions of {nf} foods, {dense} with a "
-                  f"household density")
+            text, n, nf, dense, prows = _portion_table(db, portions[db], keep)
+            name = f"{prefix}_Portions"
+            if name in names:
+                members[f"{name}.tsv"] = text
+                print(f"  {name}.tsv ({db}): {n} portions of {nf} foods, {dense} with a "
+                      f"household density")
+            name = f"{prefix}_Household_Density"
+            if name in names:
+                dtext, nd = _household_density_table(prows)
+                members[f"{name}.tsv"] = dtext
+                print(f"  {name}.tsv ({db}): {nd} foods with a household density, "
+                      f"of {nf} with portions")
     if "USDA_NRF" in wanted:
         text, n, c = _retention_table(key, source, zip_path, enums)
         if text:
