@@ -1,0 +1,624 @@
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	comment
+ETB_BD:barley	Barley	skos:exactMatch	FOODON:00003108	barley seed (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_BD:beans	Beans	skos:exactMatch	FOODON:03301403	bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""bean"""
+ETB_BD:beets_whole	Beets, whole	skos:exactMatch	FOODON:03306696	beet (raw)	semapv:LexicalMatching	medium	"raw form by default of ""beet food product"""
+ETB_BD:brewers_grain_spent_dry	Brewers grain, spent dry	skos:exactMatch	FOODON:03305501	brewers grains (exhausted)	semapv:ManualMappingCuration	high	Damion, 2026-12-15: existing term, renamed (label here is his wording)
+ETB_BD:brewers_grain_spent_wet	Brewers grain, spent wet	skos:exactMatch	FOODON:00005829	spent brewers grain (wet)	semapv:ManualMappingCuration	high	Damion, 2026-12-15: draft FoodOn term, not yet in foodon-edit.ofn
+ETB_BD:butter	Butter	skos:exactMatch	FOODON:03310351	butter	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_BD:cashew_nuts	Cashew nuts	skos:exactMatch	FOODON:03301357	cashew nut (raw)	semapv:LexicalMatching	high	"raw form by default of ""cashew nut"""
+ETB_BD:coconut_shredded	Coconut, shredded	skos:exactMatch	FOODON:03315780	coconut (shredded)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_BD:coffee_beans_green	Coffee beans, green	skos:exactMatch	FOODON:03309836	coffee bean (green)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_BD:coffee_ground	Coffee, ground	skos:exactMatch	FOODON:00005828	ground coffee	semapv:ManualMappingCuration	high	Damion, 2026-12-15: draft FoodOn term, not yet in foodon-edit.ofn
+ETB_BD:coffee_roasted_beans	Coffee, roasted beans	skos:exactMatch	FOODON:03317450	coffee bean (roasted)	semapv:LexicalMatching	high	"state term label ""coffee bean (roasted)"""
+ETB_BD:corn_shelled	Corn, shelled	skos:exactMatch	FOODON:03311001	corn (shelled)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_BD:corn_syrup	Corn syrup	skos:exactMatch	FOODON:03301061	corn syrup	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_BD:flour_wheat	Flour, wheat	skos:closeMatch	FOODON:00001210	wheat flour food product	semapv:LexicalMatching	high	"label + ""food product""; processed product, raw not assumed"
+ETB_BD:honey	Honey	skos:closeMatch	UBERON:0036016	honey	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_BD:milk_whole_dried	Milk, whole dried	skos:exactMatch	FOODON:03310639	milk (dry)	semapv:LexicalMatching	high	"state term label ""milk (dry)"""
+ETB_BD:mayonnaise	Mayonnaise	skos:exactMatch	FOODON:03301440	mayonnaise	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_BD:mayonnaise_light	Mayonnaise, light	skos:closeMatch	FOODON:00001234	mayonnaise food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_BD:mustard_seed	Mustard seed	skos:exactMatch	FOODON:03310856	mustard seed (raw)	semapv:LexicalMatching	high	"raw form by default of ""mustard seed"""
+ETB_BD:oats	Oats	skos:exactMatch	FOODON:03309855	whole oats (raw)	semapv:LexicalMatching	high	"raw form by default of ""oat"""
+ETB_BD:oil_vegetable	Oil, vegetable	skos:exactMatch	FOODON:03305263	vegetable oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_BD:peanuts_shelled	Peanuts, shelled	skos:exactMatch	FOODON:03301299	peanut (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_BD:peas_dried	Peas, dried	skos:exactMatch	FOODON:03301372	pea (dried)	semapv:LexicalMatching	high	"state term label ""pea (dried)"""
+ETB_BD:rapeseed	Rapeseed	skos:exactMatch	FOODON:03310356	rapeseed (raw)	semapv:LexicalMatching	high	"raw form by default of ""rapeseed"""
+ETB_BD:rice_clean	Rice, clean	skos:closeMatch	FOODON:00001185	rice food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_BD:rye	Rye	skos:exactMatch	FOODON:03301041	rye kernel (raw)	semapv:LexicalMatching	medium	"raw form by default of ""rye kernel"""
+ETB_BD:soybeans_cracked	Soybeans, cracked	skos:exactMatch	FOODON:00002784	soybean (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_BD:soybeans_whole	Soybeans, whole	skos:exactMatch	FOODON:00002784	soybean (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_BD:sugar_granulated	Sugar, granulated	skos:exactMatch	FOODON:03301073	sugar (granulated)	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_BD:sugar_raw_cane	Sugar, raw cane	skos:exactMatch	FOODON:03301879	sugar cane stem (raw)	semapv:LexicalMatching	high	"state term label ""sugar cane stem (raw)"""
+ETB_BD:sugar_sucrose	Sugar, sucrose	skos:closeMatch	CHEBI:17992	sucrose	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_BD:wheat	Wheat	skos:exactMatch	FOODON:03311137	wheat sprout (raw)	semapv:LexicalMatching	medium	"raw form by default of ""wheat food product"""
+ETB_SHC_Isobaric_Food:apples	Apples	skos:exactMatch	FOODON:03301710	apple (raw)	semapv:LexicalMatching	high	"raw form by default of ""apple"""
+ETB_SHC_Isobaric_Food:apricots_fresh	Apricots. fresh	skos:exactMatch	FOODON:03301701	apricot (raw)	semapv:LexicalMatching	high	"raw form named of ""apricot"""
+ETB_SHC_Isobaric_Food:artichokes	Artichokes	skos:exactMatch	FOODON:03411466	artichoke plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:asparagus	Asparagus	skos:exactMatch	FOODON:03311349	asparagus spear (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:asparagus_beans	Asparagus beans	skos:exactMatch	FOODON:00004350	asparagus bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""asparagus bean"""
+ETB_SHC_Isobaric_Food:avocados	Avocados	skos:exactMatch	FOODON:03305236	avocado (raw)	semapv:LexicalMatching	high	"raw form by default of ""avocado"""
+ETB_SHC_Isobaric_Food:bacon	Bacon	skos:exactMatch	FOODON:03301955	bacon (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:bananas	Bananas	skos:exactMatch	FOODON:00004184	banana (raw)	semapv:LexicalMatching	high	"raw form by default of ""banana"""
+ETB_SHC_Isobaric_Food:barracuda	Barracuda	skos:exactMatch	FOODON:03308228	barracuda (raw)	semapv:LexicalMatching	high	"raw form by default of ""barracuda"""
+ETB_SHC_Isobaric_Food:beef_flank	Beef, flank	skos:exactMatch	FOODON:02000176	beef flank (raw)	semapv:LexicalMatching	high	"raw form by default of ""beef flank"""
+ETB_SHC_Isobaric_Food:beef_hamburger	Beef, hamburger	skos:exactMatch	FOODON:03304663	ground beef patty (raw)	semapv:LexicalMatching	medium	"raw form by default of ""ground beef patty"""
+ETB_SHC_Isobaric_Food:beef_loin	Beef, loin	skos:exactMatch	FOODON:02000117	beef loin (raw)	semapv:LexicalMatching	high	"raw form by default of ""beef loin"""
+ETB_SHC_Isobaric_Food:beef_rib	Beef, rib	skos:exactMatch	FOODON:02000204	beef rib (raw)	semapv:LexicalMatching	high	"raw form by default of ""beef rib"""
+ETB_SHC_Isobaric_Food:beef_round	Beef, round	skos:exactMatch	FOODON:02000001	beef round (raw)	semapv:LexicalMatching	high	"raw form by default of ""beef round"""
+ETB_SHC_Isobaric_Food:beef_shanks	Beef, shanks	skos:exactMatch	FOODON:02000198	beef shank (raw)	semapv:LexicalMatching	high	"raw form by default of ""beef shank"""
+ETB_SHC_Isobaric_Food:beef_corned	Beef, corned	skos:exactMatch	FOODON:03304541	corned beef (raw)	semapv:LexicalMatching	high	"raw form by default of ""corned beef"""
+ETB_SHC_Isobaric_Food:beets	Beets	skos:exactMatch	FOODON:00004137	beetroot (raw)	semapv:LexicalMatching	medium	"raw form by default of ""beetroot"""
+ETB_SHC_Isobaric_Food:blackberry	Blackberry	skos:exactMatch	FOODON:03301236	blackberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blackberry"""
+ETB_SHC_Isobaric_Food:blueberries	Blueberries	skos:exactMatch	FOODON:03302045	blueberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blueberry"""
+ETB_SHC_Isobaric_Food:brains	Brains	skos:closeMatch	FOODON:00003152	brain food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:broccoli	Broccoli	skos:exactMatch	FOODON:03301713	broccoli floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""broccoli floret"""
+ETB_SHC_Isobaric_Food:brussels_sprouts	Brussels sprouts	skos:exactMatch	FOODON:03301714	brussels sprout (raw)	semapv:LexicalMatching	high	"raw form by default of ""brussels sprout"""
+ETB_SHC_Isobaric_Food:butter	Butter	skos:exactMatch	FOODON:03310351	butter	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:cabbage	Cabbage	skos:exactMatch	FOODON:03301326	cabbage head (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cabbage head"""
+ETB_SHC_Isobaric_Food:candy	Candy	skos:exactMatch	FOODON:03301051	candy	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:carp	Carp	skos:exactMatch	FOODON:03310154	carp (raw)	semapv:LexicalMatching	high	"raw form by default of ""carp"""
+ETB_SHC_Isobaric_Food:carrots	Carrots	skos:exactMatch	FOODON:03301570	carrot root (raw)	semapv:LexicalMatching	medium	"raw form by default of ""carrot root"""
+ETB_SHC_Isobaric_Food:cauliflower	Cauliflower	skos:exactMatch	FOODON:03302732	cauliflower floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cauliflower floret"""
+ETB_SHC_Isobaric_Food:celery	Celery	skos:exactMatch	FOODON:03301727	celery stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:chard	Chard	skos:exactMatch	FOODON:03306698	swiss chard leaf (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:cheese_cottage	Cheese, cottage	skos:exactMatch	FOODON:03301605	cottage cheese	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:cherries_sour	Cherries, sour	skos:exactMatch	FOODON:00004218	sour cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""sour cherry"""
+ETB_SHC_Isobaric_Food:cherries_sweet	Cherries, sweet	skos:exactMatch	FOODON:03311457	sweet cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""sweet cherry"""
+ETB_SHC_Isobaric_Food:chicken_squab	Chicken, squab	skos:closeMatch	FOODON:02020149	chicken food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:chicken_broilers	Chicken, broilers	skos:exactMatch	FOODON:03411198	broiler chicken	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:chicken_fryers	Chicken, fryers	skos:exactMatch	FOODON:03411198	broiler chicken	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:chicken_hens	Chicken, hens	skos:exactMatch	FOODON:03411713	chicken hen	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:chicken_capons	Chicken, capons	skos:exactMatch	FOODON:03411711	capon	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:clams_meat_only	Clams, meat only	skos:exactMatch	FOODON:03301153	clam (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:coconut_meat_and_milk	Coconut, meat and milk	skos:exactMatch	FOODON:03303085	coconut (raw)	semapv:LexicalMatching	medium	"raw form by default of ""coconut food product"""
+ETB_SHC_Isobaric_Food:coconut_milk_only	Coconut, milk only	skos:exactMatch	FOODON:03303084	coconut milk	semapv:LexicalMatching	medium	"qualifier kept: ""coconut milk"" (from raw form by default of ""coconut food product"")"
+ETB_SHC_Isobaric_Food:cod_roe	Cod Roe	skos:exactMatch	FOODON:03302873	cod roe	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:crabs	Crabs	skos:exactMatch	FOODON:02021446	crab	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:crab_apples	Crab apples	skos:exactMatch	FOODON:00003127	crabapple (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:cranberries	Cranberries	skos:exactMatch	FOODON:03301723	cranberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""cranberry"""
+ETB_SHC_Isobaric_Food:cream	Cream	skos:exactMatch	FOODON:00005747	cream (liquid)	semapv:LexicalMatching	medium	exact synonym; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:cucumber	Cucumber	skos:exactMatch	FOODON:03301545	cucumber (raw)	semapv:LexicalMatching	high	"raw form by default of ""cucumber"""
+ETB_SHC_Isobaric_Food:currants	Currants	skos:exactMatch	FOODON:03303397	currant food product	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:dates	Dates	skos:exactMatch	FOODON:03304506	date (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:eels	Eels	skos:exactMatch	FOODON:03309522	eel (raw)	semapv:LexicalMatching	high	"raw form by default of ""eel"""
+ETB_SHC_Isobaric_Food:eggs	Eggs	skos:closeMatch	FOODON:00001274	egg food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:eggplant	Eggplant	skos:exactMatch	FOODON:03309709	eggplant (raw)	semapv:LexicalMatching	high	"raw form by default of ""eggplant"""
+ETB_SHC_Isobaric_Food:endive	Endive	skos:exactMatch	FOODON:03302987	endive leaf (raw)	semapv:LexicalMatching	high	"raw form by default of ""endive"""
+ETB_SHC_Isobaric_Food:figs_fresh	Figs, fresh	skos:exactMatch	FOODON:03301804	fig (raw)	semapv:LexicalMatching	high	"raw form named of ""fig"""
+ETB_SHC_Isobaric_Food:figs_dried	Figs, dried	skos:exactMatch	FOODON:03305104	fig (dried)	semapv:LexicalMatching	high	"state term label ""fig (dried)"""
+ETB_SHC_Isobaric_Food:figs_candied	Figs, candied	skos:exactMatch	FOODON:03301804	fig (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:fish_canned	Fish, canned	skos:exactMatch	FOODON:03302764	fish (canned)	semapv:LexicalMatching	high	"state term label ""fish (canned)"""
+ETB_SHC_Isobaric_Food:fish_fresh	Fish, fresh	skos:exactMatch	FOODON:00004502	fish (raw)	semapv:LexicalMatching	high	"raw form named (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:flounders	Flounders	skos:closeMatch	NCBITaxon:195617	Isopsetta isolepis	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:flour	Flour	skos:exactMatch	FOODON:00004510	flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:frogs_legs	Frogs, legs	skos:exactMatch	FOODON:03305168	frog leg (raw)	semapv:LexicalMatching	high	"raw form by default of ""frog leg"""
+ETB_SHC_Isobaric_Food:garlic	Garlic	skos:exactMatch	FOODON:03305208	garlic bulb (raw)	semapv:LexicalMatching	medium	"raw form by default of ""garlic bulb"""
+ETB_SHC_Isobaric_Food:goose	Goose	skos:exactMatch	FOODON:03411253	goose	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:gooseberry	Gooseberry	skos:exactMatch	FOODON:00005310	gooseberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""gooseberry"""
+ETB_SHC_Isobaric_Food:granadilla	Granadilla	skos:exactMatch	FOODON:03412785	giant granadilla plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:grapefruit	Grapefruit	skos:exactMatch	FOODON:03301702	grapefruit (raw)	semapv:LexicalMatching	high	"raw form by default of ""grapefruit"""
+ETB_SHC_Isobaric_Food:grapes	Grapes	skos:exactMatch	FOODON:03301123	grape (raw)	semapv:LexicalMatching	high	"raw form by default of ""grape"""
+ETB_SHC_Isobaric_Food:grape_juice	Grape juice	skos:exactMatch	FOODON:03301127	grape juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:guavas	Guavas	skos:exactMatch	FOODON:03305317	guava (raw)	semapv:LexicalMatching	high	"raw form by default of ""guava"""
+ETB_SHC_Isobaric_Food:haddock	Haddock	skos:exactMatch	FOODON:03308024	haddock (raw)	semapv:LexicalMatching	high	"raw form by default of ""haddock"""
+ETB_SHC_Isobaric_Food:halibut	Halibut	skos:exactMatch	FOODON:03309085	halibut (raw)	semapv:LexicalMatching	high	"raw form by default of ""halibut"""
+ETB_SHC_Isobaric_Food:herring_smoked	Herring, smoked	skos:exactMatch	FOODON:03307132	herring (smoked)	semapv:LexicalMatching	high	"state term label ""herring (smoked)"""
+ETB_SHC_Isobaric_Food:horseradish_fresh	Horseradish, fresh	skos:exactMatch	FOODON:03316284	horseradish	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:horseradish_prepared	Horseradish, prepared	skos:exactMatch	FOODON:03305494	horseradish (prepared)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_SHC_Isobaric_Food:ice_cream	Ice cream	skos:exactMatch	FOODON:00004500	ice cream	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:kale	Kale	skos:exactMatch	FOODON:03304859	kale leaf (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:kidneys	Kidneys	skos:exactMatch	FOODON:03310898	kidney (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:kidney_beans_dried	Kidney beans, dried	skos:exactMatch	FOODON:03310735	kidney bean (dried)	semapv:LexicalMatching	high	"state term label ""kidney bean (dried)"""
+ETB_SHC_Isobaric_Food:kohlrabi	Kohlrabi	skos:exactMatch	FOODON:00002948	kohlrabi leaf	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:kumquats	Kumquats	skos:exactMatch	FOODON:03306597	kumquat (raw)	semapv:LexicalMatching	high	"raw form by default of ""kumquat"""
+ETB_SHC_Isobaric_Food:lamb_carcass	Lamb, carcass	skos:exactMatch	FOODON:02021128	lamb carcass (raw)	semapv:LexicalMatching	high	"raw form by default of ""lamb carcass"""
+ETB_SHC_Isobaric_Food:lamb_leg	Lamb, leg	skos:exactMatch	FOODON:02000254	lamb leg (raw)	semapv:LexicalMatching	high	"raw form by default of ""lamb leg"""
+ETB_SHC_Isobaric_Food:lamb_rib_cut	Lamb, rib cut	skos:closeMatch	FOODON:02000273	lamb rib (raw)	semapv:LexicalMatching	high	"qualifier kept: ""lamb rib (raw)"" (from label + ""food product""; no raw form in FoodOn)"
+ETB_SHC_Isobaric_Food:lamb_shoulder	Lamb, shoulder	skos:exactMatch	FOODON:02000240	lamb shoulder (raw)	semapv:LexicalMatching	high	"raw form by default of ""lamb shoulder"""
+ETB_SHC_Isobaric_Food:lard	Lard	skos:exactMatch	FOODON:03302051	lard	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:leeks	Leeks	skos:exactMatch	FOODON:03311757	leek (raw)	semapv:LexicalMatching	high	"raw form by default of ""leek"""
+ETB_SHC_Isobaric_Food:lemons	Lemons	skos:exactMatch	FOODON:03301441	lemon (raw)	semapv:LexicalMatching	high	"raw form by default of ""lemon"""
+ETB_SHC_Isobaric_Food:lemon_juice	Lemon juice	skos:exactMatch	FOODON:03305428	lemon juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:lettuce	Lettuce	skos:exactMatch	FOODON:03000020	lettuce leaf (raw)	semapv:LexicalMatching	medium	"raw form by default of ""lettuce leaf"""
+ETB_SHC_Isobaric_Food:lima_beans	Lima beans	skos:exactMatch	FOODON:00002816	lima bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""lima bean"""
+ETB_SHC_Isobaric_Food:limes	Limes	skos:exactMatch	FOODON:03305086	lime (raw)	semapv:LexicalMatching	high	"raw form by default of ""lime"""
+ETB_SHC_Isobaric_Food:lime_juice	Lime juice	skos:exactMatch	FOODON:03306160	lime juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:liver_raw_beef	Liver, raw beef	skos:exactMatch	FOODON:03302734	beef liver (raw)	semapv:LexicalMatching	high	"raw form named of ""beef liver"""
+ETB_SHC_Isobaric_Food:lobsters	Lobsters	skos:exactMatch	FOODON:03301159	lobster (raw)	semapv:LexicalMatching	high	"raw form by default of ""lobster"""
+ETB_SHC_Isobaric_Food:loganberries	Loganberries	skos:exactMatch	FOODON:03302049	loganberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""loganberry"""
+ETB_SHC_Isobaric_Food:milk_cow_whole_pasteurized	Milk, cow - whole pasteurized	skos:exactMatch	FOODON:03306581	cow whole milk (pasteurized)	semapv:LexicalMatching	high	"state term label ""cow whole milk (pasteurized)"""
+ETB_SHC_Isobaric_Food:milk_skim	Milk, skim	skos:exactMatch	FOODON:00003237	skim milk (liquid)	semapv:LexicalMatching	medium	"usual form ""skim milk (liquid)"" (liquid by default, raw not assumed)"
+ETB_SHC_Isobaric_Food:mushrooms_fresh	Mushrooms, fresh	skos:exactMatch	FOODON:03301303	mushroom fruitbody (raw)	semapv:LexicalMatching	medium	"raw form named of ""mushroom fruitbody"""
+ETB_SHC_Isobaric_Food:mushrooms_dried	Mushrooms, dried	skos:exactMatch	FOODON:03310082	mushroom fruitbody (dried)	semapv:LexicalMatching	medium	"state term synonym ""dried mushroom"""
+ETB_SHC_Isobaric_Food:muskmelons	Muskmelons	skos:exactMatch	FOODON:03309692	muskmelon (raw)	semapv:LexicalMatching	high	"raw form by default of ""muskmelon"""
+ETB_SHC_Isobaric_Food:nectarines	Nectarines	skos:exactMatch	FOODON:03301107	nectarine (raw)	semapv:LexicalMatching	high	"raw form by default of ""nectarine"""
+ETB_SHC_Isobaric_Food:nuts_almonds	Nuts, Almonds	skos:exactMatch	FOODON:00003564	nut (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:nuts_peanuts_raw	Nuts, Peanuts raw	skos:exactMatch	FOODON:03301299	peanut (raw)	semapv:LexicalMatching	high	"raw form named of ""peanut"""
+ETB_SHC_Isobaric_Food:nuts_peanuts_roasted_salted	Nuts, Peanuts roasted salted	skos:exactMatch	FOODON:03305829	nut (roasted)	semapv:LexicalMatching	high	"state term label ""nut (roasted)"""
+ETB_SHC_Isobaric_Food:nuts_pecans	Nuts, Pecans	skos:exactMatch	FOODON:03315232	pecan nut (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:nuts_walnuts	Nuts, Walnuts	skos:exactMatch	FOODON:03315233	walnut (raw)	semapv:LexicalMatching	high	"raw form by default of ""walnut"""
+ETB_SHC_Isobaric_Food:olives_green	Olives, green	skos:exactMatch	FOODON:03301269	green olive	semapv:LexicalMatching	medium	"qualifier kept: ""green olive"" (from raw form by default of ""green olive"")"
+ETB_SHC_Isobaric_Food:onions	Onions	skos:exactMatch	FOODON:03301704	onion (raw)	semapv:LexicalMatching	high	"raw form by default of ""onion"""
+ETB_SHC_Isobaric_Food:onion_welsh	Onion, Welsh	skos:exactMatch	FOODON:03000021	welsh onion (raw)	semapv:LexicalMatching	high	"raw form by default of ""welsh onion"""
+ETB_SHC_Isobaric_Food:oranges_fresh	Oranges, fresh	skos:exactMatch	FOODON:03309832	orange (raw)	semapv:LexicalMatching	medium	raw form named (exact synonym)
+ETB_SHC_Isobaric_Food:orange_juice	Orange juice	skos:exactMatch	FOODON:00001001	orange juice (liquid)	semapv:LexicalMatching	high	"usual form ""orange juice (liquid)"" (liquid by default, raw not assumed)"
+ETB_SHC_Isobaric_Food:oysters	Oysters	skos:exactMatch	FOODON:03301703	oyster (raw)	semapv:LexicalMatching	high	"raw form by default of ""oyster"""
+ETB_SHC_Isobaric_Food:peaches_georgina	Peaches, Georgina	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peaches_north_carolina	Peaches, North Carolina	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peaches_maryland	Peaches, Maryland	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peaches_new_jersey	Peaches, New Jersey	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peach_juice_fresh	Peach juice fresh	skos:exactMatch	FOODON:03310658	peach juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:pears_bartlet	Pears, Bartlet	skos:exactMatch	FOODON:03301724	pear (raw)	semapv:LexicalMatching	medium	"raw form by default of ""pear food product"""
+ETB_SHC_Isobaric_Food:pears_beurre_bosc	Pears, Beurre Bosc	skos:exactMatch	FOODON:00002509	Bosc pear (raw)	semapv:LexicalMatching	medium	"qualifier kept: ""Bosc pear (raw)"" (from raw form by default of ""pear food product"")"
+ETB_SHC_Isobaric_Food:pears_dried	Pears. dried	skos:exactMatch	FOODON:03315592	pear (dried)	semapv:LexicalMatching	high	"state term label ""pear (dried)"""
+ETB_SHC_Isobaric_Food:peas_young	Peas, young	skos:exactMatch	FOODON:00005336	pea (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peas_medium	Peas, medium	skos:exactMatch	FOODON:00005336	pea (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peas_old	Peas, old	skos:exactMatch	FOODON:00005336	pea (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:peas_split	Peas, split	skos:exactMatch	FOODON:00005336	pea (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:perch	Perch	skos:exactMatch	FOODON:03307327	perch (raw)	semapv:LexicalMatching	high	"raw form by default of ""perch"""
+ETB_SHC_Isobaric_Food:persimmons	Persimmons	skos:exactMatch	FOODON:03311790	persimmon (raw)	semapv:LexicalMatching	high	"raw form by default of ""persimmon"""
+ETB_SHC_Isobaric_Food:pheasant	Pheasant	skos:exactMatch	FOODON:03411460	pheasant	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:pickles_sweet	Pickles, sweet	skos:exactMatch	FOODON:03306940	sweet pickle	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:pike	Pike	skos:exactMatch	FOODON:03307396	pike (raw)	semapv:LexicalMatching	high	"raw form by default of ""pike"""
+ETB_SHC_Isobaric_Food:pineapple_fresh	Pineapple, fresh	skos:exactMatch	FOODON:03301831	pineapple (raw)	semapv:LexicalMatching	high	"raw form named of ""pineapple"""
+ETB_SHC_Isobaric_Food:pineapple_sliced_or_crushed	Pineapple, sliced or crushed	skos:exactMatch	FOODON:03301831	pineapple (raw)	semapv:LexicalMatching	medium	"raw form by default of ""pineapple food product"""
+ETB_SHC_Isobaric_Food:pineapple_juice	Pineapple, juice	skos:exactMatch	FOODON:03301276	pineapple juice (liquid)	semapv:LexicalMatching	medium	"usual form ""pineapple juice (liquid)"" (liquid by default, raw not assumed)"
+ETB_SHC_Isobaric_Food:plums	Plums	skos:exactMatch	FOODON:03301580	plum (raw)	semapv:LexicalMatching	high	"raw form by default of ""plum"""
+ETB_SHC_Isobaric_Food:pomegranate	Pomegranate	skos:exactMatch	FOODON:00003066	pomegranate (raw)	semapv:LexicalMatching	high	"raw form by default of ""pomegranate"""
+ETB_SHC_Isobaric_Food:pompano	Pompano	skos:exactMatch	FOODON:03308269	pompano (raw)	semapv:LexicalMatching	high	"raw form by default of ""pompano"""
+ETB_SHC_Isobaric_Food:porgy	Porgy	skos:exactMatch	FOODON:03308482	porgy (raw)	semapv:LexicalMatching	high	"raw form by default of ""porgy"""
+ETB_SHC_Isobaric_Food:pork_ham	Pork, ham	skos:exactMatch	FOODON:03306818	ham (raw)	semapv:LexicalMatching	high	"raw form by default of ""ham"""
+ETB_SHC_Isobaric_Food:pork_loin	Pork, loin	skos:exactMatch	FOODON:02000289	pork loin (raw)	semapv:LexicalMatching	high	"raw form by default of ""pork loin"""
+ETB_SHC_Isobaric_Food:pork_shoulder	Pork, shoulder	skos:exactMatch	FOODON:03311007	pork shoulder (raw)	semapv:LexicalMatching	high	"raw form by default of ""pork shoulder"""
+ETB_SHC_Isobaric_Food:pork_spareribs	Pork, spareribs	skos:exactMatch	FOODON:02000321	pork spareribs (raw)	semapv:LexicalMatching	high	"raw form by default of ""pork spareribs"""
+ETB_SHC_Isobaric_Food:pork_smoked_ham	Pork, smoked ham	skos:exactMatch	FOODON:03306416	pork (smoked)	semapv:LexicalMatching	high	"state term label ""pork (smoked)"""
+ETB_SHC_Isobaric_Food:pork_salted	Pork, salted	skos:broadMatch	FOODON:03460173	food (salted)	semapv:LexicalMatching	medium	"state category ""food (salted)"" (no ""pork meat food product (salted)"" term in FoodOn)"
+ETB_SHC_Isobaric_Food:potato	Potato	skos:exactMatch	FOODON:03301449	potato (raw)	semapv:LexicalMatching	high	"raw form by default of ""potato"""
+ETB_SHC_Isobaric_Food:prickly_pears	Prickly pears	skos:exactMatch	FOODON:03411672	prickly pear plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:prunes	Prunes	skos:exactMatch	FOODON:00003537	prune	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:pumpkin	Pumpkin	skos:exactMatch	FOODON:03301697	pumpkin (raw)	semapv:LexicalMatching	high	"raw form by default of ""pumpkin"""
+ETB_SHC_Isobaric_Food:quinces	Quinces	skos:exactMatch	FOODON:03302976	quince (raw)	semapv:LexicalMatching	high	"raw form by default of ""quince"""
+ETB_SHC_Isobaric_Food:rabbit	Rabbit	skos:exactMatch	FOODON:03411323	rabbit	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:radishes	Radishes	skos:exactMatch	FOODON:03304656	radish (raw)	semapv:LexicalMatching	high	"raw form by default of ""radish"""
+ETB_SHC_Isobaric_Food:raisins	Raisins	skos:exactMatch	FOODON:03301283	raisin	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:raspberries_black	Raspberries, black	skos:exactMatch	FOODON:03311399	black raspberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""black raspberry"""
+ETB_SHC_Isobaric_Food:raspberries_red	Raspberries, red	skos:exactMatch	FOODON:03307161	red raspberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""red raspberry"""
+ETB_SHC_Isobaric_Food:reindeer	Reindeer	skos:exactMatch	FOODON:02021436	reindeer	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:rhubarb	Rhubarb	skos:exactMatch	FOODON:03309858	rhubarb stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_SHC_Isobaric_Food:rice_10_moisture	Rice, 10% moisture	skos:closeMatch	FOODON:00001185	rice food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:rose_apple	Rose Apple	skos:exactMatch	FOODON:03412020	roseapple plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:rutabagas	Rutabagas	skos:exactMatch	FOODON:03309574	rutabaga (raw)	semapv:LexicalMatching	high	"raw form by default of ""rutabaga"""
+ETB_SHC_Isobaric_Food:salmon	Salmon	skos:exactMatch	FOODON:00004178	salmon (raw)	semapv:LexicalMatching	high	"raw form by default of ""salmon"""
+ETB_SHC_Isobaric_Food:sapodilla	Sapodilla	skos:exactMatch	FOODON:03411693	sapodilla plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:sapote	Sapote	skos:exactMatch	FOODON:03411693	sapodilla plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:sauerkraut	Sauerkraut	skos:exactMatch	FOODON:03301397	sauerkraut	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:sausage_beef_and_pork	Sausage, beef and pork	skos:exactMatch	FOODON:03317282	beef and pork sausage (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:sausage_bratwurst	Sausage, Bratwurst	skos:exactMatch	FOODON:00001222	sausage (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:sausage_bologna	Sausage, Bologna	skos:exactMatch	FOODON:00001222	sausage (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:sausage_frankfurter	Sausage, Frankfurter	skos:exactMatch	FOODON:00001009	hot dog	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:sausage_salami	Sausage, salami	skos:exactMatch	FOODON:00001222	sausage (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:sardines	Sardines	skos:exactMatch	FOODON:03308100	sardine (raw)	semapv:LexicalMatching	high	"raw form by default of ""sardine"""
+ETB_SHC_Isobaric_Food:shad	Shad	skos:exactMatch	FOODON:03414903	shads	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:shrimp	Shrimp	skos:exactMatch	FOODON:03301837	shrimp (raw)	semapv:LexicalMatching	high	"raw form by default of ""shrimp"""
+ETB_SHC_Isobaric_Food:skim_milk	Skim milk	skos:exactMatch	FOODON:00003237	skim milk (liquid)	semapv:LexicalMatching	medium	"usual form ""skim milk (liquid)"" (liquid by default, raw not assumed)"
+ETB_SHC_Isobaric_Food:spanish_mackerel	Spanish mackerel	skos:exactMatch	FOODON:03411571	atlantic spanish mackerel	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:starch	Starch	skos:closeMatch	CHEBI:28017	starch	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:strawberries	Strawberries	skos:exactMatch	FOODON:03301722	strawberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""strawberry"""
+ETB_SHC_Isobaric_Food:string_beans	String beans	skos:exactMatch	FOODON:00004236	green bean pod (raw)	semapv:LexicalMatching	medium	"raw form by default of ""green bean pod"""
+ETB_SHC_Isobaric_Food:sturgeon_raw	Sturgeon, raw	skos:exactMatch	FOODON:03411465	sturgeon	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:sturgeon_smoked	Sturgeon, smoked	skos:broadMatch	FOODON:03301318	fish (smoked)	semapv:LexicalMatching	medium	"state category ""fish (smoked)"" (no ""sturgeon (smoked)"" term in FoodOn)"
+ETB_SHC_Isobaric_Food:sugar_apple_fresh	Sugar apple, fresh	skos:exactMatch	FOODON:00005626	custard apple fruit (raw)	semapv:LexicalMatching	medium	"raw form named of ""custard apple fruit"""
+ETB_SHC_Isobaric_Food:sweet_potatoes	Sweet potatoes	skos:exactMatch	FOODON:03301717	sweet potato (raw)	semapv:LexicalMatching	high	"raw form by default of ""sweet potato"""
+ETB_SHC_Isobaric_Food:swordfish	Swordfish	skos:exactMatch	FOODON:02021998	swordfish	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:tomatoes_red	Tomatoes, red	skos:exactMatch	FOODON:03309927	tomato (raw)	semapv:LexicalMatching	medium	"raw form by default of ""tomato food product"""
+ETB_SHC_Isobaric_Food:tomatoes_green	Tomatoes, green	skos:exactMatch	FOODON:03309573	green tomato (raw)	semapv:LexicalMatching	high	"raw form by default of ""green tomato"""
+ETB_SHC_Isobaric_Food:tomato_juice	Tomato, juice	skos:exactMatch	FOODON:03301454	tomato juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Food:tongue_beef	Tongue, beef	skos:exactMatch	FOODON:03310938	beef tongue (raw)	semapv:LexicalMatching	high	"raw form by default of ""beef tongue"""
+ETB_SHC_Isobaric_Food:tongue_calf	Tongue, calf	skos:closeMatch	FOODON:03315582	tongue food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:tongue_lamb	Tongue, lamb	skos:exactMatch	FOODON:02021164	lamb tongue (raw)	semapv:LexicalMatching	high	"raw form by default of ""lamb tongue"""
+ETB_SHC_Isobaric_Food:tongue_pork	Tongue, pork	skos:exactMatch	FOODON:02021681	pork tongue (raw)	semapv:LexicalMatching	high	"raw form by default of ""pork tongue"""
+ETB_SHC_Isobaric_Food:tongue_sheep	Tongue, sheep	skos:closeMatch	FOODON:03315582	tongue food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:tomato_soup_concentrate	Tomato soup, concentrate	skos:closeMatch	FOODON:00002317	tomato soup food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_SHC_Isobaric_Food:tripe_beef	Tripe, beef	skos:exactMatch	FOODON:03304093	beef tripe (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:tripe_pickled	Tripe, pickled	skos:broadMatch	FOODON:03315418	meat (pickled)	semapv:LexicalMatching	medium	"state category ""meat (pickled)"" (no ""tripe food product (pickled)"" term in FoodOn)"
+ETB_SHC_Isobaric_Food:trout	Trout	skos:exactMatch	FOODON:03302178	trout (raw)	semapv:LexicalMatching	high	"raw form by default of ""trout"""
+ETB_SHC_Isobaric_Food:tuna	Tuna	skos:exactMatch	FOODON:03305444	tuna (raw)	semapv:LexicalMatching	high	"raw form by default of ""tuna"""
+ETB_SHC_Isobaric_Food:turkey	Turkey	skos:exactMatch	FOODON:00002805	turkey carcass (butchered, raw)	semapv:LexicalMatching	medium	exact synonym; term already names a form
+ETB_SHC_Isobaric_Food:turnips	Turnips	skos:exactMatch	FOODON:03307633	turnip (raw)	semapv:LexicalMatching	high	"raw form by default of ""turnip"""
+ETB_SHC_Isobaric_Food:turtle	Turtle	skos:exactMatch	FOODON:03411242	turtle	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:veal_carcass	Veal, carcass	skos:exactMatch	FOODON:02021291	veal carcass (raw)	semapv:LexicalMatching	high	"raw form by default of ""veal carcass"""
+ETB_SHC_Isobaric_Food:veal_flank	Veal, flank	skos:exactMatch	FOODON:03301771	veal (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:veal_loin	Veal, loin	skos:exactMatch	FOODON:02000353	veal loin (raw)	semapv:LexicalMatching	high	"raw form by default of ""veal loin"""
+ETB_SHC_Isobaric_Food:veal_rib	Veal, rib	skos:exactMatch	FOODON:02000355	veal rib (raw)	semapv:LexicalMatching	high	"raw form by default of ""veal rib"""
+ETB_SHC_Isobaric_Food:veal_shank	Veal, shank	skos:exactMatch	FOODON:00005415	veal shank (raw)	semapv:LexicalMatching	high	"raw form by default of ""veal shank"""
+ETB_SHC_Isobaric_Food:veal_quarter	Veal, quarter	skos:exactMatch	FOODON:03301771	veal (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_SHC_Isobaric_Food:venison	Venison	skos:exactMatch	FOODON:00002935	venison	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:watercress	Watercress	skos:exactMatch	FOODON:00003064	watercress	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Food:watermelon	Watermelon	skos:exactMatch	FOODON:03301040	watermelon (raw)	semapv:LexicalMatching	high	"raw form by default of ""watermelon"""
+ETB_SHC_Isobaric_Food:yams	Yams	skos:exactMatch	FOODON:03307043	yam (raw)	semapv:LexicalMatching	high	"raw form by default of ""yam"""
+ETB_SHC_Isobaric_Liquid:water_fresh	Water, fresh	skos:exactMatch	FOODON:00002340	water food product	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Liquid:milk	Milk	skos:exactMatch	FOODON:03302116	cow milk (liquid)	semapv:LexicalMatching	medium	exact synonym; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:calcium_chloride	Calcium Chloride	skos:closeMatch	CHEBI:3312	calcium dichloride	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Liquid:acetic_acid	Acetic acid	skos:closeMatch	CHEBI:15366	acetic acid	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Liquid:oil_olive	Oil, Olive	skos:exactMatch	FOODON:03301826	olive oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:olive_oil	Olive oil	skos:exactMatch	FOODON:03301826	olive oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:rapeseed_oil	Rapeseed oil	skos:exactMatch	FOODON:03310482	rapeseed oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:linseed_oil	Linseed Oil	skos:exactMatch	FOODON:00001088	flaxseed oil	semapv:LexicalMatching	medium	exact synonym; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:oil_vegetable	Oil, vegetable	skos:exactMatch	FOODON:03305263	vegetable oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:sesame_oil	Sesame oil	skos:exactMatch	FOODON:03304152	sesame oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_SHC_Isobaric_Liquid:sulfuric_acid	Sulfuric acid	skos:closeMatch	CHEBI:26836	sulfuric acid	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:beef_tallow	Beef tallow	skos:exactMatch	FOODON:00005487	beef tallow	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:beeswax	Beeswax	skos:exactMatch	FOODON:03302072	beeswax	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:bone	Bone	skos:closeMatch	UBERON:0001474	bone element	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:borax	Borax	skos:closeMatch	CHEBI:86222	borax	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:calcium_sulfate	Calcium sulfate	skos:closeMatch	CHEBI:31346	calcium sulfate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:cotton	Cotton	skos:exactMatch	FOODON:03413739	upland cotton plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:fats	Fats	skos:exactMatch	FOODON:00003265	fat	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_SHC_Isobaric_Solid:gold	Gold	skos:closeMatch	CHEBI:33969	gold molecular entity	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:alfalfa_ground	Alfalfa, ground	skos:broadMatch	FOODON:00002713	food (ground)	semapv:LexicalMatching	medium	"state category ""food (ground)"" (no ""alfalfa (ground)"" term in FoodOn)"
+ETB_DENSITY:almonds_shelled	Almonds, shelled	skos:exactMatch	FOODON:03301355	almond (raw)	semapv:LexicalMatching	medium	"raw form by default of ""almond food product"""
+ETB_DENSITY:ammonium_sulphate	Ammonium sulphate	skos:closeMatch	CHEBI:62946	ammonium sulfate	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:barley_flour	Barley, flour	skos:exactMatch	FOODON:03309657	barley flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:barley_ground	Barley, ground	skos:broadMatch	FOODON:00002713	food (ground)	semapv:LexicalMatching	medium	"state category ""food (ground)"" (no ""barley seed (ground)"" term in FoodOn)"
+ETB_DENSITY:barley_kernal	Barley, kernal	skos:exactMatch	FOODON:00003108	barley seed (raw)	semapv:LexicalMatching	medium	"raw form by default of ""barley seed"""
+ETB_DENSITY:barley_malted	Barley, malted	skos:exactMatch	FOODON:00003108	barley seed (raw)	semapv:LexicalMatching	medium	"raw form by default of ""barley seed"""
+ETB_DENSITY:beans_caster	Beans, caster	skos:exactMatch	FOODON:03301403	bean (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_DENSITY:beans_coffee	Beans, coffee	skos:exactMatch	FOODON:03301477	coffee bean	semapv:LexicalMatching	medium	"qualifier kept: ""coffee bean"" (from raw form by default of ""coffee bean"")"
+ETB_DENSITY:beans_lima	Beans, lima	skos:exactMatch	FOODON:00002816	lima bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""lima bean"""
+ETB_DENSITY:beans_navy	Beans, navy	skos:exactMatch	FOODON:03301949	navy bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""navy bean"""
+ETB_DENSITY:beans_soy	Beans, soy	skos:exactMatch	FOODON:00002784	soybean (raw)	semapv:LexicalMatching	medium	"raw form by default of ""soybean"""
+ETB_DENSITY:blood_dry	Blood, dry	skos:exactMatch	FOODON:03316881	blood food product (dried)	semapv:LexicalMatching	high	"state term label ""blood food product (dried)"""
+ETB_DENSITY:bone_meal	Bone meal	skos:closeMatch	ENVO:02000054	bone meal	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:borax	Borax	skos:closeMatch	CHEBI:86222	borax	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:bran_oat	Bran, oat	skos:exactMatch	FOODON:03311248	oat bran (raw)	semapv:LexicalMatching	high	"raw form by default of ""oat bran"""
+ETB_DENSITY:bran_wheat	Bran, wheat	skos:exactMatch	FOODON:03000257	wheat bran (raw)	semapv:LexicalMatching	high	"raw form by default of ""wheat bran"""
+ETB_DENSITY:brewers_grain	Brewers grain	skos:exactMatch	FOODON:00005829	spent brewers grain (wet)	semapv:ManualMappingCuration	high	Damion, 2026-12-16: plain Brewers grain density row maps to the wet draft term
+ETB_DENSITY:buckwheat	Buckwheat	skos:closeMatch	FOODON:00004220	buckwheat seed	semapv:LexicalMatching	high	"label + ""seed""; no raw form in FoodOn"
+ETB_DENSITY:buckwheat_flour	Buckwheat flour	skos:exactMatch	FOODON:03309980	buckwheat flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:butter	Butter	skos:exactMatch	FOODON:03310351	butter	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:cake_mix	Cake mix	skos:exactMatch	FOODON:03317068	cake mix	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:calcium_carbonate	Calcium carbonate	skos:closeMatch	CHEBI:3311	calcium carbonate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:calcium_oxide	Calcium oxide	skos:closeMatch	CHEBI:31344	calcium oxide	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:cashew_nuts	Cashew nuts	skos:exactMatch	FOODON:03301357	cashew nut (raw)	semapv:LexicalMatching	high	"raw form by default of ""cashew nut"""
+ETB_DENSITY:cat_food	Cat food	skos:exactMatch	FOODON:03305097	cat food	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:cellulose_acetate	Cellulose acetate	skos:closeMatch	CHEBI:145232	cellulose acetate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:cereal_flake	Cereal flake	skos:exactMatch	FOODON:03315540	cereal flakes	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:citric_acid	Citric acid	skos:closeMatch	CHEBI:30769	citric acid	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:coconut_shredded	Coconut, shredded	skos:exactMatch	FOODON:03315780	coconut (shredded)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_DENSITY:coffee_bean_green	Coffee bean, green	skos:exactMatch	FOODON:03309836	coffee bean (green)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_DENSITY:coffee_bean_roasted	Coffee bean, roasted	skos:exactMatch	FOODON:03317450	coffee bean (roasted)	semapv:LexicalMatching	high	"state term label ""coffee bean (roasted)"""
+ETB_DENSITY:coffee_ground	Coffee, ground	skos:exactMatch	FOODON:00005828	ground coffee	semapv:ManualMappingCuration	high	Damion, 2026-12-15: draft FoodOn term, not yet in foodon-edit.ofn
+ETB_DENSITY:corn_bran	Corn bran	skos:exactMatch	FOODON:03310559	corn bran (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_DENSITY:corn_cob_ground	Corn cob, ground	skos:broadMatch	FOODON:00002713	food (ground)	semapv:LexicalMatching	medium	"state category ""food (ground)"" (no ""maize cob (ground)"" term in FoodOn)"
+ETB_DENSITY:corn_cracked	Corn, cracked	skos:exactMatch	FOODON:03310986	corn (cracked)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_DENSITY:corn_grits	Corn, grits	skos:exactMatch	FOODON:00003058	grits	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:corn_meal	Corn, meal	skos:exactMatch	FOODON:03310257	cornmeal	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:corn_starch	Corn, starch	skos:exactMatch	FOODON:00005791	corn starch	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:cottonseed	Cottonseed	skos:exactMatch	FOODON:03301762	cottonseed	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:cottonseed_hulls	Cottonseed hulls	skos:exactMatch	FOODON:00001573	cottonseed hull	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:cottonseed_oil	Cottonseed oil	skos:exactMatch	FOODON:03301581	cottonseed oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:cottonseed_meal	Cottonseed, meal	skos:exactMatch	FOODON:03301766	cottonseed meal	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:dextrin	Dextrin	skos:exactMatch	FOODON:03310366	dextrin	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:dextrose	Dextrose	skos:exactMatch	FOODON:03315177	dextrose	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:dicalcium_phosphate	Dicalcium phosphate	skos:exactMatch	FOODON:03413076	dicalcium phosphate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:farina	Farina	skos:exactMatch	FOODON:03302621	farina	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:fish_meal	Fish meal	skos:exactMatch	FOODON:03301620	fish meal	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:flaxseed	Flaxseed	skos:exactMatch	FOODON:03309718	flaxseed (raw)	semapv:LexicalMatching	high	"raw form by default of ""flaxseed"""
+ETB_DENSITY:flour_barley	Flour, barley	skos:exactMatch	FOODON:03309657	barley flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:flour_corn	Flour, corn	skos:exactMatch	FOODON:03302500	corn flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:flour_patent	Flour, patent	skos:closeMatch	FOODON:00001056	flour food product	semapv:LexicalMatching	high	"label + ""food product""; processed product, raw not assumed"
+ETB_DENSITY:flour_wheat	Flour, wheat	skos:closeMatch	FOODON:00001210	wheat flour food product	semapv:LexicalMatching	high	"label + ""food product""; processed product, raw not assumed"
+ETB_DENSITY:gluten_wheat	Gluten, wheat	skos:exactMatch	FOODON:03310809	wheat gluten	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:grits_corn	Grits, corn	skos:exactMatch	FOODON:00003058	grits	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:hops	Hops	skos:exactMatch	FOODON:00003800	hops	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:hops_spent_dry	Hops, spent dry	skos:exactMatch	FOODON:03301183	hops (dried)	semapv:LexicalMatching	high	"state term label ""hop (dried)"""
+ETB_DENSITY:hydrochloric_acid	Hydrochloric acid	skos:closeMatch	CHEBI:17883	hydrogen chloride	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:ice_crushed	Ice, crushed	skos:exactMatch	FOODON:03305648	ice (crushed)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_DENSITY:lactose	Lactose	skos:closeMatch	CHEBI:17716	lactose	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:lima_beans_dry	Lima beans dry	skos:exactMatch	FOODON:03302063	lima bean (dried)	semapv:LexicalMatching	high	"state term label ""lima bean (dried)"""
+ETB_DENSITY:linseed_oil	Linseed oil	skos:exactMatch	FOODON:00001088	flaxseed oil	semapv:LexicalMatching	medium	exact synonym; processed product, raw not assumed
+ETB_DENSITY:linseed_kernel	Linseed, kernel	skos:exactMatch	FOODON:03309718	flaxseed (raw)	semapv:LexicalMatching	medium	"raw form by default of ""linseed seed"""
+ETB_DENSITY:maize_kernel	Maize, kernel	skos:exactMatch	FOODON:00003427	maize kernel	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:malt_ground_dry	Malt, ground, dry	skos:broadMatch	FOODON:00002713	food (ground)	semapv:LexicalMatching	medium	"state category ""food (ground)"" (no ""malt (ground)"" term in FoodOn)"
+ETB_DENSITY:maple_syrup	Maple syrup	skos:exactMatch	FOODON:03301848	maple syrup	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:millet_seed	Millet seed	skos:exactMatch	FOODON:00005207	millet seed	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:monosodium_phosphate	Monosodium phosphate	skos:closeMatch	CHEBI:37585	sodium dihydrogenphosphate	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:mustard_seed	Mustard seed	skos:exactMatch	FOODON:03310856	mustard seed (raw)	semapv:LexicalMatching	high	"raw form by default of ""mustard seed"""
+ETB_DENSITY:navy_beans_dry	Navy beans, dry	skos:exactMatch	FOODON:03310738	navy bean (dried)	semapv:LexicalMatching	high	"state term label ""navy bean (dried)"""
+ETB_DENSITY:oat_flour	Oat flour	skos:exactMatch	FOODON:03301312	oat flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:oats	Oats	skos:exactMatch	FOODON:03309855	whole oats (raw)	semapv:LexicalMatching	high	"raw form by default of ""oat"""
+ETB_DENSITY:oats_bran	Oats, bran	skos:exactMatch	FOODON:03311248	oat bran (raw)	semapv:LexicalMatching	high	"raw form by default of ""oat bran"""
+ETB_DENSITY:oats_ground	Oats, ground	skos:exactMatch	FOODON:03310651	oats (ground)	semapv:LexicalMatching	high	"state term label ""oat (ground)"""
+ETB_DENSITY:oats_rolled	Oats, rolled	skos:exactMatch	FOODON:03307110	rolled oats	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:oil_linseed	Oil, linseed	skos:exactMatch	FOODON:00001088	flaxseed oil	semapv:LexicalMatching	medium	exact synonym; processed product, raw not assumed
+ETB_DENSITY:oil_olive	Oil, olive	skos:exactMatch	FOODON:03301826	olive oil	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:peanuts_shelled	Peanuts, shelled	skos:exactMatch	FOODON:03301299	peanut (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_DENSITY:peanuts_unshelled	Peanuts, unshelled	skos:exactMatch	FOODON:03301299	peanut (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_DENSITY:peas_dry	Peas, dry	skos:exactMatch	FOODON:03301372	pea (dried)	semapv:LexicalMatching	high	"state term label ""pea (dried)"""
+ETB_DENSITY:popcorn_popped	Popcorn, popped	skos:exactMatch	FOODON:03302179	popcorn (popped)	semapv:LexicalMatching	high	exact label; term already names a form
+ETB_DENSITY:popcorn_shelled	Popcorn, shelled	skos:closeMatch	FOODON:00003139	popcorn food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_DENSITY:potassium_carbonate	Potassium carbonate	skos:closeMatch	CHEBI:131526	potassium carbonate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:potassium_chloride	Potassium chloride	skos:closeMatch	CHEBI:32588	potassium chloride	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:potassium_nitrate	Potassium nitrate	skos:closeMatch	CHEBI:63043	potassium nitrate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:potassium_sulphate	Potassium sulphate	skos:closeMatch	CHEBI:32036	potassium sulfate	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:potato_flake	Potato flake	skos:exactMatch	FOODON:00002792	potato flakes	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:potato_starch	Potato starch	skos:exactMatch	FOODON:03307543	potato starch	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:rice	Rice	skos:exactMatch	FOODON:00004327	rice	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:rice_bran	Rice bran	skos:exactMatch	FOODON:03000259	rice bran (raw)	semapv:LexicalMatching	high	"raw form by default of ""rice bran"""
+ETB_DENSITY:rice_flour	Rice flour	skos:exactMatch	FOODON:00002207	rice flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:rye	Rye	skos:exactMatch	FOODON:03301041	rye kernel (raw)	semapv:LexicalMatching	medium	"raw form by default of ""rye kernel"""
+ETB_DENSITY:rye_flour	Rye, flour	skos:exactMatch	FOODON:03302492	rye flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:semolina	Semolina	skos:exactMatch	FOODON:03303411	coarse semolina (durum wheat)	semapv:LexicalMatching	medium	exact synonym; term already names a form
+ETB_DENSITY:sesame_seed	Sesame seed	skos:exactMatch	FOODON:00004578	sesame seed (raw)	semapv:LexicalMatching	high	"raw form by default of ""sesame seed"""
+ETB_DENSITY:sodium_nitrate	Sodium nitrate	skos:closeMatch	CHEBI:63005	sodium nitrate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:sodium_sulphate	Sodium sulphate	skos:closeMatch	CHEBI:32149	sodium sulfate	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:sorghum_seed	Sorghum seed	skos:exactMatch	FOODON:03309978	sorghum kernel	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:soybean_flour	Soybean flour	skos:exactMatch	FOODON:03302142	soybean flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:soybean_meal	Soybean meal	skos:exactMatch	FOODON:03302757	soybean meal	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:soybean_flakes	Soybean, flakes	skos:exactMatch	FOODON:00002784	soybean (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_DENSITY:soybean_whole	Soybean, whole	skos:exactMatch	FOODON:00002784	soybean (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_DENSITY:spelt_flour	Spelt flour	skos:exactMatch	FOODON:00004721	spelt flour	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:sugar_brown	Sugar, brown	skos:exactMatch	FOODON:03420156	brown sugar	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:sugar_granulated	Sugar, granulated	skos:exactMatch	FOODON:03301073	sugar (granulated)	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:sugar_powdered	Sugar, powdered	skos:exactMatch	FOODON:00005514	sugar (powdered)	semapv:LexicalMatching	high	"state term label ""sugar (powdered)"""
+ETB_DENSITY:sugar_raw	Sugar, raw	skos:exactMatch	FOODON:03420108	sugar	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_DENSITY:sulfuric_acid	Sulfuric acid	skos:closeMatch	CHEBI:26836	sulfuric acid	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:sunflower_seed	Sunflower seed	skos:exactMatch	FOODON:00003581	sunflower seed (whole kernel)	semapv:LexicalMatching	medium	exact synonym; term already names a form
+ETB_DENSITY:tea_leaves	Tea leaves	skos:exactMatch	FOODON:03307867	tea leaf	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:titanium_dioxide	Titanium dioxide	skos:closeMatch	CHEBI:32234	titanium dioxide	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:trisodium_phosphate	Trisodium phosphate	skos:closeMatch	CHEBI:37583	trisodium phosphate	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:walnut_meats	Walnut meats	skos:exactMatch	FOODON:03310998	walnut meat	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:walnut_shells_ground	Walnut shells, ground	skos:broadMatch	FOODON:00002713	food (ground)	semapv:LexicalMatching	medium	"state category ""food (ground)"" (no ""walnut shell (ground)"" term in FoodOn)"
+ETB_DENSITY:water	Water	skos:exactMatch	FOODON:00002340	water food product	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_DENSITY:wheat_bran	Wheat bran	skos:exactMatch	FOODON:03000257	wheat bran (raw)	semapv:LexicalMatching	high	"raw form by default of ""wheat bran"""
+ETB_DENSITY:wheat_gluten	Wheat gluten	skos:exactMatch	FOODON:03310809	wheat gluten	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_DENSITY:wheat_craked	Wheat, craked	skos:exactMatch	FOODON:03311137	wheat sprout (raw)	semapv:LexicalMatching	medium	"raw form by default of ""wheat food product"""
+ETB_DENSITY:wheat_flaked	Wheat, flaked	skos:exactMatch	FOODON:03311137	wheat sprout (raw)	semapv:LexicalMatching	medium	"raw form by default of ""wheat food product"""
+ETB_DENSITY:wheat_flour	Wheat, flour	skos:exactMatch	FOODON:03301116	white wheat flour (not heat treated)	semapv:LexicalMatching	medium	exact synonym; processed product, raw not assumed
+ETB_DENSITY:wheat_ground	Wheat, ground	skos:exactMatch	FOODON:03309512	wheat (ground)	semapv:LexicalMatching	high	"state term label ""wheat (ground)"""
+ETB_DENSITY:wheat_whole_kernel	Wheat, whole kernel	skos:exactMatch	FOODON:03311137	wheat sprout (raw)	semapv:LexicalMatching	medium	"raw form by default of ""wheat food product"""
+ETB_PH:abalone	Abalone	skos:exactMatch	FOODON:03308215	abalone (raw)	semapv:LexicalMatching	high	"raw form by default of ""abalone"""
+ETB_PH:aloe_vera	Aloe Vera	skos:exactMatch	FOODON:03412348	barbados aloe plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_PH:apples	Apples	skos:exactMatch	FOODON:03301710	apple (raw)	semapv:LexicalMatching	high	"raw form by default of ""apple"""
+ETB_PH:apricots	Apricots	skos:exactMatch	FOODON:03301701	apricot (raw)	semapv:LexicalMatching	high	"raw form by default of ""apricot"""
+ETB_PH:apricots_canned	Apricots, canned	skos:exactMatch	FOODON:03301200	apricot (canned)	semapv:LexicalMatching	high	"state term label ""apricot (canned)"""
+ETB_PH:apricots_nectar	Apricots, nectar	skos:exactMatch	FOODON:03301287	apricot nectar	semapv:LexicalMatching	medium	"qualifier kept: ""apricot nectar"" (from raw form by default of ""apricot nectar"")"
+ETB_PH:artichokes	Artichokes	skos:exactMatch	FOODON:03411466	artichoke plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_PH:asparagus	Asparagus	skos:exactMatch	FOODON:03311349	asparagus spear (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_PH:avocados	Avocados	skos:exactMatch	FOODON:03305236	avocado (raw)	semapv:LexicalMatching	high	"raw form by default of ""avocado"""
+ETB_PH:bananas	Bananas	skos:exactMatch	FOODON:00004184	banana (raw)	semapv:LexicalMatching	high	"raw form by default of ""banana"""
+ETB_PH:bass_sea_broiled	Bass, sea, broiled	skos:broadMatch	FOODON:03000561	food (broiled)	semapv:LexicalMatching	medium	"state category ""food (broiled)"" (no ""groper (broiled)"" term in FoodOn)"
+ETB_PH:beans	Beans	skos:exactMatch	FOODON:03301403	bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""bean"""
+ETB_PH:beets	Beets	skos:exactMatch	FOODON:00004137	beetroot (raw)	semapv:LexicalMatching	medium	"raw form by default of ""beetroot"""
+ETB_PH:beets_canned	Beets, canned	skos:exactMatch	FOODON:03301380	beet (canned)	semapv:LexicalMatching	high	"state term label ""beet (canned)"""
+ETB_PH:blackberries	Blackberries	skos:exactMatch	FOODON:03301236	blackberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blackberry"""
+ETB_PH:blueberries	Blueberries	skos:exactMatch	FOODON:03302045	blueberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blueberry"""
+ETB_PH:bread_white	Bread, white	skos:exactMatch	FOODON:03301055	white bread	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:broccoli_cooked	Broccoli, cooked	skos:exactMatch	FOODON:03311420	broccoli (cooked)	semapv:LexicalMatching	high	"state term label ""broccoli (cooked)"""
+ETB_PH:butter	Butter	skos:exactMatch	FOODON:03310351	butter	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:buttermilk	Buttermilk	skos:closeMatch	FOODON:00001067	buttermilk food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_PH:cabbage	Cabbage	skos:exactMatch	FOODON:03301326	cabbage head (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cabbage head"""
+ETB_PH:cactus	Cactus	skos:closeMatch	FOODON:00002401	cactus food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_PH:capers	Capers	skos:exactMatch	FOODON:00003493	caper	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:carp	Carp	skos:exactMatch	FOODON:03310154	carp (raw)	semapv:LexicalMatching	high	"raw form by default of ""carp"""
+ETB_PH:carrots	Carrots	skos:exactMatch	FOODON:03301570	carrot root (raw)	semapv:LexicalMatching	medium	"raw form by default of ""carrot root"""
+ETB_PH:celery	Celery	skos:exactMatch	FOODON:03301727	celery stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_PH:cheese	Cheese	skos:exactMatch	FOODON:03000287	cheese	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:cherries	Cherries	skos:exactMatch	FOODON:03301240	cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""cherry"""
+ETB_PH:chili_sauce	Chili sauce	skos:exactMatch	FOODON:03304583	chili sauce	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:cider	Cider	skos:exactMatch	FOODON:00001276	apple cider (alcoholic)	semapv:LexicalMatching	medium	exact synonym; term already names a form
+ETB_PH:coconut	Coconut	skos:exactMatch	FOODON:03303085	coconut (raw)	semapv:LexicalMatching	high	"raw form by default of ""coconut"""
+ETB_PH:coconut_milk	Coconut milk	skos:exactMatch	FOODON:03303084	coconut milk	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:cod_liver	Cod liver	skos:exactMatch	FOODON:03301925	cod liver (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_PH:crab_meat	Crab meat	skos:exactMatch	FOODON:03301081	crabmeat (shell off)	semapv:LexicalMatching	medium	exact synonym; term already names a form
+ETB_PH:crackers	Crackers	skos:exactMatch	FOODON:00002711	cracker	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:cranberry_juice	Cranberry juice	skos:exactMatch	FOODON:03301671	cranberry juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:curry_sauce	Curry sauce	skos:exactMatch	FOODON:03304046	curry sauce	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:cuttlefish	Cuttlefish	skos:exactMatch	FOODON:03411644	cuttlefish	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:dates	Dates	skos:exactMatch	FOODON:03304506	date (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_PH:eel	Eel	skos:exactMatch	FOODON:03309522	eel (raw)	semapv:LexicalMatching	high	"raw form by default of ""eel"""
+ETB_PH:eggs_fresh	Eggs, fresh	skos:closeMatch	FOODON:00001274	egg food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_PH:flour_wheat	Flour, wheat	skos:closeMatch	FOODON:00001210	wheat flour food product	semapv:LexicalMatching	high	"label + ""food product""; processed product, raw not assumed"
+ETB_PH:fruit_cocktail	Fruit cocktail	skos:exactMatch	FOODON:03315597	fruit cocktail	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:gooseberries	Gooseberries	skos:exactMatch	FOODON:00005310	gooseberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""gooseberry"""
+ETB_PH:grapefruit	Grapefruit	skos:exactMatch	FOODON:03301702	grapefruit (raw)	semapv:LexicalMatching	high	"raw form by default of ""grapefruit"""
+ETB_PH:grapes	Grapes	skos:exactMatch	FOODON:03301123	grape (raw)	semapv:LexicalMatching	high	"raw form by default of ""grape"""
+ETB_PH:herring	Herring	skos:exactMatch	FOODON:03305619	herring (raw)	semapv:LexicalMatching	high	"raw form by default of ""herring"""
+ETB_PH:horseradish	Horseradish	skos:exactMatch	FOODON:03316284	horseradish	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:jams_fruit	Jams, fruit	skos:exactMatch	FOODON:03301108	fruit jam	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:jellies_fruit	Jellies, fruit	skos:exactMatch	FOODON:03301811	fruit jelly	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:leeks	Leeks	skos:exactMatch	FOODON:03311757	leek (raw)	semapv:LexicalMatching	high	"raw form by default of ""leek"""
+ETB_PH:lemons	Lemons	skos:exactMatch	FOODON:03301441	lemon (raw)	semapv:LexicalMatching	high	"raw form by default of ""lemon"""
+ETB_PH:lemon_juice	Lemon juice	skos:exactMatch	FOODON:03305428	lemon juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:limes	Limes	skos:exactMatch	FOODON:03305086	lime (raw)	semapv:LexicalMatching	high	"raw form by default of ""lime"""
+ETB_PH:lime_juice	Lime juice	skos:exactMatch	FOODON:03306160	lime juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:mango	Mango	skos:exactMatch	FOODON:03301813	mango (raw)	semapv:LexicalMatching	high	"raw form by default of ""mango"""
+ETB_PH:maple_syrup	Maple syrup	skos:exactMatch	FOODON:03301848	maple syrup	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:melons	Melons	skos:exactMatch	FOODON:03301593	melon (raw)	semapv:LexicalMatching	high	"raw form by default of ""melon"""
+ETB_PH:milk_cows	Milk, cows	skos:exactMatch	FOODON:03302116	cow milk (liquid)	semapv:LexicalMatching	high	"usual form ""cow milk (liquid)"" (liquid by default, raw not assumed)"
+ETB_PH:molasses	Molasses	skos:closeMatch	CHEBI:83163	molasses	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:mustard	Mustard	skos:exactMatch	FOODON:03310856	mustard seed (raw)	semapv:LexicalMatching	medium	"raw form by default of ""mustard seed"""
+ETB_PH:nectarines	Nectarines	skos:exactMatch	FOODON:03301107	nectarine (raw)	semapv:LexicalMatching	high	"raw form by default of ""nectarine"""
+ETB_PH:olives_green_fermented	Olives, green, fermented	skos:exactMatch	FOODON:03301269	green olive	semapv:LexicalMatching	high	"qualifier kept: ""green olive"" (from raw form by default (label + ""(raw)""))"
+ETB_PH:olives_black	Olives, black	skos:exactMatch	FOODON:03301268	black olive (raw)	semapv:LexicalMatching	high	"raw form by default of ""black olive"""
+ETB_PH:oranges	Oranges	skos:exactMatch	FOODON:03309832	orange (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_PH:oysters	Oysters	skos:exactMatch	FOODON:03301703	oyster (raw)	semapv:LexicalMatching	high	"raw form by default of ""oyster"""
+ETB_PH:peaches	Peaches	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default of ""peach"""
+ETB_PH:peanut_butter	Peanut butter	skos:exactMatch	FOODON:03306867	peanut butter	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:pears	Pears	skos:exactMatch	FOODON:03301724	pear (raw)	semapv:LexicalMatching	high	"raw form by default of ""pear"""
+ETB_PH:peas	Peas	skos:exactMatch	FOODON:00005336	pea (raw)	semapv:LexicalMatching	high	"raw form by default of ""pea"""
+ETB_PH:pickles_dill	Pickles, dill	skos:exactMatch	FOODON:03306757	dill pickle	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:pimento	Pimento	skos:exactMatch	FOODON:03301715	pimiento (raw)	semapv:LexicalMatching	medium	"raw form by default of ""pimiento"""
+ETB_PH:plums	Plums	skos:exactMatch	FOODON:03301580	plum (raw)	semapv:LexicalMatching	high	"raw form by default of ""plum"""
+ETB_PH:potatoes	Potatoes	skos:exactMatch	FOODON:03301449	potato (raw)	semapv:LexicalMatching	high	"raw form by default of ""potato"""
+ETB_PH:pumpkin	Pumpkin	skos:exactMatch	FOODON:03301697	pumpkin (raw)	semapv:LexicalMatching	high	"raw form by default of ""pumpkin"""
+ETB_PH:raspberries	Raspberries	skos:exactMatch	FOODON:03307119	raspberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""raspberry"""
+ETB_PH:rhubarb	Rhubarb	skos:exactMatch	FOODON:03309858	rhubarb stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_PH:salmon	Salmon	skos:exactMatch	FOODON:00004178	salmon (raw)	semapv:LexicalMatching	high	"raw form by default of ""salmon"""
+ETB_PH:sardines	Sardines	skos:exactMatch	FOODON:03308100	sardine (raw)	semapv:LexicalMatching	high	"raw form by default of ""sardine"""
+ETB_PH:sauerkraut	Sauerkraut	skos:exactMatch	FOODON:03301397	sauerkraut	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:sherry	Sherry	skos:exactMatch	FOODON:03310760	sherry	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:shrimp	Shrimp	skos:exactMatch	FOODON:03301837	shrimp (raw)	semapv:LexicalMatching	high	"raw form by default of ""shrimp"""
+ETB_PH:soft_drinks	Soft drinks	skos:exactMatch	FOODON:03310815	soft drink	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:soybean_milk	Soybean milk	skos:exactMatch	FOODON:03305289	soybean milk	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:soy_sauce	Soy sauce	skos:closeMatch	FOODON:00001235	soy sauce food product	semapv:LexicalMatching	high	"label + ""food product""; no raw form in FoodOn"
+ETB_PH:spinach	Spinach	skos:exactMatch	FOODON:00002968	okazi leaf	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_PH:squash	Squash	skos:exactMatch	FOODON:03301577	squash (raw)	semapv:LexicalMatching	high	"raw form by default of ""squash"""
+ETB_PH:strawberries	Strawberries	skos:exactMatch	FOODON:03301722	strawberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""strawberry"""
+ETB_PH:strawberry_jam	Strawberry jam	skos:exactMatch	FOODON:03301124	strawberry jam	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:sweet_potatoes	Sweet potatoes	skos:exactMatch	FOODON:03301717	sweet potato (raw)	semapv:LexicalMatching	high	"raw form by default of ""sweet potato"""
+ETB_PH:tea	Tea	skos:exactMatch	FOODON:03315081	tea food product	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_PH:tomatoes	Tomatoes	skos:exactMatch	FOODON:03309927	tomato (raw)	semapv:LexicalMatching	high	"raw form by default of ""tomato"""
+ETB_PH:tomatoes_juice	Tomatoes, juice	skos:exactMatch	FOODON:03301454	tomato juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:tomatoes_puree	Tomatoes, puree	skos:exactMatch	FOODON:03301457	tomato puree	semapv:LexicalMatching	medium	"qualifier kept: ""tomato puree"" (from raw form by default of ""tomato puree"")"
+ETB_PH:tuna	Tuna	skos:exactMatch	FOODON:03305444	tuna (raw)	semapv:LexicalMatching	high	"raw form by default of ""tuna"""
+ETB_PH:turnips	Turnips	skos:exactMatch	FOODON:03307633	turnip (raw)	semapv:LexicalMatching	high	"raw form by default of ""turnip"""
+ETB_PH:vegetable_juice	Vegetable juice	skos:exactMatch	FOODON:03315148	vegetable juice	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_PH:vinegar	Vinegar	skos:exactMatch	FOODON:03301705	vinegar	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:vinegar_cider	Vinegar, cider	skos:exactMatch	FOODON:03307916	cider vinegar	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_PH:watermelon	Watermelon	skos:exactMatch	FOODON:03301040	watermelon (raw)	semapv:LexicalMatching	high	"raw form by default of ""watermelon"""
+ETB_PH:yams_cooked	Yams cooked	skos:broadMatch	FOODON:00001181	food (cooked)	semapv:LexicalMatching	medium	"state category ""food (cooked)"" (no ""yam (cooked)"" term in FoodOn)"
+ETB_STORAGE:apples	Apples	skos:exactMatch	FOODON:03301710	apple (raw)	semapv:LexicalMatching	high	"raw form by default of ""apple"""
+ETB_STORAGE:apricots	Apricots	skos:exactMatch	FOODON:03301701	apricot (raw)	semapv:LexicalMatching	high	"raw form by default of ""apricot"""
+ETB_STORAGE:artichokes	Artichokes	skos:exactMatch	FOODON:03411466	artichoke plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:artichokes_jerusalem	Artichokes, Jerusalem	skos:exactMatch	FOODON:03301370	jerusalem artichoke (raw)	semapv:LexicalMatching	high	"raw form by default of ""jerusalem artichoke"""
+ETB_STORAGE:asparagus	Asparagus	skos:exactMatch	FOODON:03311349	asparagus spear (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:avocados_ripe	Avocados, ripe	skos:exactMatch	FOODON:00004771	avocado seed (raw)	semapv:LexicalMatching	medium	"raw form by default of ""avocado seed"""
+ETB_STORAGE:avocados_unripe	Avocados, unripe	skos:exactMatch	FOODON:00004771	avocado seed (raw)	semapv:LexicalMatching	medium	"raw form by default of ""avocado seed"""
+ETB_STORAGE:bananas_green	Bananas, green	skos:exactMatch	FOODON:00004184	banana (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_STORAGE:bananas_ripe	Bananas, ripe	skos:exactMatch	FOODON:00004184	banana (raw)	semapv:LexicalMatching	high	"raw form by default (label + ""(raw)"")"
+ETB_STORAGE:basil	Basil	skos:exactMatch	FOODON:00003044	basil food product	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:beans_dry	Beans, dry	skos:exactMatch	FOODON:00002752	bean (dried)	semapv:LexicalMatching	high	"state term label ""bean (dried)"""
+ETB_STORAGE:beans_green_or_snap	Beans, green or snap	skos:exactMatch	FOODON:00001934	green bean food product	semapv:LexicalMatching	high	"qualifier kept: ""green bean food product"" (from raw form by default (label + ""(raw)""))"
+ETB_STORAGE:beans_sprouts	Beans, sprouts	skos:exactMatch	FOODON:00002576	bean sprout	semapv:LexicalMatching	medium	"qualifier kept: ""bean sprout"" (from raw form by default of ""bean sprout"")"
+ETB_STORAGE:beans_lima	Beans. Lima	skos:exactMatch	FOODON:00002816	lima bean (raw)	semapv:LexicalMatching	high	"raw form by default of ""lima bean"""
+ETB_STORAGE:beets	Beets	skos:exactMatch	FOODON:00004137	beetroot (raw)	semapv:LexicalMatching	medium	"raw form by default of ""beetroot"""
+ETB_STORAGE:beets_bunched	Beets, bunched	skos:exactMatch	FOODON:03306696	beet (raw)	semapv:LexicalMatching	medium	"raw form by default of ""beet food product"""
+ETB_STORAGE:beets_topped	Beets, topped	skos:exactMatch	FOODON:03306696	beet (raw)	semapv:LexicalMatching	medium	"raw form by default of ""beet food product"""
+ETB_STORAGE:blackberries	Blackberries	skos:exactMatch	FOODON:03301236	blackberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blackberry"""
+ETB_STORAGE:blueberries	Blueberries	skos:exactMatch	FOODON:03302045	blueberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blueberry"""
+ETB_STORAGE:broccoli	Broccoli	skos:exactMatch	FOODON:03301713	broccoli floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""broccoli floret"""
+ETB_STORAGE:brussels_sprouts	Brussels Sprouts	skos:exactMatch	FOODON:03301714	brussels sprout (raw)	semapv:LexicalMatching	high	"raw form by default of ""brussels sprout"""
+ETB_STORAGE:cabbage_chinese	Cabbage, Chinese	skos:exactMatch	FOODON:03310104	chinese cabbage head (raw)	semapv:LexicalMatching	medium	"raw form by default of ""chinese cabbage head"""
+ETB_STORAGE:cabbage_early	Cabbage, early	skos:exactMatch	FOODON:03301326	cabbage head (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cabbage food product"""
+ETB_STORAGE:cabbage_late	Cabbage, late	skos:exactMatch	FOODON:03301326	cabbage head (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cabbage food product"""
+ETB_STORAGE:cantaloupe	Cantaloupe	skos:exactMatch	FOODON:03302805	cantaloupe (raw)	semapv:LexicalMatching	high	"raw form by default of ""cantaloupe"""
+ETB_STORAGE:carrots_bunched	Carrots, bunched	skos:exactMatch	FOODON:03301570	carrot root (raw)	semapv:LexicalMatching	medium	"raw form by default of ""carrot food product"""
+ETB_STORAGE:carrots_immature	Carrots, immature	skos:exactMatch	FOODON:03301570	carrot root (raw)	semapv:LexicalMatching	medium	"raw form by default of ""carrot food product"""
+ETB_STORAGE:carrots_mature	Carrots, mature	skos:exactMatch	FOODON:03301570	carrot root (raw)	semapv:LexicalMatching	medium	"raw form by default of ""carrot food product"""
+ETB_STORAGE:cauliflower	Cauliflower	skos:exactMatch	FOODON:03302732	cauliflower floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cauliflower floret"""
+ETB_STORAGE:cauliflower_2	Cauliflower	skos:exactMatch	FOODON:03302732	cauliflower floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cauliflower floret"""
+ETB_STORAGE:celery	Celery	skos:exactMatch	FOODON:03301727	celery stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:celeriac	Celeriac	skos:exactMatch	FOODON:03411729	celeriac plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:chard	Chard	skos:exactMatch	FOODON:03306698	swiss chard leaf (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:cherries	Cherries	skos:exactMatch	FOODON:03301240	cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""cherry"""
+ETB_STORAGE:cherries_sour	Cherries, sour	skos:exactMatch	FOODON:00004218	sour cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""sour cherry"""
+ETB_STORAGE:cherries_sweet	Cherries, sweet	skos:exactMatch	FOODON:03311457	sweet cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""sweet cherry"""
+ETB_STORAGE:chicory	Chicory	skos:exactMatch	FOODON:03302727	chicory head (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:chicory_witloof	Chicory, witloof	skos:exactMatch	FOODON:03302727	chicory head (raw)	semapv:LexicalMatching	medium	"raw form by default of ""chicory head"""
+ETB_STORAGE:coconuts	Coconuts	skos:exactMatch	FOODON:03303085	coconut (raw)	semapv:LexicalMatching	high	"raw form by default of ""coconut"""
+ETB_STORAGE:collards	Collards	skos:exactMatch	FOODON:00003504	collard head	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:cranberries	Cranberries	skos:exactMatch	FOODON:03301723	cranberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""cranberry"""
+ETB_STORAGE:cucumbers	Cucumbers	skos:exactMatch	FOODON:03301545	cucumber (raw)	semapv:LexicalMatching	high	"raw form by default of ""cucumber"""
+ETB_STORAGE:currants	Currants	skos:exactMatch	FOODON:03303397	currant food product	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:eggplant	Eggplant	skos:exactMatch	FOODON:03309709	eggplant (raw)	semapv:LexicalMatching	high	"raw form by default of ""eggplant"""
+ETB_STORAGE:elderberries	Elderberries	skos:exactMatch	FOODON:03311347	elderberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""elderberry"""
+ETB_STORAGE:endive	Endive	skos:exactMatch	FOODON:03302987	endive leaf (raw)	semapv:LexicalMatching	high	"raw form by default of ""endive"""
+ETB_STORAGE:escarole	Escarole	skos:closeMatch	NCBITaxon:114280	Cichorium endivia	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:escarole_2	Escarole	skos:closeMatch	NCBITaxon:114280	Cichorium endivia	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:figs	Figs	skos:exactMatch	FOODON:03301804	fig (raw)	semapv:LexicalMatching	high	"raw form by default of ""fig"""
+ETB_STORAGE:garlic	Garlic	skos:exactMatch	FOODON:03305208	garlic bulb (raw)	semapv:LexicalMatching	medium	"raw form by default of ""garlic bulb"""
+ETB_STORAGE:ginger_root	Ginger Root	skos:exactMatch	FOODON:03309840	ginger root (raw)	semapv:LexicalMatching	high	"raw form by default of ""ginger root"""
+ETB_STORAGE:gooseberries	Gooseberries	skos:exactMatch	FOODON:00005310	gooseberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""gooseberry"""
+ETB_STORAGE:grapefruit	Grapefruit	skos:exactMatch	FOODON:03301702	grapefruit (raw)	semapv:LexicalMatching	high	"raw form by default of ""grapefruit"""
+ETB_STORAGE:grapes	Grapes	skos:exactMatch	FOODON:03301123	grape (raw)	semapv:LexicalMatching	high	"raw form by default of ""grape"""
+ETB_STORAGE:green_beans	Green Beans	skos:exactMatch	FOODON:00004236	green bean pod (raw)	semapv:LexicalMatching	medium	"raw form by default of ""green bean pod"""
+ETB_STORAGE:green_peas	Green Peas	skos:exactMatch	FOODON:03000022	green pea (raw)	semapv:LexicalMatching	high	"raw form by default of ""green pea"""
+ETB_STORAGE:greens_leafy	Greens, leafy	skos:exactMatch	FOODON:03310765	greens (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:guavas	Guavas	skos:exactMatch	FOODON:03305317	guava (raw)	semapv:LexicalMatching	high	"raw form by default of ""guava"""
+ETB_STORAGE:herbs	Herbs	skos:exactMatch	FOODON:03306141	shiso leaf (raw)	semapv:LexicalMatching	medium	"raw form by default of ""herb food product"""
+ETB_STORAGE:horseradish	Horseradish	skos:exactMatch	FOODON:03316284	horseradish	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_STORAGE:jicama	Jicama	skos:exactMatch	FOODON:03309754	jicama tuber (raw)	semapv:LexicalMatching	medium	"raw form by default of ""jicama tuber"""
+ETB_STORAGE:kale	Kale	skos:exactMatch	FOODON:03304859	kale leaf (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:kohlrabi	Kohlrabi	skos:exactMatch	FOODON:00002948	kohlrabi leaf	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:leeks	Leeks	skos:exactMatch	FOODON:03311757	leek (raw)	semapv:LexicalMatching	high	"raw form by default of ""leek"""
+ETB_STORAGE:lemons	Lemons	skos:exactMatch	FOODON:03301441	lemon (raw)	semapv:LexicalMatching	high	"raw form by default of ""lemon"""
+ETB_STORAGE:lettuce	Lettuce	skos:exactMatch	FOODON:03000020	lettuce leaf (raw)	semapv:LexicalMatching	medium	"raw form by default of ""lettuce leaf"""
+ETB_STORAGE:limes	Limes	skos:exactMatch	FOODON:03305086	lime (raw)	semapv:LexicalMatching	high	"raw form by default of ""lime"""
+ETB_STORAGE:lychees	Lychees	skos:exactMatch	FOODON:00004228	lychee (raw)	semapv:LexicalMatching	high	"raw form by default of ""lychee"""
+ETB_STORAGE:mangos	Mangos	skos:exactMatch	FOODON:03301813	mango (raw)	semapv:LexicalMatching	high	"raw form by default of ""mango"""
+ETB_STORAGE:melons_casaba_persian	Melons, Casaba/Persian	skos:exactMatch	FOODON:00004211	casaba melon (raw)	semapv:LexicalMatching	medium	"qualifier kept: ""casaba melon (raw)"" (from raw form by default of ""melon seed"")"
+ETB_STORAGE:melons_crenshaw	Melons, Crenshaw	skos:exactMatch	FOODON:03301593	melon (raw)	semapv:LexicalMatching	medium	"raw form by default of ""melon seed"""
+ETB_STORAGE:melons_honey_dew	Melons, Honey Dew	skos:exactMatch	FOODON:03301593	melon (raw)	semapv:LexicalMatching	medium	"raw form by default of ""melon food product"""
+ETB_STORAGE:mushrooms	Mushrooms	skos:exactMatch	FOODON:03301303	mushroom fruitbody (raw)	semapv:LexicalMatching	medium	"raw form by default of ""mushroom fruitbody"""
+ETB_STORAGE:nectarines	Nectarines	skos:exactMatch	FOODON:03301107	nectarine (raw)	semapv:LexicalMatching	high	"raw form by default of ""nectarine"""
+ETB_STORAGE:okra	Okra	skos:exactMatch	FOODON:03301828	okra (raw)	semapv:LexicalMatching	medium	"raw form by default of ""okra pod"""
+ETB_STORAGE:onions	Onions	skos:exactMatch	FOODON:03301704	onion (raw)	semapv:LexicalMatching	high	"raw form by default of ""onion"""
+ETB_STORAGE:oranges	Oranges	skos:exactMatch	FOODON:03309832	orange (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:papayas	Papayas	skos:exactMatch	FOODON:03301830	papaya (raw)	semapv:LexicalMatching	high	"raw form by default of ""papaya"""
+ETB_STORAGE:parsley	Parsley	skos:exactMatch	FOODON:03000230	parsley (whole or pieces)	semapv:LexicalMatching	medium	exact synonym; term already names a form
+ETB_STORAGE:parsnips	Parsnips	skos:exactMatch	FOODON:03307242	parsnip (raw)	semapv:LexicalMatching	high	"raw form by default of ""parsnip"""
+ETB_STORAGE:peaches	Peaches	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default of ""peach"""
+ETB_STORAGE:pears	Pears	skos:exactMatch	FOODON:03301724	pear (raw)	semapv:LexicalMatching	high	"raw form by default of ""pear"""
+ETB_STORAGE:peas_green	Peas, green	skos:exactMatch	FOODON:03000022	green pea (raw)	semapv:LexicalMatching	high	"raw form by default of ""green pea"""
+ETB_STORAGE:peas_southern	Peas, southern	skos:exactMatch	FOODON:03309834	cowpea (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:peppers_sweet	Peppers, sweet	skos:exactMatch	FOODON:00005730	sweet pepper	semapv:LexicalMatching	medium	"qualifier kept: ""sweet pepper"" (from raw form by default of ""sweet pepper"")"
+ETB_STORAGE:persimmons	Persimmons	skos:exactMatch	FOODON:03311790	persimmon (raw)	semapv:LexicalMatching	high	"raw form by default of ""persimmon"""
+ETB_STORAGE:pineapples	Pineapples	skos:exactMatch	FOODON:03301831	pineapple (raw)	semapv:LexicalMatching	high	"raw form by default of ""pineapple"""
+ETB_STORAGE:plums	Plums	skos:exactMatch	FOODON:03301580	plum (raw)	semapv:LexicalMatching	high	"raw form by default of ""plum"""
+ETB_STORAGE:pomegranates	Pomegranates	skos:exactMatch	FOODON:00003066	pomegranate (raw)	semapv:LexicalMatching	high	"raw form by default of ""pomegranate"""
+ETB_STORAGE:potatoes	Potatoes	skos:exactMatch	FOODON:03301449	potato (raw)	semapv:LexicalMatching	high	"raw form by default of ""potato"""
+ETB_STORAGE:prunes	Prunes	skos:exactMatch	FOODON:00003537	prune	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_STORAGE:pumpkins	Pumpkins	skos:exactMatch	FOODON:03301697	pumpkin (raw)	semapv:LexicalMatching	high	"raw form by default of ""pumpkin"""
+ETB_STORAGE:quinces	Quinces	skos:exactMatch	FOODON:03302976	quince (raw)	semapv:LexicalMatching	high	"raw form by default of ""quince"""
+ETB_STORAGE:quinces_2	Quinces	skos:exactMatch	FOODON:03302976	quince (raw)	semapv:LexicalMatching	high	"raw form by default of ""quince"""
+ETB_STORAGE:radishes_spring	Radishes, spring	skos:exactMatch	FOODON:03304656	radish (raw)	semapv:LexicalMatching	medium	"raw form by default of ""radish food product"""
+ETB_STORAGE:radishes_winter	Radishes, winter	skos:exactMatch	FOODON:03304656	radish (raw)	semapv:LexicalMatching	medium	"raw form by default of ""radish food product"""
+ETB_STORAGE:raspberries	Raspberries	skos:exactMatch	FOODON:03307119	raspberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""raspberry"""
+ETB_STORAGE:rhubarb	Rhubarb	skos:exactMatch	FOODON:03309858	rhubarb stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_STORAGE:rutabagas	Rutabagas	skos:exactMatch	FOODON:03309574	rutabaga (raw)	semapv:LexicalMatching	high	"raw form by default of ""rutabaga"""
+ETB_STORAGE:salsify	Salsify	skos:exactMatch	FOODON:03411551	salsify plant	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:spinach	Spinach	skos:exactMatch	FOODON:00002968	okazi leaf	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:sprouts	Sprouts	skos:exactMatch	FOODON:03420183	sprout	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_STORAGE:squashes_summer	Squashes, summer	skos:exactMatch	FOODON:03310107	summer squash (raw)	semapv:LexicalMatching	high	"raw form by default of ""summer squash"""
+ETB_STORAGE:squashes_winter	Squashes, winter	skos:exactMatch	FOODON:00004565	winter squash (raw)	semapv:LexicalMatching	high	"raw form by default of ""winter squash"""
+ETB_STORAGE:strawberries	Strawberries	skos:exactMatch	FOODON:03301722	strawberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""strawberry"""
+ETB_STORAGE:sweet_potatoes	Sweet Potatoes	skos:exactMatch	FOODON:03301717	sweet potato (raw)	semapv:LexicalMatching	high	"raw form by default of ""sweet potato"""
+ETB_STORAGE:tangerines	Tangerines	skos:exactMatch	FOODON:03303080	tangerine (raw)	semapv:LexicalMatching	high	"raw form by default of ""tangerine"""
+ETB_STORAGE:tangerines_2	Tangerines	skos:exactMatch	FOODON:03303080	tangerine (raw)	semapv:LexicalMatching	high	"raw form by default of ""tangerine"""
+ETB_STORAGE:tomatoes_mature_green	Tomatoes, mature green	skos:exactMatch	FOODON:03309573	green tomato (raw)	semapv:LexicalMatching	medium	"qualifier kept: ""green tomato (raw)"" (from raw form by default of ""tomato food product"")"
+ETB_STORAGE:tomatoes_ripe	Tomatoes, ripe	skos:exactMatch	FOODON:03309927	tomato (raw)	semapv:LexicalMatching	medium	"raw form by default of ""tomato food product"""
+ETB_STORAGE:turnip_greens	Turnip greens	skos:exactMatch	FOODON:03301852	turnip greens bunch	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_STORAGE:turnips	Turnips	skos:exactMatch	FOODON:03307633	turnip (raw)	semapv:LexicalMatching	high	"raw form by default of ""turnip"""
+ETB_STORAGE:watercress	Watercress	skos:exactMatch	FOODON:00003064	watercress	semapv:LexicalMatching	high	exact label; no raw form in FoodOn
+ETB_STORAGE:watermelon	Watermelon	skos:exactMatch	FOODON:03301040	watermelon (raw)	semapv:LexicalMatching	high	"raw form by default of ""watermelon"""
+ETB_WATER:apple	Apple	skos:exactMatch	FOODON:03301710	apple (raw)	semapv:LexicalMatching	high	"raw form by default of ""apple"""
+ETB_WATER:apricot	Apricot	skos:exactMatch	FOODON:03301701	apricot (raw)	semapv:LexicalMatching	high	"raw form by default of ""apricot"""
+ETB_WATER:banana	Banana	skos:exactMatch	FOODON:00004184	banana (raw)	semapv:LexicalMatching	high	"raw form by default of ""banana"""
+ETB_WATER:blueberries	Blueberries	skos:exactMatch	FOODON:03302045	blueberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""blueberry"""
+ETB_WATER:broccoli	Broccoli	skos:exactMatch	FOODON:03301713	broccoli floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""broccoli floret"""
+ETB_WATER:cantaloupe	Cantaloupe	skos:exactMatch	FOODON:03302805	cantaloupe (raw)	semapv:LexicalMatching	high	"raw form by default of ""cantaloupe"""
+ETB_WATER:carrots	Carrots	skos:exactMatch	FOODON:03301570	carrot root (raw)	semapv:LexicalMatching	medium	"raw form by default of ""carrot root"""
+ETB_WATER:cauliflower	Cauliflower	skos:exactMatch	FOODON:03302732	cauliflower floret (raw)	semapv:LexicalMatching	medium	"raw form by default of ""cauliflower floret"""
+ETB_WATER:celery	Celery	skos:exactMatch	FOODON:03301727	celery stalk (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_WATER:cherries	Cherries	skos:exactMatch	FOODON:03301240	cherry (raw)	semapv:LexicalMatching	high	"raw form by default of ""cherry"""
+ETB_WATER:cranberries	Cranberries	skos:exactMatch	FOODON:03301723	cranberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""cranberry"""
+ETB_WATER:cucumber	Cucumber	skos:exactMatch	FOODON:03301545	cucumber (raw)	semapv:LexicalMatching	high	"raw form by default of ""cucumber"""
+ETB_WATER:eggplant	Eggplant	skos:exactMatch	FOODON:03309709	eggplant (raw)	semapv:LexicalMatching	high	"raw form by default of ""eggplant"""
+ETB_WATER:grapefruit	Grapefruit	skos:exactMatch	FOODON:03301702	grapefruit (raw)	semapv:LexicalMatching	high	"raw form by default of ""grapefruit"""
+ETB_WATER:grapes	Grapes	skos:exactMatch	FOODON:03301123	grape (raw)	semapv:LexicalMatching	high	"raw form by default of ""grape"""
+ETB_WATER:macaroni	Macaroni	skos:exactMatch	FOODON:03301004	macaroni pasta	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_WATER:orange	Orange	skos:exactMatch	FOODON:03309832	orange (raw)	semapv:LexicalMatching	medium	raw form by default (exact synonym)
+ETB_WATER:pasta_macaroni_spaghetti_noodles	Pasta, macaroni, spaghetti, noodles	skos:exactMatch	FOODON:03301004	macaroni pasta	semapv:LexicalMatching	high	"qualifier kept: ""macaroni pasta"" (from raw form by default (label + ""(fresh)""))"
+ETB_WATER:peach	Peach	skos:exactMatch	FOODON:03301719	peach (raw)	semapv:LexicalMatching	high	"raw form by default of ""peach"""
+ETB_WATER:pear	Pear	skos:exactMatch	FOODON:03301724	pear (raw)	semapv:LexicalMatching	high	"raw form by default of ""pear"""
+ETB_WATER:pineapple	Pineapple	skos:exactMatch	FOODON:03301831	pineapple (raw)	semapv:LexicalMatching	high	"raw form by default of ""pineapple"""
+ETB_WATER:plum	Plum	skos:exactMatch	FOODON:03301580	plum (raw)	semapv:LexicalMatching	high	"raw form by default of ""plum"""
+ETB_WATER:radish	Radish	skos:exactMatch	FOODON:03304656	radish (raw)	semapv:LexicalMatching	high	"raw form by default of ""radish"""
+ETB_WATER:raspberries	Raspberries	skos:exactMatch	FOODON:03307119	raspberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""raspberry"""
+ETB_WATER:spinach	Spinach	skos:exactMatch	FOODON:00002968	okazi leaf	semapv:LexicalMatching	medium	exact synonym; no raw form in FoodOn
+ETB_WATER:starch	Starch	skos:closeMatch	CHEBI:28017	starch	semapv:LexicalMatching	high	exact label; processed product, raw not assumed
+ETB_WATER:starch_air_dried	Starch, air dried	skos:exactMatch	FOODON:03316404	starch (dried)	semapv:LexicalMatching	high	"state term label ""starch (dried)"""
+ETB_WATER:strawberries	Strawberries	skos:exactMatch	FOODON:03301722	strawberry (raw)	semapv:LexicalMatching	high	"raw form by default of ""strawberry"""
+ETB_WATER:watermelon	Watermelon	skos:exactMatch	FOODON:03301040	watermelon (raw)	semapv:LexicalMatching	high	"raw form by default of ""watermelon"""
+ETB_WATER:zucchini	Zucchini	skos:exactMatch	FOODON:00004138	zucchini squash (raw)	semapv:LexicalMatching	medium	"raw form by default of ""zucchini squash"""
