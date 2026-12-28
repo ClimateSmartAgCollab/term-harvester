@@ -377,6 +377,11 @@ from source_efsa_foodex2 import (
     fetch_efsa_foodex2_source,
     match_efsa_foodex2,
 )
+from source_gs1 import (
+    process_gs1_source,
+    fetch_gs1_source,
+    match_gs1,
+)
 from source_freetext import (
     match_freetext,
     process_freetext_source,
@@ -775,15 +780,20 @@ def _normalize_enum_def(enum_def):
     """
     if not isinstance(enum_def, dict):
         return enum_def
+
+    def _norm(v):
+        # comments may be a list of strings (LinkML multivalued) or one string
+        return [normalize_text(x) for x in v] if isinstance(v, list) else normalize_text(v)
+
     for field in ("title", "description", "comments"):
         if enum_def.get(field):
-            enum_def[field] = normalize_text(enum_def[field])
+            enum_def[field] = _norm(enum_def[field])
     for pv in (enum_def.get("permissible_values") or {}).values():
         if not isinstance(pv, dict):
             continue
         for field in ("title", "description", "comments"):
             if pv.get(field):
-                pv[field] = normalize_text(pv[field])
+                pv[field] = _norm(pv[field])
     return enum_def
 
 
@@ -1415,9 +1425,11 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
         # schema (e.g. by a minus filter).  Slots whose range is a LinkML built-in type
         # (string, datetime, uri, integer, etc.) are kept — those always start with a
         # lowercase letter, whereas custom enum names are CamelCase (uppercase first).
+        # A range that names a class in the schema (GS1's slots that take a
+        # GS1 class) is kept too.
         _slots_rm_by_src: defaultdict = defaultdict(int)
         if schema.get("slots") and schema.get("enums") is not None:
-            _known_enums = set(schema["enums"])
+            _known_enums = set(schema["enums"]) | set(schema.get("classes") or {})
             for _sn in list(schema["slots"]):
                 _sd = schema["slots"][_sn]
                 if isinstance(_sd, dict):
@@ -1915,6 +1927,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
         if match_asfis(url, config_file):
             continue
         if match_efsa_foodex2(url, config_file):
+            continue
+        if match_gs1(url, config_file):
             continue
         if match_statcan_catalog(url, config_file):
             continue
@@ -2563,6 +2577,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
             process_efsa_foodex2_source(key, source, config_file)
             continue
 
+        if content_type == "GS1":
+            if not _require_source_file(key, "zip"): continue
+            process_gs1_source(key, source, config_file)
+            continue
+
         if content_type == "FreeText":
             if not source_keys:
                 continue  # skip on -c with no args; only process when explicitly named
@@ -2644,9 +2663,10 @@ _REGEN_C_TYPES = {"OWL", "OntologyAPI", "TDWG_DWC_Simple"}
 
 # Content types whose source module writes its own slots and classes into
 # sources/{key}.yaml (ETB: a slot per table column and variable, a class per
-# table).  Auto-slots leaves their yaml alone, and -b copies their slots and
+# table; GS1: a slot per GS1 Web Vocabulary food property, a class per GS1
+# class).  Auto-slots leaves their yaml alone, and -b copies their slots and
 # classes into schema.yaml as the source gives them.
-_OWN_SCHEMA_TYPES = {"ETB"}
+_OWN_SCHEMA_TYPES = {"ETB", "GS1"}
 
 
 def _key_to_class_name(key: str) -> str:
@@ -4904,6 +4924,12 @@ def main():
             # sources/{key}.zip; then rebuild YAML.
             if content_type == "EFSA_FOODEX2":
                 fetch_efsa_foodex2_source(key, source, config_file)
+                continue
+            # GS1: the GS1 Web Vocabulary JSON-LD and the newest GPC JSON
+            # (GS1's GPC browser API, or the entry's gpc_url) into
+            # sources/{key}.zip; then rebuild YAML.
+            if content_type == "GS1":
+                fetch_gs1_source(key, source, config_file)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":

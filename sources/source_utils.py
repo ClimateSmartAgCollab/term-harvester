@@ -66,6 +66,7 @@ class IndentedDumper(yaml.Dumper):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.allow_unicode = True  # yaml.dump passes allow_unicode=None explicitly
+        self.best_width = 2 ** 32  # don't wrap long strings with backslash-newline continuation
 
     def increase_indent(self, flow=False, indentless=False):
         return super().increase_indent(flow=flow, indentless=False)

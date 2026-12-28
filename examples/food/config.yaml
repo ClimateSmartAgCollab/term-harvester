@@ -586,6 +586,40 @@ sources:
     minus:
       status:
         - historical
+  GS1:
+    title: GS1 food, beverage and tobacco vocabularies (Web Vocabulary 1.16; GPC 2026-11-30)
+    name: GS1
+    version: WebVoc 1.16; GPC 2026-11-30
+    content_type: GS1
+    file_format: zip
+    reachable_from:
+      source_ontology: https://raw.githubusercontent.com/gs1/WebVoc/master/v1.16/gs1Voc.jsonld
+    download_date: '2026-12-28'
+    description: "GS1's Global Product Classification (GPC) bricks for food, beverages\
+      \ and tobacco, with their attributes, and the food part of the GS1 Web Vocabulary:\
+      \ nutrients, food properties (as slots) and the code lists they take."
+    see_also:
+      - https://ref.gs1.org/voc/
+      - https://www.gs1.org/standards/gpc
+    segments:
+      - '50000000'
+      - '12000000'
+    extra_properties:
+      - gs1:gpcCategoryCode
+      - gs1:regulatedProductName
+      - gs1:growingMethod
+      - gs1:organicClaim
+      - gs1:bestBeforeDate
+      - gs1:expirationDate
+      - gs1:firstFreezeDate
+      - gs1:harvestDate
+      - gs1:harvestDateStart
+      - gs1:harvestDateEnd
+    prefixes:
+      gs1: https://ref.gs1.org/voc/
+      gpc: https://gs1.org/gpc/
+      schema: http://schema.org/
+    slots: all
   STATCAN_SGC:
     title: Statistics Canada Standard Geographical Classification (SGC) 2021
     name: STATCAN_SGC
