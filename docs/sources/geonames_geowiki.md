@@ -52,8 +52,8 @@ python term_harvester.py -a GeoNames_ADM2_CA
 python term_harvester.py -a GeoNames_ADM3_CA
 
 # Populated places
-python term_harvester.py -a GeoWiki_PPL_CA
-python term_harvester.py -a GeoNames_PPL_CA
+python term_harvester.py -a GeoWiki_Settlement_CA
+python term_harvester.py -a GeoNames_Settlement_CA
 
 # Indigenous nations and bands (Wikidata only)
 python term_harvester.py -a GeoWiki_FirstNations_CA
@@ -206,12 +206,12 @@ is being withdrawn", not "this real-world place is no longer active".  Both arch
 types and formally dissolved places are historical facts — the vocabulary term is
 still valid and accurate.
 
-The default config entry created by `-a GeoWiki_PPL_{CC}` and `-a GeoNames_PPL_{CC}`
+The default config entry created by `-a GeoWiki_Settlement_{CC}` and `-a GeoNames_Settlement_{CC}`
 includes `minus: {status: [historical]}`, so historical settlements are excluded from
 picklists by default.  To include them, remove that line:
 
 ```yaml
-GeoWiki_PPL_CA:
+GeoWiki_Settlement_CA:
   content_type: GeoWikiSettlement
   # minus removed — historical settlements included
 ```

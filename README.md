@@ -263,7 +263,7 @@ python term_harvester.py -a POSTAL_CODE
 python term_harvester.py -a GeoWiki_ADM1_CA
 
 # Shorthand: Canadian populated places (settlements) from Wikidata
-python term_harvester.py -a GeoWiki_PPL_CA
+python term_harvester.py -a GeoWiki_Settlement_CA
 
 # Full URL: MIxS soil and environmental sample schema (LinkML)
 python term_harvester.py -a https://raw.githubusercontent.com/GenomicsStandardsConsortium/mixs/refs/heads/main/src/mixs/schema/mixs.yaml

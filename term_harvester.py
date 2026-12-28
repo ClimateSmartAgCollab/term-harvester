@@ -2700,7 +2700,7 @@ def _key_to_class_name(key: str) -> str:
 
         GeoWiki_ADM1_CA      → GeoWikiAdm1CA
         GeoNames_countries   → GeoNamesCountries
-        GeoWiki_PPL_NL       → GeoWikiPplNL
+        GeoWiki_Settlement_NL → GeoWikiSettlementNL
         GeoWiki_ADM3ADM4_CA  → GeoWikiAdm3Adm4CA
     """
     parts = []
