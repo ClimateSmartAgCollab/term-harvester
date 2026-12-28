@@ -33,6 +33,21 @@ locales:
   - en
   - fr
 sources:
+  ASFIS:
+    title: ASFIS List of Species for Fishery Statistics Purposes 2026.1
+    name: ASFIS
+    version: '2026.1'
+    content_type: ASFIS
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.fao.org/fishery/static/ASFIS/ASFIS_sp.zip
+    download_date: '2026-12-28'
+    description: "FAO's ASFIS List of Species for Fishery Statistics Purposes: the\
+      \ aquatic species items (fishes, crustaceans, molluscs, aquatic mammals, other\
+      \ aquatic animals and plants) that fishery and aquaculture statistics are reported\
+      \ for, each with its permanent 3-alpha code, taxonomic code, ISSCAAP group,\
+      \ scientific name and common names."
+    see_also: https://www.fao.org/fishery/static/ASFIS/
   CODEX_2025:
     title: GENERAL STANDARD FOR FOOD ADDITIVES - FOOD CATEGORIES
     name: CODEX_2025

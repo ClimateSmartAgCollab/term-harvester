@@ -70,6 +70,17 @@ class IndentedDumper(yaml.Dumper):
     def increase_indent(self, flow=False, indentless=False):
         return super().increase_indent(flow=flow, indentless=False)
 
+    def represent_mapping(self, tag, mapping, flow_style=None):
+        """Quote mapping keys that contain a colon (CURIE keys such as
+        asfis:COD or CFR:21/part-131), so that a key line never holds two
+        unquoted colons."""
+        node = super().represent_mapping(tag, mapping, flow_style)
+        for key_node, _ in node.value:
+            if (isinstance(key_node, yaml.ScalarNode) and key_node.style is None
+                    and key_node.tag == 'tag:yaml.org,2002:str' and ":" in key_node.value):
+                key_node.style = "'"
+        return node
+
 
 # Matches CURIE-style strings such as OBI:0000094 or oboInOwl:ObsoleteClass.
 # The colon must be followed by a letter or digit (excludes URLs whose colon is

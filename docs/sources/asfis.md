@@ -31,17 +31,65 @@ codes have another length, as older releases may.
 ## Values
 
 Every ASFIS item is a value keyed by its **3-alpha code**, ASFIS's own
-permanent, unique short code (`COD`), with:
+permanent, unique short code, as a CURIE: `asfis:COD`.  The prefix is
+`asfis: https://www.fao.org/fishery/species/`, FAO's pages for the items;
+FAO's site wants the code in lower case there
+(https://www.fao.org/fishery/species/cod; `/COD` is not found), so a link
+built from a key needs its local part lower-cased.  Keys that hold a colon
+are written in quotes (`'asfis:COD':`) in the YAML files.  Each value has:
 
 | Field | From |
 |---|---|
 | `title` | `Scientific_Name` (`Gadus morhua`) |
-| `structured_aliases` | the common names, `predicate: EXACT_SYNONYM`, `in_language` en, fr, es, ar, zh, ru |
+| `aliases` | the English common name, the default language (`Atlantic cod`) |
 | `meaning` | its NCBITaxon term, where the scientific name matches one (`NCBITaxon:8049`) |
 | `broad_mappings` | otherwise the NCBITaxon term of the nearest ASFIS group above with one |
 | `is_a` | the ASFIS group above it (see Hierarchy) |
 | `mixins` | its ISSCAAP group (`ISSCAAP_32`) |
-| `annotations` | `taxonomic_code`, `author`, `fishstat_data` (YES/NO), `asfis_level` |
+| `annotations` | `taxonomic_code`, `asfis_level`, `fishstat_data` (true / false), and `author` only where no NCBITaxon term names the item |
+
+```yaml
+      'asfis:MYU':
+        title: Eptatretus stoutii
+        is_a: Eptatretus
+        mixins:
+          - ISSCAAP_33
+        aliases:
+          - Pacific hagfish
+        meaning: NCBITaxon:7765
+        annotations:
+          asfis_level: species
+          taxonomic_code: '101103101004'
+          fishstat_data: true
+```
+
+`fishstat_data` is ASFIS's FishStat_Data column: true where FAO's FishStat
+database holds production statistics reported under the item (4,065 items
+in 2026.1), false for the other 9,900.
+
+**Other languages.**  ASFIS gives common names in French, Spanish, Arabic,
+Chinese and Russian too.  For each of these languages in the entry's
+`locales:` list, or else the config file's top-level `locales:`, `-c` (also
+run by `-a` and `-f`) writes `extensions.locales.<lang>`, with each item's
+name in that language as its `aliases`; `-b` carries them into schema.yaml:
+
+```yaml
+extensions:
+  locales:
+    tag: locales
+    value:
+      fr:
+        in_language: fr
+        enums:
+          ASFIS:
+            permissible_values:
+              'asfis:COD':
+                aliases:
+                  - "Morue de l'Atlantique"
+```
+
+In 2026.1 there are French names for 5,833 items, Spanish 4,917, Chinese
+2,698, Arabic 2,075 and Russian 598.
 
 ## Hierarchy
 
@@ -50,15 +98,15 @@ ASFIS's own hierarchy is its taxonomic code: digit 1 is the functional group
 6 Invertebrata aquatica, 7 Plantae aquaticae), digits 2-4 the order or other
 higher taxon, 5-7 the family, 8-10 the genus and 11-12 the species.  Items
 above species level have X in the lower places, and ASFIS has items of its
-own at every level (`CDZ` Gadus spp, 1480051026XX; `GAD` Gadiformes,
-1480XXXXXXXX).  Each value is `is_a` the level above it:
+own at every level (`asfis:CDZ` Gadus spp, 1480051026XX; `asfis:GAD`
+Gadiformes, 1480XXXXXXXX).  Each value is `is_a` the level above it:
 
 ```
 Pisces              Pisces (fishes)        added: no ASFIS item
-  GAD               Gadiformes             order item
+  asfis:GAD         Gadiformes             order item
     Gadidae         Gadidae                added: no ASFIS item
-      CDZ           Gadus spp              genus item
-        COD         Gadus morhua           species item
+      asfis:CDZ     Gadus spp              genus item
+        asfis:COD   Gadus morhua           species item
 ```
 
 Where ASFIS has no item for a group (most genera and families), the level is
@@ -67,7 +115,7 @@ levels added in 2026.1.  A genus or family is keyed by its name (`Gadidae`);
 an order by the most specific taxon its ASFIS name gives (`Brachyura` for
 DECAPODA (PLEOCYEMATA) BRACHYURA), or by the whole name where that is no
 single taxon (`Pisces_Miscellanea`, `Cephalopoda_Cuttlefishes`); a functional group
-by its Latin name (`Pisces`).  Keys of 3 capital letters are ASFIS's own
+by its Latin name (`Pisces`).  Keys with the `asfis:` prefix are ASFIS's own
 items; any other key is an added level.  Added levels also carry
 `asfis_level: family (no ASFIS item)` (or genus, order, group) and their
 taxonomic code padded with X, the way ASFIS writes its own group items:
@@ -75,13 +123,15 @@ taxonomic code padded with X, the way ASFIS writes its own group items:
 ```yaml
 Gadidae:
   title: Gadidae
-  is_a: GAD
+  is_a: asfis:GAD
   meaning: NCBITaxon:8045
   annotations:
     asfis_level: family (no ASFIS item)
     taxonomic_code: 1480051XXXXX
-```  A few items carry three more
-digits after their 12-digit position (hybrids such as `OXW` Oreochromis
+```
+
+A few items carry three more
+digits after their 12-digit position (hybrids such as `asfis:OXW` Oreochromis
 aureus x O. niloticus, 1601021514XX001, and multi-taxon aggregates); they sit
 under the item or level at that position, with `asfis_level: aggregate`.
 
@@ -93,7 +143,7 @@ grouping: 9 divisions (`ISSCAAP_3` Marine fishes) over 50 groups
 ## Which branches: include / minus
 
 `include.concepts` / `minus.concepts` name branches by value key: an item
-(`GAD`), an added level (`Pisces` for all fishes) or an ISSCAAP
+(`asfis:GAD`), an added level (`Pisces` for all fishes) or an ISSCAAP
 division or group (`ISSCAAP_3`).  Each keeps or drops everything under it by
 `is_a` or `mixins`; `include` also keeps the groups above.  As for US_CFR and
 OWL, these act at `-c`, not at `-b`.
@@ -109,7 +159,10 @@ OWL, these act at `-c`, not at `-b`.
 The `meaning` / `broad_mappings` come from the SSSOM file
 `sources/source_asfis_ncbitaxon.sssom.tsv` shipped with the module (ASFIS
 2026.1 against NCBITaxon 2026-11-09, the OBO Foundry build of the NCBI
-taxonomy of 2026-11-01).  A file `sources/ASFIS_ncbitaxon.sssom.tsv` in the
+taxonomy of 2026-11-01).  Its subjects are the item keys (`asfis:COD`); an
+added level, which has no FAO page, is `asfis_group:Gadidae` (prefix
+`asfis_group: https://www.fao.org/fishery/species/en?q=`, FAO's species
+search for the name).  A file `sources/ASFIS_ncbitaxon.sssom.tsv` in the
 project folder, or `ncbitaxon_mapping:` in the entry, is used instead.
 
 How names are matched: the scientific name is cleaned (subgenus, `spp` and
@@ -165,6 +218,10 @@ python sources/source_asfis.py --asfis ASFIS_sp.zip \
 | skos:relatedMatch | semapv:MappingChaining | 177 | FoodOn material or part from the same taxon |
 | skos:exactMatch | semapv:LexicalMatching | 49 | FoodOn category whose label (or synonym, for names with a rank ending) is the ASFIS genus, family or order name (`Percidae` = perch family) |
 | skos:narrowMatch | semapv:MappingChaining | 246 | the smallest ASFIS group holding every ASFIS item mapped under a FoodOn category (`Oncorhynchus spp` narrowMatch pacific salmon) |
+
+FoodOn's own `asfis:` prefix expands to
+`https://www.fao.org/fishery/en/aqspecies/`, where the code pages are not
+found; this module's `asfis:` is FAO's species page, so the two differ.
 
 FoodOn's fish and seafood categories are mostly common-name groups taken
 from LanguaL ("cod family", "pacific salmon"), so few equal an ASFIS family

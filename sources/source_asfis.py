@@ -35,8 +35,11 @@ three more digits after their 12-digit position (1601021514XX001
 "Oreochromis aureus x O. niloticus") and sit under the item or group at
 that position.
 
--c writes one enum, keyed by Alpha3_Code, with every item `is_a` the group
-above it: species > genus > family > order > functional group.  Where ASFIS
+-c writes one enum.  Each ASFIS item is keyed by its 3-alpha code as a
+CURIE, asfis:COD (prefix asfis: https://www.fao.org/fishery/species/, FAO's
+pages for the items, which want the code in lower case), with
+every item `is_a` the group above it: species > genus > family > order >
+functional group.  Where ASFIS
 has no item of its own for a genus, family, order or group, that level is
 added keyed by its name (Carpiodes, Gadidae; an order by its most specific
 taxon, Brachyura, or its whole ASFIS name, Pisces_Miscellanea; a group by
@@ -48,18 +51,23 @@ ISSCAAP groups (ISSCAAP_32 "Cods, hakes, haddocks") under their divisions
 (ISSCAAP_3 "Marine fishes") are a second, commercial grouping: each item
 lists its ISSCAAP group in `mixins`.
 
-include.concepts / minus.concepts name branches by value key (COD, the
+include.concepts / minus.concepts name branches by value key (asfis:GAD, the
 name key of an added level such as Pisces for all fishes,
 or ISSCAAP_3 for the marine fishes); each keeps or drops everything under it
 by is_a or mixins (and include keeps the groups above).  Like US_CFR's, these
 are applied at -c, not at -b.
 
-Each item: title = scientific name; structured_aliases = its common names
-(EXACT_SYNONYM, with in_language en, fr, es, ar, zh, ru); annotations
-taxonomic_code, author, asfis_level, fishstat_data; meaning = its NCBITaxon
-term where the scientific name matches one (see below), otherwise
-broad_mappings to the NCBITaxon term of the nearest group above that has
-one.
+Each item: title = scientific name; aliases = its English common name (the
+default language); annotations taxonomic_code, asfis_level, fishstat_data
+(true / false: whether FAO's FishStat holds statistics for the item) and,
+only where no NCBITaxon term names it, author; meaning = its NCBITaxon term
+where the scientific name matches one (see below), otherwise broad_mappings
+to the NCBITaxon term of the nearest group above that has one.
+
+Other languages: for each language in the entry's locales: (else the config
+file's top-level locales:) that ASFIS has names for (fr, es, ar, zh, ru),
+-c (also run by -a and -f) writes extensions.locales.<lang>, giving each
+item's common name in that language as its aliases.
 
 NCBITaxon matching
 ------------------
@@ -138,12 +146,36 @@ _FOLDER_RE = re.compile(r"^https?://(?:www\.)?fao\.org/fishery/static/ASFIS/?$",
 _RELEASE_ZIP_RE = re.compile(r"ASFIS_sp_([\w.\-]+)\.zip$", re.IGNORECASE)
 _CSV_RE = re.compile(r"ASFIS_sp_(\d{4}(?:\.\d+)?)\.(?:csv|txt)$", re.IGNORECASE)
 
+# FAO's Species pages are addressed by the 3-alpha code:
+# https://www.fao.org/fishery/species/cod (opens .../cod/en).  ASFIS items
+# are keyed by the code as ASFIS writes it, asfis:COD (Damion's choice); FAO's
+# site wants it in lower case (/COD is not found), so a link built from the
+# CURIE needs the local part lower-cased.
+SPECIES_PAGE = "https://www.fao.org/fishery/species/"
 PREFIXES = {
+    "asfis": SPECIES_PAGE,
     "NCBITaxon": "http://purl.obolibrary.org/obo/NCBITaxon_",
 }
-# No FAO page is addressed by 3-alpha code, so ASFIS CURIEs (in the SSSOM
-# files only) expand to the list's home page with the code as fragment.
-ASFIS_PREFIX = {"ASFIS": HOME_PAGE + "#"}
+# Added levels (no ASFIS item, keyed by name) have no FAO page; in the SSSOM
+# files their subject is asfis_group:<key>, which expands to FAO's species
+# search for that name.
+ASFIS_PREFIX = {"asfis": SPECIES_PAGE, "asfis_group": SPECIES_PAGE + "en?q="}
+
+
+def item_key(code):
+    """asfis:COD for 3-alpha code COD."""
+    return f"asfis:{code.strip().upper()}"
+
+
+def sssom_id(key):
+    """SSSOM subject id of an enum key: asfis:COD as is, an added level's
+    name as asfis_group:Gadidae."""
+    return key if key.startswith("asfis:") else f"asfis_group:{key}"
+
+
+def key_of(subject_id):
+    """The enum key an SSSOM subject id stands for (inverse of sssom_id)."""
+    return subject_id[12:] if subject_id.startswith("asfis_group:") else subject_id
 
 # Functional groups, digit 1 of the taxonomic code.
 GROUPS = {
@@ -375,7 +407,7 @@ def build_tree(rows):
             return at_code[code]
         if code in by12:               # ASFIS has its own item there
             r = by12[code]
-            key = r["Alpha3_Code"]
+            key = item_key(r["Alpha3_Code"])
             nodes[key] = Node(key, code, level, r["Scientific_Name"], r,
                               taxon_name(r["Scientific_Name"]))
         else:
@@ -409,7 +441,7 @@ def build_tree(rows):
         if len(c) == 12:
             level_node(c[:_LEVEL_WIDTH[lvl]], lvl)
         else:                           # 15 digits: under the node at its position
-            key = r["Alpha3_Code"]
+            key = item_key(r["Alpha3_Code"])
             node = Node(key, c, "aggregate", r["Scientific_Name"], r,
                         taxon_name(r["Scientific_Name"]))
             node.parent = level_node(c[:_LEVEL_WIDTH[lvl]], lvl)
@@ -576,7 +608,7 @@ def build_ncbitaxon_mappings(nodes, ncbi_path, asfis_version=""):
             why[key] = how
     rows = []
     for key, n in sorted(nodes.items(), key=lambda kv: kv[1].code):
-        subj = f"ASFIS:{key}"
+        subj = sssom_id(key)
         cat = n.level if n.row else f"{n.level} (no ASFIS item)"
         if key in exact:
             tid, how = exact[key]
@@ -599,7 +631,7 @@ def build_ncbitaxon_mappings(nodes, ncbi_path, asfis_version=""):
                          "object_label": ncbi.name.get(tid) or nodes[p].taxon,
                          "mapping_justification": "semapv:MappingChaining",
                          "subject_category": cat,
-                         "comment": f"{why.get(key, '')}; via ASFIS:{p}".lstrip("; ")})
+                         "comment": f"{why.get(key, '')}; via {sssom_id(p)}".lstrip("; ")})
     report = {"ncbitaxon_version": ncbi.version, "exact": exact, "why": why}
     return rows, report
 
@@ -616,7 +648,7 @@ def ncbitaxon_header(ncbi_version, asfis_version):
 
 def coverage(nodes, rows):
     """{level: (items, exact, broad, none)} for ASFIS items, by level."""
-    pred = {r["subject_id"][6:]: r["predicate_id"] for r in rows}
+    pred = {key_of(r["subject_id"]): r["predicate_id"] for r in rows}
     out = {}
     for level in ("species", "aggregate", "genus", "family", "order"):
         items = [k for k, n in nodes.items() if n.row and n.level == level]
@@ -684,7 +716,7 @@ def read_foodon_fish(path):
 def build_foodon_comparison(nodes, ncbi_rows, foodon_path):
     """(SSSOM rows, report) comparing ASFIS items and groups with FoodOn."""
     fo, in_taxon, xref = read_foodon_fish(foodon_path)
-    meaning = {r["subject_id"][6:]: r["object_id"][10:] for r in ncbi_rows
+    meaning = {key_of(r["subject_id"]): r["object_id"][10:] for r in ncbi_rows
                if r["predicate_id"] == "skos:exactMatch"}
     by_taxon = collections.defaultdict(set)
     for c, ts in in_taxon.items():
@@ -710,26 +742,26 @@ def build_foodon_comparison(nodes, ncbi_rows, foodon_path):
             return
         seen.add((key, c))
         n = nodes[key]
-        rows.append({"subject_id": f"ASFIS:{key}", "subject_label": n.title,
+        rows.append({"subject_id": sssom_id(key), "subject_label": n.title,
                      "predicate_id": pred, "object_id": c,
                      "object_label": fo.label.get(c, ""),
                      "mapping_justification": just,
                      "subject_category": n.level if n.row else f"{n.level} (no ASFIS item)",
                      "comment": comment})
 
-    code_key = {k: k for k, n in nodes.items() if n.row}
+    code_key = {n.row["Alpha3_Code"].upper(): k for k, n in nodes.items() if n.row}
     xref_unknown, disagree = [], []
     for c, codes in sorted(xref.items()):
         for code in sorted(codes):
             if code in code_key:
                 note = "FoodOn hasDbXref to this ASFIS code"
-                tid, ft = meaning.get(code), in_taxon.get(c)
+                tid, ft = meaning.get(code_key[code]), in_taxon.get(c)
                 if tid and ft and tid not in ft:
                     note += ("; review: FoodOn class is in taxon " +
                              ", ".join(f"NCBITaxon:{t}" for t in sorted(ft)) +
                              f", the ASFIS name matches NCBITaxon:{tid}")
                     disagree.append(code)
-                add(code, c, "skos:exactMatch", "semapv:ManualMappingCuration", note)
+                add(code_key[code], c, "skos:exactMatch", "semapv:ManualMappingCuration", note)
             else:
                 xref_unknown.append((c, code))
 
@@ -742,7 +774,7 @@ def build_foodon_comparison(nodes, ncbi_rows, foodon_path):
             same = lab in common or bool({s.lower() for s in fo.synonyms.get(c, ())} & common)
             add(key, c, "skos:exactMatch" if same else "skos:relatedMatch",
                 "semapv:MappingChaining",
-                f"FoodOn class is in taxon NCBITaxon:{tid}, ASFIS:{key}'s NCBITaxon term"
+                f"FoodOn class is in taxon NCBITaxon:{tid}, {key}'s NCBITaxon term"
                 + ("" if same else "; FoodOn class is a material or part from the taxon"))
         if n.level in ("genus", "family", "order", "group") and n.taxon:
             for c in sorted(names.get(n.taxon.lower(), ())):
@@ -768,7 +800,7 @@ def build_foodon_comparison(nodes, ncbi_rows, foodon_path):
             continue
         for a in fo.ancestors(r["object_id"]):
             if a in aquatic and a not in lexical:
-                members[a].add(r["subject_id"][6:])
+                members[a].add(key_of(r["subject_id"]))
 
     def chain(k):
         out = []
@@ -824,9 +856,9 @@ def _mapping_path(key, source):
 
 def build_enum(nodes, mapping_rows):
     """Permissible values for the ASFIS enum."""
-    exact = {r["subject_id"][6:]: r["object_id"] for r in mapping_rows
+    exact = {key_of(r["subject_id"]): r["object_id"] for r in mapping_rows
              if r.get("predicate_id") == "skos:exactMatch"}
-    broad = {r["subject_id"][6:]: r["object_id"] for r in mapping_rows
+    broad = {key_of(r["subject_id"]): r["object_id"] for r in mapping_rows
              if r.get("predicate_id") == "skos:broadMatch"}
     pvs = {}
     for div, title in ISSCAAP_DIVISIONS.items():
@@ -850,11 +882,8 @@ def build_enum(nodes, mapping_rows):
             g = r.get("ISSCAAP_Group", "")
             if g in ISSCAAP_GROUPS:
                 pv["mixins"] = [f"ISSCAAP_{g}"]
-            aliases = [{"literal_form": r[col], "predicate": "EXACT_SYNONYM",
-                        "in_language": lang}
-                       for col, lang in _LANG_COLUMNS if r.get(col)]
-            if aliases:
-                pv["structured_aliases"] = aliases
+            if r.get("English_name"):          # the default language, en
+                pv["aliases"] = [r["English_name"]]
         if key in exact:
             pv["meaning"] = exact[key]
         elif key in broad:
@@ -862,13 +891,46 @@ def build_enum(nodes, mapping_rows):
         ann = {"asfis_level": n.level if r else f"{n.level} (no ASFIS item)",
                "taxonomic_code": n.code}
         if r:
-            if r.get("Author"):
+            if r.get("Author") and "meaning" not in pv:   # NCBITaxon names it otherwise
                 ann["author"] = r["Author"]
-            if r.get("FishStat_Data"):
-                ann["fishstat_data"] = r["FishStat_Data"]
+            if r.get("FishStat_Data", "").upper() in ("YES", "NO"):
+                ann["fishstat_data"] = r["FishStat_Data"].upper() == "YES"
         pv["annotations"] = ann
         pvs[key] = pv
     return pvs
+
+
+def locale_extensions(nodes, pvs, langs, key, source_id, version):
+    """extensions.locales for the languages asked for (other than en): each
+    ASFIS item's common name in that language as its aliases, under the same
+    value key."""
+    by_lang = {lang: col for col, lang in _LANG_COLUMNS}
+    value = {}
+    for lang in langs:
+        col = by_lang.get(lang)
+        if not col or lang == "en":
+            continue
+        lang_pvs = {k: {"aliases": [n.row[col]]} for k, n in nodes.items()
+                    if n.row and k in pvs and n.row.get(col)}
+        if lang_pvs:
+            value[lang] = {"id": source_id, "name": key, "version": version,
+                           "in_language": lang,
+                           "enums": {key: {"permissible_values": lang_pvs}}}
+    return {"locales": {"tag": "locales", "value": value}} if value else {}
+
+
+def _locales(source, locales, config_file):
+    """Languages for the locale extensions: the entry's own locales:, else the
+    ones -c passes, else the config file's top-level locales:."""
+    if source.get("locales"):
+        return list(source["locales"])
+    if locales:
+        return list(locales)
+    try:
+        with open(config_file) as f:
+            return list((yaml.safe_load(f) or {}).get("locales") or [])
+    except OSError:
+        return []
 
 
 def filter_branches(pvs, include=(), minus=()):
@@ -960,12 +1022,17 @@ def process_asfis_source(key, source, config_file=MENU_CONFIG, locales=None):
         enums={key: {
             "title": "ASFIS species items",
             "description": (
-                "FAO ASFIS species items by 3-alpha code, under their genus, "
+                "FAO ASFIS species items keyed asfis:<3-alpha code> (their FAO "
+                "species page), under their genus, "
                 "family, order and functional group by is_a (ASFIS taxonomic "
                 "code), with their ISSCAAP group as mixin; NCBITaxon term as "
                 "meaning where the scientific name matches."),
             "permissible_values": pvs}},
     )
+    langs = _locales(source, locales, config_file)
+    ext = locale_extensions(nodes, pvs, langs, key, schema["id"], version)
+    if ext:
+        schema["extensions"] = ext
     with open(f"sources/{key}.yaml", "w", encoding="utf-8") as f:
         yaml.dump(schema, f, Dumper=IndentedDumper, default_flow_style=False,
                   sort_keys=False, allow_unicode=True)
@@ -974,7 +1041,9 @@ def process_asfis_source(key, source, config_file=MENU_CONFIG, locales=None):
     isscaap = sum(1 for k in pvs if k.startswith("ISSCAAP_"))
     with_meaning = sum(1 for k, n in nodes.items()
                        if n.row and k in pvs and "meaning" in pvs[k])
-    log_extraction(key, doc_detail=f"ASFIS {version}", count=len(pvs))
+    log_extraction(key, doc_detail=f"ASFIS {version}", count=len(pvs),
+                   lang_counts={lang: len(v["enums"][key]["permissible_values"])
+                                for lang, v in (ext.get("locales") or {}).get("value", {}).items()})
     print(f"  {items} ASFIS items, {added} added genus/family/order/group levels, "
           f"{isscaap} ISSCAAP values; "
           f"{with_meaning} items with an NCBITaxon meaning "
