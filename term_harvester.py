@@ -367,6 +367,11 @@ from source_us_cfr import (
     fetch_us_cfr_source,
     match_us_cfr,
 )
+from source_asfis import (
+    process_asfis_source,
+    fetch_asfis_source,
+    match_asfis,
+)
 from source_freetext import (
     match_freetext,
     process_freetext_source,
@@ -1120,10 +1125,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's are CFR branch keys applied at -c time; they
+            # by owlready2, and US_CFR's and ASFIS's are branch keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1902,6 +1907,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_us_cfr(url, config_file):
             continue
+        if match_asfis(url, config_file):
+            continue
         if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
@@ -2537,6 +2544,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "US_CFR":
             if not _require_source_file(key, "zip"): continue
             process_us_cfr_source(key, source, locales=locales)
+            continue
+
+        if content_type == "ASFIS":
+            if not _require_source_file(key, "zip"): continue
+            process_asfis_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "FreeText":
@@ -4870,6 +4882,11 @@ def main():
             # sources/{key}.zip; then rebuild YAML.
             if content_type == "US_CFR":
                 fetch_us_cfr_source(key, source, config_file)
+                continue
+            # ASFIS: FAO's ASFIS_sp.zip into sources/{key}.zip (and, with
+            # ncbitaxon: set, a rebuilt NCBITaxon mapping); then rebuild YAML.
+            if content_type == "ASFIS":
+                fetch_asfis_source(key, source, config_file)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":
