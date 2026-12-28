@@ -48,6 +48,8 @@ sources:
       \ for, each with its permanent 3-alpha code, taxonomic code, ISSCAAP group,\
       \ scientific name and common names."
     see_also: https://www.fao.org/fishery/static/ASFIS/
+    prefixes:
+      NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   CODEX_2025:
     title: GENERAL STANDARD FOR FOOD ADDITIVES - FOOD CATEGORIES
     name: CODEX_2025
@@ -100,6 +102,55 @@ sources:
       Covers EU/UK approved additives and related international INS codes.
     prefix_dict:
       wd: http://www.wikidata.org/entity/
+  EFSA_FOODEX2_FOOD:
+    title: EFSA FoodEx2 food classification (MTX catalogue 17.2)
+    name: EFSA_FOODEX2_FOOD
+    version: '17.2'
+    content_type: EFSA_FOODEX2
+    file_format: zip
+    reachable_from:
+      source_ontology: https://raw.githubusercontent.com/openefsa/efsa-catalogues/master/ecf_catalogues/MTX.ecf
+    download_date: '2026-12-28'
+    description: "EFSA's FoodEx2 (revision 2) food classification and description\
+      \ system, the MTX catalogue of EFSA's Data Collection Framework: food list terms\
+      \ in the exposure hierarchy, and the facets (source, part-nature, physical state,\
+      \ process, ...) whose values describe a food further."
+    see_also: https://www.efsa.europa.eu/en/data/data-standardisation
+    hierarchy: expo
+    enums:
+      - EFSA_FOODEX2_FOOD
+      - EFSA_FOODEX2_F01_Source
+      - EFSA_FOODEX2_F02_Part_nature
+      - EFSA_FOODEX2_F03_Physical_state
+      - EFSA_FOODEX2_F04_Ingredient
+      - EFSA_FOODEX2_F06_Surrounding_medium
+      - EFSA_FOODEX2_F07_Fat_content
+      - EFSA_FOODEX2_F08_Sweetening_agent
+      - EFSA_FOODEX2_F09_Fortification_agent
+      - EFSA_FOODEX2_F10_Qualitative_info
+      - EFSA_FOODEX2_F11_Alcohol_content
+      - EFSA_FOODEX2_F12_Dough_Mass
+      - EFSA_FOODEX2_F17_Extent_of_cooking
+      - EFSA_FOODEX2_F18_Packaging_format
+      - EFSA_FOODEX2_F19_Packaging_material
+      - EFSA_FOODEX2_F20_Part_consumed_analysed
+      - EFSA_FOODEX2_F21_Production_method
+      - EFSA_FOODEX2_F22_Preparation_production_place
+      - EFSA_FOODEX2_F23_Target_consumer
+      - EFSA_FOODEX2_F24_Intended_use
+      - EFSA_FOODEX2_F25_Risky_Ingredient
+      - EFSA_FOODEX2_F26_Generic_term
+      - EFSA_FOODEX2_F27_Source_commodities
+      - EFSA_FOODEX2_F28_Process
+      - EFSA_FOODEX2_F29_Purpose_of_raising
+      - EFSA_FOODEX2_F30_Reproductive_level
+      - EFSA_FOODEX2_F31_Animal_age_class
+      - EFSA_FOODEX2_F32_Gender
+      - EFSA_FOODEX2_F33_Legislative_classes
+      - EFSA_FOODEX2_F34_Host_sampled
+    prefixes:
+      foodex2: https://foodex2.placeholder.invalid/
+      asfis: https://www.fao.org/fishery/species/
   ETB:
     title: The Engineering ToolBox
     name: ETB

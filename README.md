@@ -137,6 +137,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[FAO ASFIS List of Species for Fishery Statistics Purposes](docs/sources/asfis.md)** (13,965 species items; 2026.1)  
   [`ASFIS`](docs/sources/asfis.md) — FAO's aquatic species items (fishes, crustaceans, molluscs, aquatic mammals and plants) keyed by their 3-alpha code as a CURIE (`asfis:COD`, prefix FAO's species pages), scientific name as title, English common name in `aliases` and the other languages (fr, es, ar, zh, ru) as locale extensions for the languages the config lists; ASFIS's own hierarchy (functional group > order > family > genus > species, from its taxonomic code) by `is_a`, ISSCAAP groups as `mixins`; NCBITaxon terms as `meaning` (86% of species), with a FoodOn comparison in SSSOM. (`ASFIS` shorthand, the `fao.org/fishery/static/ASFIS/` folder or one of its `ASFIS_sp*.zip` URLs, or a saved copy; pre-download)
 
+- **[EFSA FoodEx2 food classification](docs/sources/efsa_foodex2.md)** (4,581 food list terms + 29 facets; MTX 17.2)  
+  [`EFSA_FOODEX2`](docs/sources/efsa_foodex2.md) — EFSA's FoodEx2 (revision 2) MTX catalogue: `EFSA_FOODEX2_FOOD`, the food list in the exposure hierarchy, and one enum per facet (`EFSA_FOODEX2_F01_Source`, `EFSA_FOODEX2_F28_Process`, ...); values keyed by term code as a CURIE (`foodex2:A01DJ`, prefix a placeholder for now) `is_a` their parent, a different master-hierarchy parent as `mixins`; scope notes as descriptions, implicit facets and catalogue codes as annotations, FAO 3-alpha codes as `asfis:` exact mappings, deprecated terms `status: obsolete`. (`EFSA_FOODEX2` shorthand, EFSA's data standardisation page, the `openefsa/efsa-catalogues` `MTX.ecf` URL, or a saved `MTX.ecf` / `MTX.xml`; pre-download)
+
 - **[FoodOn Reference Ingredients](docs/sources/foodon_reference.md)** (~3,900 FoodOn terms)  
   [`FOODON_REF`](docs/sources/foodon_reference.md) — FoodOn's edit file and imports as the hub for food reference sources: `FOODON_Reference_Food` (FoodOn terms that USDA FDC foods and ETB rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn/USDA mapping sheet keyed by FoodOn term); matches every ETB row to FoodOn and keeps the curated result in an SSSOM file. (URL or path ending `foodon-edit.ofn`; needs the USDA_FDC and ETB sources)
 
@@ -237,6 +240,9 @@ python term_harvester.py -a US_CFR
 
 # Shorthand: FAO ASFIS aquatic species list (fishes, crustaceans, molluscs, ...)
 python term_harvester.py -a ASFIS
+
+# Shorthand: EFSA FoodEx2 food classification (exposure hierarchy + facets)
+python term_harvester.py -a EFSA_FOODEX2
 
 # Shorthand: Canadian provinces and territories from Wikidata
 python term_harvester.py -a GeoWiki_ADM1_CA

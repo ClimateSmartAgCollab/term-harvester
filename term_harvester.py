@@ -372,6 +372,11 @@ from source_asfis import (
     fetch_asfis_source,
     match_asfis,
 )
+from source_efsa_foodex2 import (
+    process_efsa_foodex2_source,
+    fetch_efsa_foodex2_source,
+    match_efsa_foodex2,
+)
 from source_freetext import (
     match_freetext,
     process_freetext_source,
@@ -1125,10 +1130,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's and ASFIS's are branch keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's and EFSA_FOODEX2's are branch keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1909,6 +1914,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_asfis(url, config_file):
             continue
+        if match_efsa_foodex2(url, config_file):
+            continue
         if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
@@ -2549,6 +2556,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "ASFIS":
             if not _require_source_file(key, "zip"): continue
             process_asfis_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "EFSA_FOODEX2":
+            if not _require_source_file(key, "zip"): continue
+            process_efsa_foodex2_source(key, source, config_file)
             continue
 
         if content_type == "FreeText":
@@ -4887,6 +4899,11 @@ def main():
             # ncbitaxon: set, a rebuilt NCBITaxon mapping); then rebuild YAML.
             if content_type == "ASFIS":
                 fetch_asfis_source(key, source, config_file)
+                continue
+            # EFSA_FOODEX2: EFSA's MTX.ecf (FoodEx2 catalogue) into
+            # sources/{key}.zip; then rebuild YAML.
+            if content_type == "EFSA_FOODEX2":
+                fetch_efsa_foodex2_source(key, source, config_file)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":

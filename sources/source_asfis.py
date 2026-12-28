@@ -873,10 +873,16 @@ def build_enum(nodes, mapping_rows):
         n = kv[1]
         return (n.code, 0 if not n.row else 1)
 
+    node_pvs = {}
+    children = {}   # parent_key -> [child_keys], accumulated in code order
+    roots = []
     for key, n in sorted(nodes.items(), key=depth_key):
         pv = {"title": n.title}
         if n.parent:
             pv["is_a"] = n.parent
+            children.setdefault(n.parent, []).append(key)
+        else:
+            roots.append(key)
         r = n.row
         if r:
             g = r.get("ISSCAAP_Group", "")
@@ -896,7 +902,17 @@ def build_enum(nodes, mapping_rows):
             if r.get("FishStat_Data", "").upper() in ("YES", "NO"):
                 ann["fishstat_data"] = r["FishStat_Data"].upper() == "YES"
         pv["annotations"] = ann
-        pvs[key] = pv
+        node_pvs[key] = pv
+
+    def _visit(key):
+        pvs[key] = node_pvs[key]
+        for child in sorted(children.get(key, []),
+                            key=lambda k: node_pvs[k]["title"].casefold()):
+            _visit(child)
+
+    for key in sorted(roots, key=lambda k: node_pvs[k]["title"].casefold()):
+        _visit(key)
+
     return pvs
 
 
