@@ -42,11 +42,7 @@ sources:
     reachable_from:
       source_ontology: https://www.fao.org/fishery/static/ASFIS/ASFIS_sp.zip
     download_date: '2026-12-28'
-    description: "FAO's ASFIS List of Species for Fishery Statistics Purposes: the\
-      \ aquatic species items (fishes, crustaceans, molluscs, aquatic mammals, other\
-      \ aquatic animals and plants) that fishery and aquaculture statistics are reported\
-      \ for, each with its permanent 3-alpha code, taxonomic code, ISSCAAP group,\
-      \ scientific name and common names."
+    description: "FAO's ASFIS List of Species for Fishery Statistics Purposes: the aquatic species items (fishes, crustaceans, molluscs, aquatic mammals, other aquatic animals and plants) that fishery and aquaculture statistics are reported for, each with its permanent 3-alpha code, taxonomic code, ISSCAAP group, scientific name and common names."
     see_also: https://www.fao.org/fishery/static/ASFIS/
     prefixes:
       NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
@@ -59,18 +55,7 @@ sources:
     reachable_from:
       source_ontology: https://www.fao.org/gsfaonline/docs/CXS_192e.pdf
     download_date: '2026-11-02'
-    description: 'The Codex General Standard for Food Additives (CXS 192-1995, formerly
-      CODEX STAN 192-1995) is the internationally agreed standard that establishes
-      conditions under which food additives may be safely used in foods and specifies
-      maximum use levels across a hierarchical food category system. Maintained by
-      the Codex Alimentarius Commission (FAO/WHO) and revised periodically by the
-      Codex Committee on Food Additives (CCFA), the standard is organised into three
-      parts: Part I defines the food category system - a hierarchical classification
-      of food and food ingredients that determines the scope of additive permissions;
-      Part II provides prose descriptors for each food category; and Part III lists
-      permitted food additives (colours, sweeteners, and others) with their authorised
-      maximum use levels by food category, including carry-over provisions and additive-specific
-      tables.'
+    description: 'The Codex General Standard for Food Additives (CXS 192-1995, formerly CODEX STAN 192-1995) is the internationally agreed standard that establishes conditions under which food additives may be safely used in foods and specifies maximum use levels across a hierarchical food category system. Maintained by the Codex Alimentarius Commission (FAO/WHO) and revised periodically by the Codex Committee on Food Additives (CCFA), the standard is organised into three parts: Part I defines the food category system - a hierarchical classification of food and food ingredients that determines the scope of additive permissions; Part II provides prose descriptors for each food category; and Part III lists permitted food additives (colours, sweeteners, and others) with their authorised maximum use levels by food category, including carry-over provisions and additive-specific tables.'
   CSSCv3_SoilOrder:
     title: CSSC Soil Classification
     name: CSSCv3_SoilOrder
@@ -80,14 +65,7 @@ sources:
     reachable_from:
       source_ontology: https://sis.agr.gc.ca/cansis/taxa/cssc3/index.html
     download_date: '2026-11-02'
-    description: The hierarchical taxonomy of the Canadian System of Soil Classification
-      (CSSC, Third Edition), covering all three categorical levels in a single enumeration.
-      Soil Order codes identify the 10 highest-level taxa (e.g., BR for Brunisolic);
-      Great Group codes append the group abbreviation after a period (e.g., BR.MB
-      for Melanic Brunisol); Subgroup codes place the subgroup prefix before the period
-      (e.g., O.MB for Orthic Melanic Brunisol, is_a BR.MB). The is_a hierarchy enables
-      reachable_from filtering to retrieve any branch of the taxonomy from a single
-      source node.
+    description: The hierarchical taxonomy of the Canadian System of Soil Classification (CSSC, Third Edition), covering all three categorical levels in a single enumeration. Soil Order codes identify the 10 highest-level taxa (e.g., BR for Brunisolic); Great Group codes append the group abbreviation after a period (e.g., BR.MB for Melanic Brunisol); Subgroup codes place the subgroup prefix before the period (e.g., O.MB for Orthic Melanic Brunisol, is_a BR.MB). The is_a hierarchy enables reachable_from filtering to retrieve any branch of the taxonomy from a single source node.
     see_also: https://sis.agr.gc.ca/cansis/taxa/cssc3/index.html
   E_NUMBER:
     title: E Numbers (Wikidata P628)
@@ -98,8 +76,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: Food additive E numbers as recorded in Wikidata via property P628.
-      Covers EU/UK approved additives and related international INS codes.
+    description: Food additive E numbers as recorded in Wikidata via property P628. Covers EU/UK approved additives and related international INS codes.
     prefix_dict:
       wd: http://www.wikidata.org/entity/
   EFSA_FOODEX2_FOOD:
@@ -111,10 +88,7 @@ sources:
     reachable_from:
       source_ontology: https://raw.githubusercontent.com/openefsa/efsa-catalogues/master/ecf_catalogues/MTX.ecf
     download_date: '2026-12-28'
-    description: "EFSA's FoodEx2 (revision 2) food classification and description\
-      \ system, the MTX catalogue of EFSA's Data Collection Framework: food list terms\
-      \ in the exposure hierarchy, and the facets (source, part-nature, physical state,\
-      \ process, ...) whose values describe a food further."
+    description: "EFSA's FoodEx2 (revision 2) food classification and description system, the MTX catalogue of EFSA's Data Collection Framework: food list terms in the exposure hierarchy, and the facets (source, part-nature, physical state, process, ...) whose values describe a food further."
     see_also: https://www.efsa.europa.eu/en/data/data-standardisation
     hierarchy: expo
     enums:
@@ -160,12 +134,7 @@ sources:
     reachable_from:
       source_ontology: https://www.engineeringtoolbox.com/
     download_date: '2026-12-26'
-    description: The Engineering ToolBox provides a wide range of free tools, calculators,
-      and information resources aimed at engineers and designers. It offers detailed
-      technical data and calculations for various fields such as fluid mechanics,
-      material properties, HVAC systems, electrical engineering, and more. [...] The
-      content in The Engineering ToolBox is copyrighted but can be used with NO WARRANTY
-      or LIABILITY.
+    description: The Engineering ToolBox provides a wide range of free tools, calculators, and information resources aimed at engineers and designers. It offers detailed technical data and calculations for various fields such as fluid mechanics, material properties, HVAC systems, electrical engineering, and more. [...] The content in The Engineering ToolBox is copyrighted but can be used with NO WARRANTY or LIABILITY.
     tables:
       - ETB_BD
       - ETB_SHC_Isobaric_Food
@@ -376,8 +345,7 @@ sources:
     reachable_from:
       source_ontology: https://download.geonames.org/export/dump/countryInfo.txt
     download_date: '2026-11-02'
-    description: Sovereign states, territories, continents, and major oceans from
-      GeoNames with Wikidata P1566 cross-references.
+    description: Sovereign states, territories, continents, and major oceans from GeoNames with Wikidata P1566 cross-references.
     prefixes:
       wd: http://www.wikidata.org/entity/
       gnf: https://sws.geonames.org/
@@ -394,8 +362,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: 'Populated places for CA from GeoNames CA.zip. Historical entries
-      marked status: historical.'
+    description: 'Populated places for CA from GeoNames CA.zip. Historical entries marked status: historical.'
     country: CA
     prefixes:
       wd: http://www.wikidata.org/entity/
@@ -415,8 +382,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: 'Populated places for NL from GeoNames NL.zip. Historical entries
-      marked status: historical.'
+    description: 'Populated places for NL from GeoNames NL.zip. Historical entries marked status: historical.'
     country: NL
     prefixes:
       wd: http://www.wikidata.org/entity/
@@ -493,8 +459,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: Third-order administrative divisions of CA from GeoNames with Wikidata
-      QIDs.
+    description: Third-order administrative divisions of CA from GeoNames with Wikidata QIDs.
     country: CA
     prefixes:
       wd: http://www.wikidata.org/entity/
@@ -514,8 +479,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: Fourth-order administrative divisions of CA from GeoNames with Wikidata
-      QIDs.
+    description: Fourth-order administrative divisions of CA from GeoNames with Wikidata QIDs.
     country: CA
     prefixes:
       wd: http://www.wikidata.org/entity/
@@ -535,8 +499,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/wiki/Wikidata:Main_Page
     download_date: '2026-11-02'
-    description: Current sovereign states (P297), continents (P31=Q5107), and oceans
-      (P31=Q9430) from Wikidata with GeoNames P1566 cross-references.
+    description: Current sovereign states (P297), continents (P31=Q5107), and oceans (P31=Q9430) from Wikidata with GeoNames P1566 cross-references.
     prefixes:
       wd: http://www.wikidata.org/entity/
       gnf: https://sws.geonames.org/
@@ -553,8 +516,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: 'Populated places for CA from Wikidata. Dissolved entries marked
-      status: historical.'
+    description: 'Populated places for CA from Wikidata. Dissolved entries marked status: historical.'
     country: CA
     apis:
       qlever: true
@@ -575,8 +537,7 @@ sources:
     reachable_from:
       source_ontology: https://www.wikidata.org/
     download_date: '2026-11-02'
-    description: 'Populated places for LU from Wikidata. Dissolved entries marked
-      status: historical.'
+    description: 'Populated places for LU from Wikidata. Dissolved entries marked status: historical.'
     country: LU
     prefixes:
       wd: http://www.wikidata.org/entity/
@@ -595,9 +556,7 @@ sources:
     reachable_from:
       source_ontology: https://raw.githubusercontent.com/gs1/WebVoc/master/v1.16/gs1Voc.jsonld
     download_date: '2026-12-28'
-    description: "GS1's Global Product Classification (GPC) bricks for food, beverages\
-      \ and tobacco, with their attributes, and the food part of the GS1 Web Vocabulary:\
-      \ nutrients, food properties (as slots) and the code lists they take."
+    description: "GS1's Global Product Classification (GPC) bricks for food, beverages and tobacco, with their attributes, and the food part of the GS1 Web Vocabulary: nutrients, food properties (as slots) and the code lists they take."
     see_also:
       - https://ref.gs1.org/voc/
       - https://www.gs1.org/standards/gpc
@@ -620,6 +579,25 @@ sources:
       gpc: https://gs1.org/gpc/
       schema: http://schema.org/
     slots: all
+  POSTAL_CODE_CA:
+    title: Canadian forward sortation areas
+    name: POSTAL_CODE_CA
+    version: null
+    content_type: POSTAL_CODE
+    file_format: zip
+    reachable_from:
+      source_ontology: https://download.geonames.org/export/zip/CA.zip
+    download_date: '2026-12-28'
+    description: "Canadian postal codes from GeoNames' postal code files (Creative Commons Attribution) and Statistics Canada's 2021 census forward sortation area list (Statistics Canada Open Licence), keyed by the code, under Canada Post's postal district (first letter) by is_a, with their province or territory and their place (a census subdivision of STATCAN_SGC, or a Wikidata settlement of a GeoWiki source) as mixins.  Postal code is an official mark of Canada Post Corporation; the full postal code list is a licensed Canada Post product."
+    country: CA
+    level: fsa
+    see_also: https://www.geonames.org/postal-codes/
+    license: CC BY 4.0 (GeoNames); Statistics Canada Open Licence (census FSA list)
+    statcan_fsa: https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/14/query?where=1%3D1&outFields=CFSAUID%2CPRUID%2CPRNAME&returnGeometry=false&orderByFields=CFSAUID&f=json
+    uses:
+      - STATCAN_SGC
+      - GeoWiki_ADM3_CA
+      - GeoWiki_Settlement_CA
   STATCAN_SGC:
     title: Statistics Canada Standard Geographical Classification (SGC) 2021
     name: STATCAN_SGC
