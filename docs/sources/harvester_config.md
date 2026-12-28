@@ -171,7 +171,7 @@ The `minus` and `include` attributes are applied uniformly with two exceptions:
 | `minus.concepts` | Yes | Excludes whole enums by key, `source_schema`, or `source_domain` annotation |
 | `minus.permissible_values` | Yes | Removes specific PV keys from every surviving enum |
 | `minus.status` | **OWL only** | Removes PVs whose `status` field matches (e.g. `DEPRECATED`). Silently ignored for other types even if present. OntologyAPI sources also emit `status: DEPRECATED` on nodes, so this could logically apply there too |
-| `include.concepts` | Yes | Restores excluded enums after `minus`. For OWL, US_CFR, ASFIS and EFSA_FOODEX2, `minus.concepts` / `include.concepts` are applied at `-c` instead (OWL class labels; US_CFR branch keys such as `CFR:21/part-170-189`; ASFIS value keys such as `asfis:GAD` or `ISSCAAP_3`; EFSA_FOODEX2 value keys such as `foodex2:A01BS`) and ignored at `-b` |
+| `include.concepts` | Yes | Restores excluded enums after `minus`. For OWL, US_CFR, ASFIS, EFSA_FOODEX2 and POSTAL_CODE, `minus.concepts` / `include.concepts` are applied at `-c` instead (OWL class labels; US_CFR branch keys such as `CFR:21/part-170-189`; ASFIS value keys such as `asfis:GAD` or `ISSCAAP_3`; EFSA_FOODEX2 value keys such as `foodex2:A01BS`; POSTAL_CODE keys such as `CA-NU`, `X` or `'STATCAN_SGC:3506008'`) and ignored at `-b` |
 | `include.permissible_values` | Yes | Restores specific PV keys in surviving enums |
 | `concise` obsolete drop | Yes | Drops PVs with `status: obsolete` at `-b` time |
 | `concise` deduplication | **NAPCSCanada only** | Also drops PVs whose title equals their parent's title; grandchildren re-wired |

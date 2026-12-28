@@ -4,7 +4,7 @@
 
 - [Overview](#overview)
 - [Fields and Picklists (LinkML slots and enumerations)](#fields-and-picklists-linkml-slots-and-enumerations)
-- [Vocabulary sources (30 sources)](#vocabulary-sources-30-sources)
+- [Vocabulary sources (31 sources)](#vocabulary-sources-31-sources)
   - [Biodiversity](#biodiversity)
   - [Soil and Agriculture](#soil-and-agriculture)
   - [Food](#food)
@@ -83,7 +83,7 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 
 ---
 
-## Vocabulary sources (30 sources)
+## Vocabulary sources (31 sources)
 
 ### Biodiversity
 
@@ -195,6 +195,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[GeoWiki / Wikidata (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1)
   [`GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement`, `GeoWikiFirstNations`, `GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`](docs/sources/geonames_geowiki.md) — Wikidata SPARQL (CC0) keyed by Wikidata QID (`wd:` URIs); richer semantic interoperability (multilingual labels, ISO codes, GeoNames crosslinks). Includes per-country Indigenous nations and bands (`GeoWikiFirstNations`) and water bodies — oceans, international waterbodies, and per-country rivers and lakes (`GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`).
 
+- **[Postal codes](docs/sources/postal_code.md)** (Canada: ~1,650 forward sortation areas by default)  
+  [`POSTAL_CODE`](docs/sources/postal_code.md) — A country's postal codes keyed by the code, from GeoNames' postal code files (CC BY) and, for Canada, Statistics Canada's 2021 census FSA list (Open Licence): `POSTAL_CODE_CA` has forward sortation areas (`K1A`) under Canada Post's postal districts (`K` Eastern Ontario) by `is_a`, provinces (`CA-ON`) and places as `mixins`; places are census subdivisions of `STATCAN_SGC` (`STATCAN_SGC:3506008`, matched by CSD title or SGC place name) or Wikidata settlements of a GeoWiki source (`wd:Q1930`), as the entry `uses:`. Full six-character codes (`POSTAL_CODE_CA_FULL`) are opt-in, since Canada Post licenses the full list. (`POSTAL_CODE`, `POSTAL_CODE_<CC>`, `POSTAL_CODE_<CC>_FULL`, a `download.geonames.org/export/zip/` URL, or a saved GeoNames file; pre-download)
+
 - **[Statistics Canada Standard Geographical Classification 2021](docs/sources/statcan_sgc.md)** (~5,500 SGC units; +variants)  
   [`STATCAN_SGC`](docs/sources/statcan_sgc.md) — Canadian census geography hierarchy: regions, provinces and territories, census divisions and census subdivisions, with optional variant units (economic regions, North/South, SAC, CAR). Also listed under [Census](#census).
 
@@ -250,6 +253,11 @@ python term_harvester.py -a EFSA_FOODEX2
 # Shorthand: GS1 Web Vocabulary food properties; then a GPC JSON saved from the GPC browser
 python term_harvester.py -a GS1
 python term_harvester.py -a "GPC as of November 2026 v20261130 GB.json"
+
+# Shorthand: Canadian postal codes (forward sortation areas), places linked
+# to census subdivisions through STATCAN_SGC (and Wikidata through
+# GeoWiki_Settlement_CA) when those sources are in the config
+python term_harvester.py -a POSTAL_CODE
 
 # Shorthand: Canadian provinces and territories from Wikidata
 python term_harvester.py -a GeoWiki_ADM1_CA

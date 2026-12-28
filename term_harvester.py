@@ -382,6 +382,11 @@ from source_gs1 import (
     fetch_gs1_source,
     match_gs1,
 )
+from source_postal_code import (
+    process_postal_code_source,
+    fetch_postal_code_source,
+    match_postal_code,
+)
 from source_freetext import (
     match_freetext,
     process_freetext_source,
@@ -1107,7 +1112,8 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             # Build full prefix map for this source (source YAML + any config additions).
             # Only prefixes actually referenced in permissible_value meanings (or in
-            # keys that are themselves CURIEs, as US_CFR's are) are added to schema —
+            # keys that are themselves CURIEs, as US_CFR's are, or in their
+            # exact/broad/narrow/close/related mappings) are added to schema —
             # avoids polluting schema.yaml with unused namespace declarations.
             source_prefix_map = {
                 **(source_data.get("prefixes") or {}),
@@ -1115,7 +1121,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
             }
             for enum_def in (source_data.get("enums") or {}).values():
                 for pv_key, pv in ((enum_def or {}).get("permissible_values") or {}).items():
-                    for meaning in ((pv or {}).get("meaning", ""), str(pv_key)):
+                    _mapped = [m for _f in ("exact_mappings", "broad_mappings", "narrow_mappings",
+                                            "close_mappings", "related_mappings")
+                               for m in ((pv or {}).get(_f) or [])]
+                    for meaning in ((pv or {}).get("meaning", ""), str(pv_key), *_mapped):
                         if not is_curie(meaning):
                             continue
                         pfx = meaning.split(":")[0]
@@ -1140,10 +1149,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's, ASFIS's and EFSA_FOODEX2's are branch keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's and POSTAL_CODE's are branch keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1930,6 +1939,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_gs1(url, config_file):
             continue
+        if match_postal_code(url, config_file):
+            continue
         if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
@@ -2580,6 +2591,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "GS1":
             if not _require_source_file(key, "zip"): continue
             process_gs1_source(key, source, config_file)
+            continue
+
+        if content_type == "POSTAL_CODE":
+            if not _require_source_file(key, "zip"): continue
+            process_postal_code_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "FreeText":
@@ -4930,6 +4946,11 @@ def main():
             # sources/{key}.zip; then rebuild YAML.
             if content_type == "GS1":
                 fetch_gs1_source(key, source, config_file)
+                continue
+            # POSTAL_CODE: GeoNames postal code file(s) and, for CA, Statistics
+            # Canada's census FSA list into sources/{key}.zip; then rebuild YAML.
+            if content_type == "POSTAL_CODE":
+                fetch_postal_code_source(key, source, config_file)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":
