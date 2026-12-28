@@ -8,7 +8,7 @@ system fits their data linkage needs:
 | Module | Content types | PV code |
 |---|---|---|
 | `source_geonames.py` | `GeoNamesCountries`, `GeoNamesADM1`, `GeoNamesADM2`, `GeoNamesADM34`, `GeoNamesSettlement` | GeoNames numeric ID (`gnf:` URI) |
-| `source_geowiki.py` | `GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement` | Wikidata QID (`wd:` URI) |
+| `source_geowiki.py` | `GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement`, `GeoWikiFirstNations`, `GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters` | Wikidata QID (`wd:` URI) |
 
 **Wikidata (GeoWiki)** is the more semantically rich choice: each QID is directly
 linked to RDF properties including instance types (P31), administrative hierarchy
@@ -54,6 +54,14 @@ python term_harvester.py -a GeoNames_ADM3_CA
 # Populated places
 python term_harvester.py -a GeoWiki_PPL_CA
 python term_harvester.py -a GeoNames_PPL_CA
+
+# Indigenous nations and bands (Wikidata only)
+python term_harvester.py -a GeoWiki_FirstNations_CA
+
+# Water bodies
+python term_harvester.py -a GeoWiki_ocean         # major oceans and seas (global)
+python term_harvester.py -a GeoWiki_waterbody      # international lakes, rivers, etc. (global)
+python term_harvester.py -a GeoWiki_waters_CA      # per-country rivers and lakes
 ```
 
 Replace `CA` with any ISO 3166-1 alpha-2 code.

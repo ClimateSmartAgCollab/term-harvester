@@ -186,8 +186,8 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[GeoNames (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1, ~40,000 ADM2)  
   [`GeoNamesCountries`, `GeoNamesADM1`, `GeoNamesADM2`, `GeoNamesADM34`, `GeoNamesSettlement`](docs/sources/geonames_geowiki.md) — Flat-file downloads (CC-BY 4.0) keyed by GeoNames numeric ID (`gnf:` URIs); scales to global ADM1/ADM2 without API rate limits.
 
-- **[GeoWiki / Wikidata (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1)  
-  [`GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement`](docs/sources/geonames_geowiki.md) — Wikidata SPARQL (CC0) keyed by Wikidata QID (`wd:` URIs); richer semantic interoperability (multilingual labels, ISO codes, GeoNames crosslinks).
+- **[GeoWiki / Wikidata (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1)
+  [`GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement`, `GeoWikiFirstNations`, `GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`](docs/sources/geonames_geowiki.md) — Wikidata SPARQL (CC0) keyed by Wikidata QID (`wd:` URIs); richer semantic interoperability (multilingual labels, ISO codes, GeoNames crosslinks). Includes per-country Indigenous nations and bands (`GeoWikiFirstNations`) and water bodies — oceans, international waterbodies, and per-country rivers and lakes (`GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`).
 
 - **[Statistics Canada Standard Geographical Classification 2021](docs/sources/statcan_sgc.md)** (~5,500 SGC units; +variants)  
   [`STATCAN_SGC`](docs/sources/statcan_sgc.md) — Canadian census geography hierarchy: regions, provinces and territories, census divisions and census subdivisions, with optional variant units (economic regions, North/South, SAC, CAR). Also listed under [Census](#census).
