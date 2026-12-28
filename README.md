@@ -229,8 +229,19 @@ Install dependencies before first use — see [Python code notes](#python-code-n
 **term_harvester.py looks for `config.yaml` in the current directory by default.  Use `-i`/`--input` to specify a different configuration folder.**
 
 ```bash
-# 1. Add sources (auto-detects type, downloads, adds to config.yaml)
-python term_harvester.py -a https://example.org/some-valueset.json
+# 1. Add sources — -a accepts shorthands, full URLs, or local files:
+
+# Shorthand: US Code of Federal Regulations Title 21 (food sections by default)
+python term_harvester.py -a US_CFR
+
+# Shorthand: Canadian provinces and territories from Wikidata
+python term_harvester.py -a GeoWiki_ADM1_CA
+
+# Shorthand: Canadian populated places (settlements) from Wikidata
+python term_harvester.py -a GeoWiki_PPL_CA
+
+# Full URL: MIxS soil and environmental sample schema (LinkML)
+python term_harvester.py -a https://raw.githubusercontent.com/GenomicsStandardsConsortium/mixs/refs/heads/main/src/mixs/schema/mixs.yaml
 
 # 2. Process sources into sources/*.yaml (fills prefix dicts into config.yaml)
 python term_harvester.py -c
@@ -241,9 +252,6 @@ python term_harvester.py -b
 # Full refresh in one line:
 python term_harvester.py -f all -c -b
 ```
-
-One strategy with a new menu management installation is to pick a few libraries that you know contain enumerations / picklists useful in a project.  So for example, the MIxS specification which includes soil and other sample data fields:
-python term_harvester.py -a https://raw.githubusercontent.com/GenomicsStandardsConsortium/mixs/refs/heads/main/src/mixs/schema/mixs.yaml
 
 ### Command reference
 
