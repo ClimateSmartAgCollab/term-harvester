@@ -48,7 +48,7 @@ must be there first.
     slots: all
     # mapping_file: FOODON_Reference_Ingredient_mappings.tsv   (default)
     # etb_foodon_overrides:                                    (add or replace curated rows)
-    #   - {subject_id: ETB_PH:pimento, object_id: FOODON:03301715, comment: ...}
+    #   - {subject_id: etb_ph:pimento, object_id: FOODON:03301715, comment: ...}
 ```
 
 **ETB rows to FoodOn.**  Engineering ToolBox names are generic ("Apples",

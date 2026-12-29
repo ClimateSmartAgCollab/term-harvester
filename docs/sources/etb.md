@@ -46,14 +46,14 @@ python term_harvester.py -f ETB_PH
 `{key}.tsv` in `sources/ETB.zip` (one row per material: `id`, `material`, then
 the table's columns; a single value fills both its min and max, and rows with
 no values are kept).  A material the table lists twice is kept once when its
-values are the same, and otherwise again as `_2` (`ETB_STORAGE:cauliflower_2`),
+values are the same, and otherwise again as `_2` (`etb_storage:cauliflower_2`),
 with a warning.  The entry's `title` is the page's citation line ("The
 Engineering ToolBox (2003). Food and Foodstuff - pH Values"), read again on
 each download.  The main `ETB` entry lists its tables in `tables:` (default
-all nine) and skips any table that has its own entry.  `-c` writes
+all nine) and skips any table that has its own entry.  ``-c` writes
 `sources/{key}.yaml` with one enum per table (`ETB_PH` and so on): the key is
 the local id, `title` the material name and `meaning` the CURIE
-(`ETB_PH:apples`).  It also writes the tables' schema there, in place of the
+(`etb_ph:apples`).  It also writes the tables' schema there, in place of the
 one-slot-per-enum menus other sources get:
 
 - **A slot per TSV column**, named for its header (`id`, `material`, `ph_min`,
@@ -67,7 +67,7 @@ one-slot-per-enum menus other sources get:
   one (`specific_heat_above_freezing` is_a `specific_heat`).  A variable
   carries its unit and, where known, its mappings (`ph` exact NCIT:C45997,
   `bulk_density` exact NCIT:C134260, `water_content` exact AGROVOC:c_4886,
-  `specific_heat` broad AGROVOC:c_7282).
+  `specific_heat` exact OM:SpecificHeatCapacity).
 - **A class per table**, named in `TABLES[key]["class"]` (`ETBpH`,
   `ETBBulkDensity`, `ETBStorageConditions`, ...), whose slots are the table's
   columns in TSV order.
@@ -88,6 +88,26 @@ leaves ETB yaml files alone.
     see_also: https://www.engineeringtoolbox.com/
     slots: all
 ```
+
+---
+
+## Prefixes
+
+Each table has its own lowercase prefix; CURIEs are keyed by the local material
+id (the material name lower-cased with non-alphanumeric characters replaced by
+`_`).  Each prefix expands to the table's page URL plus `#`.
+
+| Prefix | Expansion |
+|---|---|
+| `etb_bd` | `https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#` |
+| `etb_density` | `https://www.engineeringtoolbox.com/density-materials-d_1652.html#` |
+| `etb_ph` | `https://www.engineeringtoolbox.com/food-ph-d_403.html#` |
+| `etb_shc_isobaric_food` | `https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#` |
+| `etb_shc_isobaric_liquid` | `https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html#` |
+| `etb_shc_isobaric_solid` | `https://www.engineeringtoolbox.com/specific-heat-solids-d_154.html#` |
+| `etb_shc_isobaric_water` | `https://www.engineeringtoolbox.com/specific-heat-capacity-water-d_660.html#` |
+| `etb_storage` | `https://www.engineeringtoolbox.com/fruits-vegetables-storage-conditions-d_710.html#` |
+| `etb_water` | `https://www.engineeringtoolbox.com/water-content-d_131.html#` |
 
 ---
 

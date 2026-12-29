@@ -833,7 +833,7 @@ VARIABLES = {
                        "the volume it fills, spaces between particles included."},
     "specific_heat": {
         "title": "isobaric specific heat capacity", "ucum": "kJ/(kg.K)",
-        "broad_mappings": ["AGROVOC:c_7282"],
+        "exact_mappings": ["OM:SpecificHeatCapacity"],
         "description": "Heat needed at constant pressure to raise the temperature "
                        "of a unit mass of the material by one kelvin (cp)."},
     "specific_heat_above_freezing": {
@@ -884,6 +884,7 @@ VARIABLES = {
 MAPPING_PREFIXES = {
     "AGROVOC": "http://aims.fao.org/aos/agrovoc/",
     "NCIT": "http://purl.obolibrary.org/obo/NCIT_",
+    "OM": "http://www.ontology-of-units-of-measure.org/resource/om-2/",
 }
 
 # Columns that are not a min/max pair: (title, description).

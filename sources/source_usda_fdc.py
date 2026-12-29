@@ -634,6 +634,16 @@ def _build_usda_nutrient(key, source, zip_path):
               file=sys.stderr)
         return None, None, []
 
+    # CHEBI meanings and metadata for individual nutrients, derived from CDNO
+    # (same data as CDNO_Nutrient uses).  Exact matches → meaning; close → close_mappings.
+    # chebi_meta also covers branch/group meanings for description look-ups.
+    # Use the cache populated by _build_cdno_nutrient() if it ran first; otherwise
+    # parse the OWL independently (fallback for configs that omit CDNO_Nutrient).
+    if key in _cdno_cache:
+        chebi_map, chebi_meta = _cdno_cache[key]
+    else:
+        chebi_map, chebi_meta = _fdc_chebi_from_cdno(key, source, rows)
+
     overrides = _override_lookup(source.get("nutrient_classes"))
     branches = source.get("branches") or [_MACRO, _MICRO, _OTHER]
 
@@ -683,16 +693,31 @@ def _build_usda_nutrient(key, source, zip_path):
         branch, g_meaning, header_ids, g_desc = _NUTRIENT_GROUPS[group]
         if branch not in pvs:
             title, b_meaning = _NUTRIENT_BRANCHES[branch]
-            add_permissible_value(pvs, branch, title=title, meaning=b_meaning)
+            _blabel, b_def = chebi_meta.get(b_meaning, (None, None))
+            add_permissible_value(pvs, branch, title=title,
+                                  description=b_def or None,
+                                  meaning=b_meaning)
         if group not in pvs:
-            add_permissible_value(pvs, group, description=g_desc, is_a=branch,
-                                  meaning=g_meaning)
+            _glabel, g_chebi_def = chebi_meta.get(g_meaning, (None, None)) \
+                if g_meaning else (None, None)
+            add_permissible_value(pvs, group,
+                                  description=g_desc or g_chebi_def or None,
+                                  is_a=branch, meaning=g_meaning)
         nbr = (row.get("nutrient_nbr") or "").strip()
         if nbr.endswith(".0"):
             nbr = nbr[:-2]
+        chebi_hit = chebi_map.get(pv_key)
+        chebi, chebi_how = chebi_hit if chebi_hit else (None, "")
+        is_close = chebi_how and "close" in chebi_how.lower()
+        _clabel, chebi_def = chebi_meta.get(chebi, (None, None)) \
+            if chebi and not is_close else (None, None)
         entry = add_permissible_value(pvs, pv_key, title=nm, is_a=group,
+                                      description=chebi_def or None,
+                                      meaning=chebi if chebi and not is_close else None,
                                       status="obsolete" if obsolete else None,
                                       exact_mappings=[f"usda_sr_nutrient:{nbr}"] if nbr else None)
+        if chebi and is_close:
+            entry.setdefault("close_mappings", []).append(chebi)
         unit = _ucum_unit(row.get("unit_name"), source.get("ucum_codes"))
         if unit:
             entry["unit"] = unit
@@ -1125,11 +1150,11 @@ def _clean_definition(text):
 
 
 def _group_code(group):
-    """PV key for a USDA_FDC_Nutrient group/branch in the Nutrient enum: its ontology
-    code where it has a meaning (CHEBI_33937), otherwise the group key itself."""
+    """PV key for a CDNO_Nutrient group/branch: its CURIE where it has a meaning
+    (CHEBI:33937), otherwise the group key itself."""
     meaning = (_NUTRIENT_BRANCHES.get(group) or (None, None))[1] if group in _NUTRIENT_BRANCHES \
         else _NUTRIENT_GROUPS[group][1]
-    return meaning.replace(":", "_") if meaning else group
+    return meaning if meaning else group
 
 
 def _map_fdc_to_cdno(rows, terms, cdno_map=None):
@@ -1187,6 +1212,49 @@ def _map_fdc_to_cdno(rows, terms, cdno_map=None):
     return result
 
 
+def _fdc_chebi_from_cdno(key, source, rows):
+    """Return ({fdc_id: (chebi_curie, match_how)}, {chebi_curie: (label, definition)}).
+
+    The first dict maps each FDC nutrient id to the CHEBI chemical it resolves
+    to through CDNO and how the match was made — same matching as CDNO_Nutrient.
+    The second dict indexes every CHEBI class found in the CDNO OWL (which
+    includes the classes CDNO imports from CHEBI) so that callers can look up
+    labels and definitions for branch/group/individual-nutrient meanings without
+    a separate API call.
+
+    Loads CDNO's OWL from sources/{key}_cdno.owl; returns ({}, {}) if absent.
+    *rows* are the already-loaded FDC nutrient CSV rows (passed in to avoid a
+    second zip read).
+    """
+    owl_path = _cdno_path(key)
+    if not os.path.exists(owl_path):
+        return {}, {}
+    try:
+        terms, _ = _read_cdno(owl_path)
+        _repair_cdno_xrefs(terms, source.get("cdno_xref_repairs"))
+        clean = [r for r in rows if str(r.get("id") or "").strip() not in _HEADER_IDS]
+        mapping = _map_fdc_to_cdno(clean, terms, source.get("cdno_map"))
+        chebi_map = {}
+        for fdc_id, (cdno_term, how, _) in mapping.items():
+            if not cdno_term:
+                continue
+            chem = (terms.get(cdno_term) or {}).get("chemical")
+            if chem and chem.startswith("CHEBI:"):
+                chebi_map[fdc_id] = (chem, how)
+        # Build a label/definition index for every CHEBI class the OWL contains
+        # (branch meanings like CHEBI:27027 may not appear in the mapping above).
+        chebi_meta = {
+            curie: (t.get("label"), _clean_definition(t.get("definition")))
+            for curie, t in terms.items()
+            if curie.startswith("CHEBI:")
+        }
+        return chebi_map, chebi_meta
+    except Exception as e:
+        print(f"  Warning: CDNO CHEBI lookup for USDA_FDC_Nutrient failed: {e}",
+              file=sys.stderr)
+        return {}, {}
+
+
 # Where a close (not exact) FDC -> chemical match goes on a CDNO_Nutrient value.
 # "broad": an FDC fatty acid isomer group (MUFA 18:1 c) broader than the chemical
 # (oleic acid); "narrow": an FDC fraction (Vitamin C, added) narrower than it.
@@ -1224,6 +1292,21 @@ def _build_cdno_nutrient(key, source, zip_path):
     blocked = _repair_cdno_xrefs(terms, source.get("cdno_xref_repairs"))
     rows = [r for r in rows if str(r.get("id") or "").strip() not in _HEADER_IDS]
     mapping = _map_fdc_to_cdno(rows, terms, source.get("cdno_map"))
+
+    # Cache CHEBI data so USDA_FDC_Nutrient can reuse it without a second OWL parse.
+    _chebi_map_c = {}
+    for _nid, (_term, _how, _) in mapping.items():
+        if not _term:
+            continue
+        _chem = (terms.get(_term) or {}).get("chemical")
+        if _chem and _chem.startswith("CHEBI:"):
+            _chebi_map_c[_nid] = (_chem, _how)
+    _cdno_cache[key] = (
+        _chebi_map_c,
+        {curie: (t.get("label"), _clean_definition(t.get("definition")))
+         for curie, t in terms.items()
+         if curie.startswith("CHEBI:")},
+    )
 
     overrides = _override_lookup(source.get("nutrient_classes"))
     branches = source.get("branches") or [_MACRO, _MICRO, _OTHER]
@@ -1268,7 +1351,10 @@ def _build_cdno_nutrient(key, source, zip_path):
             kind = "broad"    # FDC isomer group (MUFA 18:1 c) is broader than the chemical
         else:
             kind = "narrow"   # FDC fraction (Vitamin C, added) is narrower than the chemical
-        c["fdc"].append((nid, name, kind))
+        nbr = (row.get("nutrient_nbr") or "").strip()
+        if nbr.endswith(".0"):
+            nbr = nbr[:-2]
+        c["fdc"].append((nid, name, kind, nbr))
 
     branch_order = {b: i for i, b in enumerate(_NUTRIENT_BRANCHES)}
     group_order = {g: i for i, g in enumerate(sorted(_NUTRIENT_GROUPS))}
@@ -1287,31 +1373,34 @@ def _build_cdno_nutrient(key, source, zip_path):
         branch = _NUTRIENT_GROUPS[group][0]
         b_code = _group_code(branch)
         if b_code not in pvs:
-            add_permissible_value(pvs, b_code, title=_NUTRIENT_BRANCHES[branch][0].lower(),
-                                  meaning=_NUTRIENT_BRANCHES[branch][1])
+            add_permissible_value(pvs, b_code, title=_NUTRIENT_BRANCHES[branch][0].lower())
         g_code = group_codes.get(group) or _group_code(group)
         group_codes[group] = g_code
         if g_code not in pvs:
             add_permissible_value(pvs, g_code, title=group, description=_NUTRIENT_GROUPS[group][3],
-                                  is_a=b_code, meaning=_NUTRIENT_GROUPS[group][1])
-        code = chem.replace(":", "_")
+                                  is_a=b_code)
+        code = chem   # CURIE key ("CHEBI:22660"); YAML quotes it; meaning is redundant
         if code not in pvs:
             t = terms.get(chem) or {}
             add_permissible_value(pvs, code, title=_title(chem),
                                   description=_clean_definition(t.get("definition")) or None,
-                                  is_a=g_code, meaning=chem,
+                                  is_a=g_code,
                                   status="obsolete" if t.get("deprecated") else None)
         entry = pvs[code]
         rel = entry.setdefault("related_mappings", [])
         rel.extend(x for x in info["terms"] if x not in rel)
         held = []
-        for nid, name, kind in info["fdc"]:
+        for nid, name, kind, nbr in info["fdc"]:
             slot = "exact_mappings" if kind == "exact" else close_slots.get(kind)
             if slot:
                 mapped = entry.setdefault(slot, [])
                 curie = f"usda_fdc_nutrient:{nid}"
                 if curie not in mapped:
                     mapped.append(curie)
+                if nbr:
+                    sr_curie = f"usda_sr_nutrient:{nbr}"
+                    if sr_curie not in mapped:
+                        mapped.append(sr_curie)
             else:
                 held.append(f"{nid} ({name}, close match)")
         if held:
@@ -2163,18 +2252,17 @@ _REFERENCE_PREFIXES = {
     "AGROVOC": "http://aims.fao.org/aos/agrovoc/",
     "NCIT": "http://purl.obolibrary.org/obo/NCIT_",
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
+    "OM": "http://www.ontology-of-units-of-measure.org/resource/om-2/",
 }
 
 # key -> value.  Group values (no unit) group the others.  "etb" names the
 # ETB table and its min / max columns (in sources/ETB.zip) that give the
-# variable's values; meaning is an ontology term
-# for the variable where one was found on OLS (December 2026): no OBO
-# ontology there has a specific heat capacity class, so the specific heat
-# group takes AGROVOC's "specific heat", and its three columns none.
+# variable's values; meaning is an ontology term for the variable where one
+# was found (December 2026).
 _REFERENCE_VARIABLES = {
     "specific_heat_capacity": {
         "title": "specific heat capacity",
-        "meaning": "AGROVOC:c_7282",
+        "meaning": "OM:SpecificHeatCapacity",
         "description": "Heat needed to raise the temperature of a unit mass of the "
                        "food by one kelvin."},
     "specific_heat_capacity_ambient": {
@@ -2858,10 +2946,14 @@ def _fetch_retention(key, source):
 
 
 # Enum builders available to this source, in output order.
+# Populated by _build_cdno_nutrient() so _build_usda_nutrient() can reuse
+# the parsed CDNO data without loading the OWL a second time.
+_cdno_cache = {}   # {key: (chebi_map, chebi_meta)}
+
 _ENUM_BUILDERS = {
+    "CDNO_Nutrient": _build_cdno_nutrient,    # runs first so cache is ready
     "USDA_FDC_Nutrient": _build_usda_nutrient,
     "USDA_SR_Nutrient": _build_usda_sr_nutrient,
-    "CDNO_Nutrient": _build_cdno_nutrient,
     "USDA_Food_Category": _build_usda_food_category,
     "USDA_FDC_Derivation": _build_usda_derivation,
     "USDA_Single_Taxon_Food": _build_usda_single_taxon,

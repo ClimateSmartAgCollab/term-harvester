@@ -55,10 +55,10 @@ publishes no IRIs for nutrients, so no `meaning` is set on them.
           ucum_code: g
 ```
 
-USDA publishes no IRIs for SR nutrient numbers either, so the `USDA_SR_Nutrient`
+USDA publishes no IRIs for SR nutrient numbers either, so the `usda_sr_nutrient`
 prefix expands to
 `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` by
-default, and the `USDA_FDC_Nutrient` prefix used by the reverse mapping (below) to
+default, and the `usda_fdc_nutrient` prefix used by the reverse mapping (below) to
 `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/`; set
 `prefix_dict: {usda_sr_nutrient: ..., usda_fdc_nutrient: ...}` in the config entry to
 use other namespaces.
@@ -126,7 +126,7 @@ enumerations alone.
 **`USDA_SR_Nutrient`** (`enum_uri: CHEBI:33284`) lists the same nutrients by
 their legacy USDA Standard Reference (SR) nutrient number, the `nutrient_nbr`
 column.  Each key is the number (e.g. `203`), its `title` is the FDC nutrient
-name, its `exact_mappings` give the FDC nutrient id as a `USDA_FDC_Nutrient` CURIE
+name, its `exact_mappings` give the FDC nutrient id as a `usda_fdc_nutrient` CURIE
 (`usda_fdc_nutrient:1003` on SR number `203`), and its `unit` the UCUM code
 as above.  Values are in
 numeric order with no hierarchy.  FDC's group-header rows and the newer FDC
@@ -140,20 +140,22 @@ library, so no OWL package is needed.  Each value is a ChEBI chemical, or a
 CDNO component class where CDNO has no ChEBI term:
 
 ```yaml
-      CHEBI_15756:
+      "CHEBI:15756":
         title: hexadecanoic acid
         description: A straight-chain, sixteen-carbon, saturated long-chain fatty acid.
-        is_a: CHEBI_18059
-        meaning: CHEBI:15756
+        is_a: CHEBI:18059
         related_mappings:
           - CDNO:0200076
         exact_mappings:
           - usda_fdc_nutrient:1265
+          - usda_sr_nutrient:1080
 ```
 
-`related_mappings` holds the CDNO "concentration of ... in material entity"
-term, and `exact_mappings` the FDC nutrient(s) mapped to the chemical, as
-`USDA_FDC_Nutrient` CURIEs.  Branches and
+The key is the CURIE itself (YAML quotes it since it contains `:`), so no
+separate `meaning` attribute is needed.  `related_mappings` holds the CDNO
+"concentration of ... in material entity" term, and `exact_mappings` the FDC
+nutrient(s) mapped to the chemical, as `usda_fdc_nutrient` CURIEs, plus
+their `usda_sr_nutrient` SR Legacy number where one exists.  Branches and
 groups are those of `USDA_FDC_Nutrient`, keyed by their ChEBI codes.  An FDC
 nutrient is linked to CDNO by, in order: CDNO's own `USDA_fdc_id` cross-references
 (after the repair rules below; where there are several, the lowest CDNO id with
@@ -365,12 +367,12 @@ food listed twice in the sheet keeps its first row.  When the second row names a
 different food (a Foundation Foods sample filed under an SR Legacy NDB number,
 such as 1129), its FoodOn term is left out too, since it describes that other food.  The enum has no
 `enum_uri` unless the config entry sets `single_taxon_uri`.  `-c` adds the
-`FOODON` and `USDA_Food_Category` prefixes to the source and schema. 
+`FOODON` and `usda_food_category` prefixes to the source and schema.
 
 **Engineering ToolBox (ETB) tables.**  Foods that match a material in one
 of the four Engineering ToolBox food tables of the
 [Engineers_Toolbox source](#engineering-toolbox-food-tables-engineers_toolbox-etb)
-carry it as a CURIE under that table's prefix: `ETB_BD:grain_barley` for "Grain,
+carry it as a CURIE under that table's prefix: `etb_bd:grain_barley` for "Grain,
 Barley" in the bulk density table (the tables have no ids, so the local id is
 the material name in lower case with other characters turned into `_`; the
 prefix expands to the page URL plus `#`).  Each table has its own prefix
@@ -380,10 +382,10 @@ were checked by hand and are listed in `_ETB_MAPPINGS` (bulk density) and
 
 | Prefix | Table | Materials | Mapped | Exact (foods) |
 |---|---|---|---|---|
-| `ETB_BD` | [bulk density](https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html) (kg/m3) | 48 | 26 | 25 (20) |
-| `ETB_SHC_Isobaric_Food` | [specific heat](https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html) above and below freezing (kJ/(kg K)) | 232 | 165 | 141 (135) |
-| `ETB_PH` | [pH](https://www.engineeringtoolbox.com/food-ph-d_403.html) (approximate) | 109 | 78 | 59 (59) |
-| `ETB_WATER` | [water content](https://www.engineeringtoolbox.com/water-content-d_131.html) before and after drying (%) | 54 | 33 | 31 (31) |
+| `etb_bd` | [bulk density](https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html) (kg/m3) | 48 | 26 | 25 (20) |
+| `etb_shc_isobaric_food` | [specific heat](https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html) above and below freezing (kJ/(kg K)) | 232 | 165 | 141 (135) |
+| `etb_ph` | [pH](https://www.engineeringtoolbox.com/food-ph-d_403.html) (approximate) | 109 | 78 | 59 (59) |
+| `etb_water` | [water content](https://www.engineeringtoolbox.com/water-content-d_131.html) before and after drying (%) | 54 | 33 | 31 (31) |
 
 `exact_mappings` name the same food in the same state (where two ETB rows name
 the same material, such as "Oats" and "Grain, Oats", both map);
@@ -395,7 +397,7 @@ the USDA food (ETB "Pike" for northern pike); `narrow_mappings` one narrower
 of each table, and why (coffee beans, spent grain, rough rice, generic wheat
 and others have no USDA food of the same kind and state), are in a comment
 above its list.  A config entry's `etb_mappings` (`[material, ndb, slot]`
-rows, with a fourth field, the prefix, for a table other than `ETB_BD`) adds
+rows, with a fourth field, the prefix, for a table other than `etb_bd`) adds
 to the lists.
 
 ```yaml
@@ -404,8 +406,8 @@ to the lists.
         is_a: '2000'
         exact_mappings:
           - FOODON:00004263
-          - ETB_BD:barley
-          - ETB_BD:grain_barley
+          - etb_bd:barley
+          - etb_bd:grain_barley
 ```
 
 **`USDA_Multi_Component_Food`** (title "USDA Multi-Component Food") holds
@@ -427,7 +429,7 @@ coconut (shredded)).  A config entry's `multi_component_foods` adds foods.
         is_a: '0400'
         exact_mappings:
           - FOODON:03301440
-          - ETB_BD:mayonnaise
+          - etb_bd:mayonnaise
         annotations:
           single_taxon: 0
 ```
@@ -443,7 +445,7 @@ of one kind sit under a group value (`is_a`).
 
 | Group | Variable | Unit | Ontology id | Filled from |
 |---|---|---|---|---|
-| specific heat capacity (AGROVOC:c_7282) | at ambient room temperature | `kJ/(kg.K)` | | ETB value above freezing |
+| specific heat capacity (OM:SpecificHeatCapacity) | at ambient room temperature | `kJ/(kg.K)` | | ETB value above freezing |
 | | just below freezing | `kJ/(kg.K)` | | ETB value below freezing |
 | | at boiling point | `kJ/(kg.K)` | | no source yet |
 | | bulk density | `kg/m3` | NCIT:C134260 (Powder Bulk Density) | ETB bulk density |
@@ -453,9 +455,10 @@ of one kind sit under a group value (`is_a`).
 | | after drying | `%` | | ETB water content |
 | | true nutrient retention factor | `%` | FOODON:00003843 | USDA Nutrient Retention Factor table (`USDA_NRF`) |
 
-No OBO ontology on OLS has a specific heat capacity class (NCIT has only its
-unit), so the group takes AGROVOC's "specific heat".  `-c` adds the `AGROVOC`
-and `NCIT` prefixes.
+The group uses `OM:SpecificHeatCapacity` from the
+[Ontology of Units of Measure](http://www.ontology-of-units-of-measure.org/resource/om-2/SpecificHeatCapacity)
+(OM 2); note the URL does not resolve over HTTPS.  `-c` adds the `AGROVOC`,
+`NCIT` and `OM` prefixes.
 
 ```yaml
       specific_heat_capacity_ambient:
@@ -491,7 +494,7 @@ holds the FDC food category code (`0100`), the key of its `USDA_Food_Category`
 value.  The nutrient and derivation tables have four header rows: the
 column's group (`food`, or the nutrient's group in `USDA_FDC_Nutrient`), its
 title (`rdfs:label` over the description), its ontology id (the nutrient's
-ChEBI `meaning` where it has one, else its `USDA_FDC_Nutrient` CURIE), and
+ChEBI `meaning` where it has one, else its `usda_fdc_nutrient` CURIE), and
 its UCUM unit (`mg/(100.g)`; empty in a derivation table).  `USDA_NRF` has
 no group row, so three: a title with `%` and the FDC nutrient id
 (`Calcium, Ca %, ID:1087`), the ontology id and the unit (`%`).  Nutrient
@@ -617,7 +620,7 @@ release of 2026-11-17.  Regenerating with newer releases can change them.
 |---|---|---|---|
 | `USDA_FDC_Nutrient` | 484 (468 nutrients + 3 branches + 13 groups) | FDC nutrient id (`1222`) | `nutrient.csv` |
 | `USDA_SR_Nutrient` | 456 | legacy SR nutrient number (`513`) | `nutrient.csv` (`nutrient_nbr`) |
-| `CDNO_Nutrient` | 265 (254 chemicals + branches and groups) | ontology code (`CHEBI_16449`) | `nutrient.csv` + CDNO `cdno.owl` |
+| `CDNO_Nutrient` | 265 (254 chemicals + branches and groups) | ontology CURIE (`"CHEBI:16449"`) | `nutrient.csv` + CDNO `cdno.owl` |
 | `USDA_Food_Category` | 28 | FDC food category code (`0100`) | `food_category.csv` |
 | `USDA_FDC_Derivation` | 74 (64 derivations + 10 sources) | FDC derivation code (`NC`) | `food_nutrient_derivation.csv`, `food_nutrient_source.csv` (SR Legacy zip) |
 | `USDA_Single_Taxon_Food` | 4330 (4307 foods + 23 food categories) | NDB number (`1138`) | FoodOn / USDA mapping sheet, Complete Mappings tab |
@@ -673,323 +676,323 @@ entries as CURIEs.  Full mapping tables follow.
 
 | ETB material | USDA food | Mapping |
 |---|---|---|
-| `ETB_BD:butter` | 1001 Butter, salted | exact |
-| `ETB_BD:milk_whole_dried` | 1212 Milk, dry, whole, without added vitamin D | exact |
-| `ETB_BD:salt_sodium_chloride` | 2047 Salt, table | exact |
-| `ETB_BD:beets_whole` | 11080 Beets, raw | exact |
-| `ETB_BD:cashew_nuts` | 12087 Nuts, cashew nuts, raw | exact |
-| `ETB_BD:grain_flax` | 12220 Seeds, flaxseed | exact |
-| `ETB_BD:peanuts_shelled` | 16087 Peanuts, raw | exact |
-| `ETB_BD:peas_dried` | 16085 Peas, green, split, mature seeds, raw | exact |
-| `ETB_BD:soybeans_whole` | 16108 Soybeans, mature seeds, raw | exact |
-| `ETB_BD:honey` | 19296 Honey | exact |
-| `ETB_BD:sugar_granulated` | 19335 Sugars, granulated | exact |
-| `ETB_BD:barley` | 20004 Barley, hulled | exact |
-| `ETB_BD:grain_barley` | 20004 Barley, hulled | exact |
-| `ETB_BD:corn_shelled` | 20014 Corn grain, yellow | exact |
-| `ETB_BD:grain_corn_shelled` | 20014 Corn grain, yellow | exact |
-| `ETB_BD:corn_starch_loosely_packed` | 20027 Cornstarch | exact |
-| `ETB_BD:corn_starch_tightly_packed` | 20027 Cornstarch | exact |
-| `ETB_BD:grain_millet` | 20031 Millet, raw | exact |
-| `ETB_BD:oats` | 20038 Oats (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_BD:grain_oats` | 20038 Oats (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_BD:rye` | 20062 Rye grain | exact |
-| `ETB_BD:grain_rye` | 20062 Rye grain | exact |
-| `ETB_BD:flour_wheat` | 20081 Wheat flour, white, all-purpose, enriched, bleached | exact |
-| `ETB_BD:mayonnaise` | 4025 Salad dressing, mayonnaise, regular | exact |
-| `ETB_BD:mayonnaise_light` | 4641 Salad dressing, mayonnaise, light | exact |
-| `ETB_BD:coconut_shredded` | 12179 Nuts, coconut meat, dried (desiccated), sweetened, shredded | broad |
+| `etb_bd:butter` | 1001 Butter, salted | exact |
+| `etb_bd:milk_whole_dried` | 1212 Milk, dry, whole, without added vitamin D | exact |
+| `etb_bd:salt_sodium_chloride` | 2047 Salt, table | exact |
+| `etb_bd:beets_whole` | 11080 Beets, raw | exact |
+| `etb_bd:cashew_nuts` | 12087 Nuts, cashew nuts, raw | exact |
+| `etb_bd:grain_flax` | 12220 Seeds, flaxseed | exact |
+| `etb_bd:peanuts_shelled` | 16087 Peanuts, raw | exact |
+| `etb_bd:peas_dried` | 16085 Peas, green, split, mature seeds, raw | exact |
+| `etb_bd:soybeans_whole` | 16108 Soybeans, mature seeds, raw | exact |
+| `etb_bd:honey` | 19296 Honey | exact |
+| `etb_bd:sugar_granulated` | 19335 Sugars, granulated | exact |
+| `etb_bd:barley` | 20004 Barley, hulled | exact |
+| `etb_bd:grain_barley` | 20004 Barley, hulled | exact |
+| `etb_bd:corn_shelled` | 20014 Corn grain, yellow | exact |
+| `etb_bd:grain_corn_shelled` | 20014 Corn grain, yellow | exact |
+| `etb_bd:corn_starch_loosely_packed` | 20027 Cornstarch | exact |
+| `etb_bd:corn_starch_tightly_packed` | 20027 Cornstarch | exact |
+| `etb_bd:grain_millet` | 20031 Millet, raw | exact |
+| `etb_bd:oats` | 20038 Oats (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_bd:grain_oats` | 20038 Oats (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_bd:rye` | 20062 Rye grain | exact |
+| `etb_bd:grain_rye` | 20062 Rye grain | exact |
+| `etb_bd:flour_wheat` | 20081 Wheat flour, white, all-purpose, enriched, bleached | exact |
+| `etb_bd:mayonnaise` | 4025 Salad dressing, mayonnaise, regular | exact |
+| `etb_bd:mayonnaise_light` | 4641 Salad dressing, mayonnaise, light | exact |
+| `etb_bd:coconut_shredded` | 12179 Nuts, coconut meat, dried (desiccated), sweetened, shredded | broad |
 
 #### `ETB_SHC_Isobaric_Food`: specific heat
 
 | ETB material | USDA food | Mapping |
 |---|---|---|
-| `ETB_SHC_Isobaric_Food:butter` | 1001 Butter, salted | exact |
-| `ETB_SHC_Isobaric_Food:milk_dry_no_fat` | 1091 Milk, dry, nonfat, regular, without added vitamin A and vitamin D | exact |
-| `ETB_SHC_Isobaric_Food:eggs` | 1123 Egg, whole, raw, fresh | exact |
-| `ETB_SHC_Isobaric_Food:milk_skim` | 1151 Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim) | exact |
-| `ETB_SHC_Isobaric_Food:skim_milk` | 1151 Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim) | exact |
-| `ETB_SHC_Isobaric_Food:milk_cow_whole_pasteurized` | 1211 Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D | exact |
-| `ETB_SHC_Isobaric_Food:horseradish_prepared` | 2055 Horseradish, prepared | exact |
-| `ETB_SHC_Isobaric_Food:lard` | 4002 Lard | exact |
-| `ETB_SHC_Isobaric_Food:chicken_broilers` | 5006 Chicken, broilers or fryers, meat and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:chicken_fryers` | 5006 Chicken, broilers or fryers, meat and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:chicken_hens` | 5123 Chicken, stewing, meat and skin, raw | close |
-| `ETB_SHC_Isobaric_Food:chicken_capons` | 5135 Chicken, capons, meat and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:goose` | 5146 Goose, domesticated, meat and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:guinea_hen` | 5151 Guinea hen, meat and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:pheasant` | 5153 Pheasant, raw, meat and skin | exact |
-| `ETB_SHC_Isobaric_Food:chicken_squab` | 5160 Squab, (pigeon), meat and skin, raw | close |
-| `ETB_SHC_Isobaric_Food:turkey` | 5165 Turkey, whole, meat and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:apples` | 9003 Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_SHC_Isobaric_Food:apricots_fresh` | 9021 Apricots, raw | exact |
-| `ETB_SHC_Isobaric_Food:avocados` | 9037 Avocados, raw, all commercial varieties | exact |
-| `ETB_SHC_Isobaric_Food:bananas` | 9040 Bananas, raw | exact |
-| `ETB_SHC_Isobaric_Food:blackberry` | 9042 Blackberries, raw | exact |
-| `ETB_SHC_Isobaric_Food:blueberries` | 9050 Blueberries, raw | exact |
-| `ETB_SHC_Isobaric_Food:cherries_sour` | 9063 Cherries, sour, red, raw | exact |
-| `ETB_SHC_Isobaric_Food:cherries_sweet` | 9070 Cherries, sweet, raw | exact |
-| `ETB_SHC_Isobaric_Food:crab_apples` | 9077 Crabapples, raw | exact |
-| `ETB_SHC_Isobaric_Food:cranberries` | 9078 Cranberries, raw | exact |
-| `ETB_SHC_Isobaric_Food:figs_fresh` | 9089 Figs, raw | exact |
-| `ETB_SHC_Isobaric_Food:figs_dried` | 9094 Figs, dried, uncooked | exact |
-| `ETB_SHC_Isobaric_Food:gooseberry` | 9107 Gooseberries, raw | exact |
-| `ETB_SHC_Isobaric_Food:grapefruit` | 9111 Grapefruit, raw, pink and red and white, all areas | exact |
-| `ETB_SHC_Isobaric_Food:grapes` | 9132 Grapes, red or green (European type, such as Thompson seedless), raw | close |
-| `ETB_SHC_Isobaric_Food:guavas` | 9139 Guavas, common, raw | exact |
-| `ETB_SHC_Isobaric_Food:kumquats` | 9149 Kumquats, raw | exact |
-| `ETB_SHC_Isobaric_Food:lemons` | 9150 Lemons, raw, without peel | close |
-| `ETB_SHC_Isobaric_Food:lemon_juice` | 9152 Lemon juice, raw | exact |
-| `ETB_SHC_Isobaric_Food:limes` | 9159 Limes, raw | exact |
-| `ETB_SHC_Isobaric_Food:lime_juice` | 9160 Lime juice, raw | exact |
-| `ETB_SHC_Isobaric_Food:litchi_fruits_dried` | 9165 Litchis, dried | exact |
-| `ETB_SHC_Isobaric_Food:loganberries` | 9167 Loganberries, frozen | close |
-| `ETB_SHC_Isobaric_Food:muskmelons` | 9181 Melons, cantaloupe, raw | exact |
-| `ETB_SHC_Isobaric_Food:nectarines` | 9191 Nectarines, raw | exact |
-| `ETB_SHC_Isobaric_Food:olives_green` | 9195 Olives, pickled, canned or bottled, green | exact |
-| `ETB_SHC_Isobaric_Food:oranges_fresh` | 9200 Oranges, raw, all commercial varieties | exact |
-| `ETB_SHC_Isobaric_Food:orange_juice` | 9206 Orange juice, raw (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_SHC_Isobaric_Food:granadilla` | 9231 Passion-fruit, (granadilla), purple, raw | close |
-| `ETB_SHC_Isobaric_Food:peaches_georgina` | 9236 Peaches, yellow, raw | exact |
-| `ETB_SHC_Isobaric_Food:peaches_north_carolina` | 9236 Peaches, yellow, raw | exact |
-| `ETB_SHC_Isobaric_Food:peaches_maryland` | 9236 Peaches, yellow, raw | exact |
-| `ETB_SHC_Isobaric_Food:peaches_new_jersey` | 9236 Peaches, yellow, raw | exact |
-| `ETB_SHC_Isobaric_Food:pears_bartlet` | 9252 Pears, raw | narrow |
-| `ETB_SHC_Isobaric_Food:pears_dried` | 9259 Pears, dried, sulfured, uncooked | exact |
-| `ETB_SHC_Isobaric_Food:pineapple_fresh` | 9266 Pineapple, raw, all varieties | exact |
-| `ETB_SHC_Isobaric_Food:pineapple_juice` | 9273 Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid | close |
-| `ETB_SHC_Isobaric_Food:plums` | 9279 Plums, raw | exact |
-| `ETB_SHC_Isobaric_Food:pomegranate` | 9286 Pomegranates, raw | exact |
-| `ETB_SHC_Isobaric_Food:prickly_pears` | 9287 Prickly pears, raw | exact |
-| `ETB_SHC_Isobaric_Food:prunes` | 9291 Plums, dried (prunes), uncooked | exact |
-| `ETB_SHC_Isobaric_Food:quinces` | 9296 Quinces, raw | exact |
-| `ETB_SHC_Isobaric_Food:raisins` | 9298 Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program) | close |
-| `ETB_SHC_Isobaric_Food:raspberries_red` | 9302 Raspberries, raw | exact |
-| `ETB_SHC_Isobaric_Food:rhubarb` | 9307 Rhubarb, raw | exact |
-| `ETB_SHC_Isobaric_Food:rose_apple` | 9312 Rose-apples, raw | exact |
-| `ETB_SHC_Isobaric_Food:sapodilla` | 9313 Sapodilla, raw | exact |
-| `ETB_SHC_Isobaric_Food:sapote` | 9314 Sapote, mamey, raw | close |
-| `ETB_SHC_Isobaric_Food:strawberries` | 9316 Strawberries, raw | exact |
-| `ETB_SHC_Isobaric_Food:sugar_apple_fresh` | 9321 Sugar-apples, (sweetsop), raw | exact |
-| `ETB_SHC_Isobaric_Food:watermelon` | 9326 Watermelon, raw | exact |
-| `ETB_SHC_Isobaric_Food:pears_beurre_bosc` | 9414 Pears, raw, bosc (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_SHC_Isobaric_Food:pork_ham` | 10008 Pork, fresh, leg (ham), whole, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:pork_loin` | 10020 Pork, fresh, loin, whole, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:pork_shoulder` | 10070 Pork, fresh, shoulder, whole, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:pork_spareribs` | 10088 Pork, fresh, spareribs, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:tongue_pork` | 10121 Pork, fresh, variety meats and by-products, tongue, raw | exact |
-| `ETB_SHC_Isobaric_Food:bacon` | 10123 Pork, cured, bacon, unprepared | exact |
-| `ETB_SHC_Isobaric_Food:pork_bacon` | 10123 Pork, cured, bacon, unprepared | exact |
-| `ETB_SHC_Isobaric_Food:pork_salted` | 10165 Pork, cured, salt pork, raw | exact |
-| `ETB_SHC_Isobaric_Food:artichokes` | 11007 Artichokes, (globe or french), raw | exact |
-| `ETB_SHC_Isobaric_Food:asparagus` | 11011 Asparagus, raw | exact |
-| `ETB_SHC_Isobaric_Food:lima_beans` | 11031 Lima beans, immature seeds, raw | exact |
-| `ETB_SHC_Isobaric_Food:string_beans` | 11052 Beans, snap, green, raw | exact |
-| `ETB_SHC_Isobaric_Food:beets` | 11080 Beets, raw | exact |
-| `ETB_SHC_Isobaric_Food:broccoli` | 11090 Broccoli, raw | exact |
-| `ETB_SHC_Isobaric_Food:brussels_sprouts` | 11098 Brussels sprouts, raw | exact |
-| `ETB_SHC_Isobaric_Food:cabbage` | 11109 Cabbage, raw | exact |
-| `ETB_SHC_Isobaric_Food:carrots` | 11124 Carrots, raw | exact |
-| `ETB_SHC_Isobaric_Food:cauliflower` | 11135 Cauliflower, raw | exact |
-| `ETB_SHC_Isobaric_Food:celery` | 11143 Celery, raw | exact |
-| `ETB_SHC_Isobaric_Food:chard` | 11147 Chard, swiss, raw | exact |
-| `ETB_SHC_Isobaric_Food:cow_peas_fresh` | 11191 Cowpeas (blackeyes), immature seeds, raw | exact |
-| `ETB_SHC_Isobaric_Food:asparagus_beans` | 11199 Yardlong bean, raw | exact |
-| `ETB_SHC_Isobaric_Food:cucumber` | 11205 Cucumber, with peel, raw | exact |
-| `ETB_SHC_Isobaric_Food:dandelion_greens` | 11207 Dandelion greens, raw | exact |
-| `ETB_SHC_Isobaric_Food:eggplant` | 11209 Eggplant, raw | exact |
-| `ETB_SHC_Isobaric_Food:endive` | 11213 Endive, raw | exact |
-| `ETB_SHC_Isobaric_Food:garlic` | 11215 Garlic, raw | exact |
-| `ETB_SHC_Isobaric_Food:kale` | 11233 Kale, raw | exact |
-| `ETB_SHC_Isobaric_Food:kohlrabi` | 11241 Kohlrabi, raw | exact |
-| `ETB_SHC_Isobaric_Food:leeks` | 11246 Leeks, (bulb and lower leaf-portion), raw | exact |
-| `ETB_SHC_Isobaric_Food:mushrooms_fresh` | 11260 Mushrooms, white, raw | close |
-| `ETB_SHC_Isobaric_Food:onions` | 11282 Onions, raw | exact |
-| `ETB_SHC_Isobaric_Food:onion_welsh` | 11293 Onions, welsh, raw | exact |
-| `ETB_SHC_Isobaric_Food:peas_young` | 11304 Peas, green, raw | narrow |
-| `ETB_SHC_Isobaric_Food:peas_medium` | 11304 Peas, green, raw | narrow |
-| `ETB_SHC_Isobaric_Food:peas_old` | 11304 Peas, green, raw | narrow |
-| `ETB_SHC_Isobaric_Food:potato` | 11352 Potatoes, flesh and skin, raw | exact |
-| `ETB_SHC_Isobaric_Food:pumpkin` | 11422 Pumpkin, raw | exact |
-| `ETB_SHC_Isobaric_Food:radishes` | 11429 Radishes, raw | exact |
-| `ETB_SHC_Isobaric_Food:rutabagas` | 11435 Rutabagas, raw | exact |
-| `ETB_SHC_Isobaric_Food:sauerkraut` | 11439 Sauerkraut, canned, solids and liquids | exact |
-| `ETB_SHC_Isobaric_Food:sweet_potatoes` | 11507 Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_SHC_Isobaric_Food:tomatoes_green` | 11527 Tomatoes, green, raw | exact |
-| `ETB_SHC_Isobaric_Food:tomatoes_red` | 11529 Tomatoes, red, ripe, raw, year round average | exact |
-| `ETB_SHC_Isobaric_Food:turnips` | 11564 Turnips, raw | exact |
-| `ETB_SHC_Isobaric_Food:watercress` | 11591 Watercress, raw | exact |
-| `ETB_SHC_Isobaric_Food:yams` | 11601 Yam, raw | exact |
-| `ETB_SHC_Isobaric_Food:peppers_ripe` | 11821 Peppers, sweet, red, raw | close |
-| `ETB_SHC_Isobaric_Food:tomato_juice` | 11886 Tomato juice, canned, without salt added | close |
-| `ETB_SHC_Isobaric_Food:nuts_almonds` | 12061 Nuts, almonds | exact |
-| `ETB_SHC_Isobaric_Food:nuts_pecans` | 12142 Nuts, pecans | exact |
-| `ETB_SHC_Isobaric_Food:nuts_walnuts` | 12155 Nuts, walnuts, english | exact |
-| `ETB_SHC_Isobaric_Food:nuts_peanuts_raw` | 16087 Peanuts, raw | exact |
-| `ETB_SHC_Isobaric_Food:liver_raw_beef` | 13325 Beef, variety meats and by-products, liver, raw | exact |
-| `ETB_SHC_Isobaric_Food:tongue_beef` | 13339 Beef, variety meats and by-products, tongue, raw | exact |
-| `ETB_SHC_Isobaric_Food:tripe_beef` | 13341 Beef, variety meats and by-products, tripe, raw | exact |
-| `ETB_SHC_Isobaric_Food:beef_corned` | 13346 Beef, cured, corned beef, brisket, raw | exact |
-| `ETB_SHC_Isobaric_Food:bass` | 15003 Fish, bass, fresh water, mixed species, raw | broad |
-| `ETB_SHC_Isobaric_Food:butter_fish` | 15007 Fish, butterfish, raw | exact |
-| `ETB_SHC_Isobaric_Food:carp` | 15008 Fish, carp, raw | exact |
-| `ETB_SHC_Isobaric_Food:codfish` | 15015 Fish, cod, Atlantic, raw | exact |
-| `ETB_SHC_Isobaric_Food:flounders` | 15028 Fish, flatfish (flounder and sole species), raw | exact |
-| `ETB_SHC_Isobaric_Food:haddock` | 15033 Fish, haddock, raw | exact |
-| `ETB_SHC_Isobaric_Food:halibut` | 15036 Fish, halibut, Atlantic and Pacific, raw | exact |
-| `ETB_SHC_Isobaric_Food:herring_smoked` | 15042 Fish, herring, Atlantic, kippered | close |
-| `ETB_SHC_Isobaric_Food:spanish_mackerel` | 15051 Fish, mackerel, spanish, raw | exact |
-| `ETB_SHC_Isobaric_Food:pike` | 15062 Fish, pike, northern, raw | broad |
-| `ETB_SHC_Isobaric_Food:pompano` | 15068 Fish, pompano, florida, raw | exact |
-| `ETB_SHC_Isobaric_Food:shad` | 15094 Fish, shad, american, raw | exact |
-| `ETB_SHC_Isobaric_Food:sturgeon_raw` | 15104 Fish, sturgeon, mixed species, raw | exact |
-| `ETB_SHC_Isobaric_Food:sturgeon_smoked` | 15106 Fish, sturgeon, mixed species, smoked | exact |
-| `ETB_SHC_Isobaric_Food:swordfish` | 15110 Fish, swordfish, raw | exact |
-| `ETB_SHC_Isobaric_Food:lobsters` | 15147 Crustaceans, lobster, northern, raw | exact |
-| `ETB_SHC_Isobaric_Food:clams_meat_only` | 15157 Mollusks, clam, mixed species, raw | exact |
-| `ETB_SHC_Isobaric_Food:oysters` | 15167 Mollusks, oyster, eastern, wild, raw | close |
-| `ETB_SHC_Isobaric_Food:shrimp` | 15270 Crustaceans, shrimp, raw | exact |
-| `ETB_SHC_Isobaric_Food:frogs_legs` | 80200 Frog legs, raw | exact |
-| `ETB_SHC_Isobaric_Food:turtle` | 93600 Turtle, green, raw | broad |
-| `ETB_SHC_Isobaric_Food:kidney_beans_dried` | 16027 Beans, kidney, all types, mature seeds, raw | exact |
-| `ETB_SHC_Isobaric_Food:cow_peas_dry` | 16062 Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw | exact |
-| `ETB_SHC_Isobaric_Food:peas_split` | 16085 Peas, green, split, mature seeds, raw | exact |
-| `ETB_SHC_Isobaric_Food:lamb_leg` | 17011 Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, raw | exact |
-| `ETB_SHC_Isobaric_Food:lamb_rib_cut` | 17029 Lamb, rib, separable lean and fat, trimmed to 1/4" fat, choice, raw | exact |
-| `ETB_SHC_Isobaric_Food:lamb_shoulder` | 17035 Lamb, shoulder, whole (arm and blade), separable lean and fat, trimmed to 1/4" fat, choice, raw | exact |
-| `ETB_SHC_Isobaric_Food:veal_loin` | 17104 Veal, loin, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:veal_rib` | 17110 Veal, rib, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:venison` | 17164 Game meat, deer, raw | exact |
-| `ETB_SHC_Isobaric_Food:rabbit` | 17177 Game meat, rabbit, domesticated, composite of cuts, raw | close |
-| `ETB_SHC_Isobaric_Food:tongue_lamb` | 17220 Lamb, variety meats and by-products, tongue, raw | exact |
-| `ETB_SHC_Isobaric_Food:tongue_sheep` | 17220 Lamb, variety meats and by-products, tongue, raw | close |
-| `ETB_SHC_Isobaric_Food:tongue_calf` | 17222 Veal, variety meats and by-products, tongue, raw | exact |
-| `ETB_SHC_Isobaric_Food:veal_shank` | 17435 Veal, shank, separable lean and fat, raw | exact |
-| `ETB_SHC_Isobaric_Food:sausage_frankfurter` | 7950 Frankfurter, meat | exact |
-| `ETB_SHC_Isobaric_Food:pickles_sweet` | 11940 Pickles, cucumber, sweet (includes bread and butter pickles) | exact |
-| `ETB_SHC_Isobaric_Food:eels` | 15025 Fish, eel, mixed species, raw | exact |
-| `ETB_SHC_Isobaric_Food:nuts_peanuts_roasted_salted` | 16090 Peanuts, all types, dry-roasted, with salt | close |
+| `etb_shc_isobaric_food:butter` | 1001 Butter, salted | exact |
+| `etb_shc_isobaric_food:milk_dry_no_fat` | 1091 Milk, dry, nonfat, regular, without added vitamin A and vitamin D | exact |
+| `etb_shc_isobaric_food:eggs` | 1123 Egg, whole, raw, fresh | exact |
+| `etb_shc_isobaric_food:milk_skim` | 1151 Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim) | exact |
+| `etb_shc_isobaric_food:skim_milk` | 1151 Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim) | exact |
+| `etb_shc_isobaric_food:milk_cow_whole_pasteurized` | 1211 Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D | exact |
+| `etb_shc_isobaric_food:horseradish_prepared` | 2055 Horseradish, prepared | exact |
+| `etb_shc_isobaric_food:lard` | 4002 Lard | exact |
+| `etb_shc_isobaric_food:chicken_broilers` | 5006 Chicken, broilers or fryers, meat and skin, raw | exact |
+| `etb_shc_isobaric_food:chicken_fryers` | 5006 Chicken, broilers or fryers, meat and skin, raw | exact |
+| `etb_shc_isobaric_food:chicken_hens` | 5123 Chicken, stewing, meat and skin, raw | close |
+| `etb_shc_isobaric_food:chicken_capons` | 5135 Chicken, capons, meat and skin, raw | exact |
+| `etb_shc_isobaric_food:goose` | 5146 Goose, domesticated, meat and skin, raw | exact |
+| `etb_shc_isobaric_food:guinea_hen` | 5151 Guinea hen, meat and skin, raw | exact |
+| `etb_shc_isobaric_food:pheasant` | 5153 Pheasant, raw, meat and skin | exact |
+| `etb_shc_isobaric_food:chicken_squab` | 5160 Squab, (pigeon), meat and skin, raw | close |
+| `etb_shc_isobaric_food:turkey` | 5165 Turkey, whole, meat and skin, raw | exact |
+| `etb_shc_isobaric_food:apples` | 9003 Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_shc_isobaric_food:apricots_fresh` | 9021 Apricots, raw | exact |
+| `etb_shc_isobaric_food:avocados` | 9037 Avocados, raw, all commercial varieties | exact |
+| `etb_shc_isobaric_food:bananas` | 9040 Bananas, raw | exact |
+| `etb_shc_isobaric_food:blackberry` | 9042 Blackberries, raw | exact |
+| `etb_shc_isobaric_food:blueberries` | 9050 Blueberries, raw | exact |
+| `etb_shc_isobaric_food:cherries_sour` | 9063 Cherries, sour, red, raw | exact |
+| `etb_shc_isobaric_food:cherries_sweet` | 9070 Cherries, sweet, raw | exact |
+| `etb_shc_isobaric_food:crab_apples` | 9077 Crabapples, raw | exact |
+| `etb_shc_isobaric_food:cranberries` | 9078 Cranberries, raw | exact |
+| `etb_shc_isobaric_food:figs_fresh` | 9089 Figs, raw | exact |
+| `etb_shc_isobaric_food:figs_dried` | 9094 Figs, dried, uncooked | exact |
+| `etb_shc_isobaric_food:gooseberry` | 9107 Gooseberries, raw | exact |
+| `etb_shc_isobaric_food:grapefruit` | 9111 Grapefruit, raw, pink and red and white, all areas | exact |
+| `etb_shc_isobaric_food:grapes` | 9132 Grapes, red or green (European type, such as Thompson seedless), raw | close |
+| `etb_shc_isobaric_food:guavas` | 9139 Guavas, common, raw | exact |
+| `etb_shc_isobaric_food:kumquats` | 9149 Kumquats, raw | exact |
+| `etb_shc_isobaric_food:lemons` | 9150 Lemons, raw, without peel | close |
+| `etb_shc_isobaric_food:lemon_juice` | 9152 Lemon juice, raw | exact |
+| `etb_shc_isobaric_food:limes` | 9159 Limes, raw | exact |
+| `etb_shc_isobaric_food:lime_juice` | 9160 Lime juice, raw | exact |
+| `etb_shc_isobaric_food:litchi_fruits_dried` | 9165 Litchis, dried | exact |
+| `etb_shc_isobaric_food:loganberries` | 9167 Loganberries, frozen | close |
+| `etb_shc_isobaric_food:muskmelons` | 9181 Melons, cantaloupe, raw | exact |
+| `etb_shc_isobaric_food:nectarines` | 9191 Nectarines, raw | exact |
+| `etb_shc_isobaric_food:olives_green` | 9195 Olives, pickled, canned or bottled, green | exact |
+| `etb_shc_isobaric_food:oranges_fresh` | 9200 Oranges, raw, all commercial varieties | exact |
+| `etb_shc_isobaric_food:orange_juice` | 9206 Orange juice, raw (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_shc_isobaric_food:granadilla` | 9231 Passion-fruit, (granadilla), purple, raw | close |
+| `etb_shc_isobaric_food:peaches_georgina` | 9236 Peaches, yellow, raw | exact |
+| `etb_shc_isobaric_food:peaches_north_carolina` | 9236 Peaches, yellow, raw | exact |
+| `etb_shc_isobaric_food:peaches_maryland` | 9236 Peaches, yellow, raw | exact |
+| `etb_shc_isobaric_food:peaches_new_jersey` | 9236 Peaches, yellow, raw | exact |
+| `etb_shc_isobaric_food:pears_bartlet` | 9252 Pears, raw | narrow |
+| `etb_shc_isobaric_food:pears_dried` | 9259 Pears, dried, sulfured, uncooked | exact |
+| `etb_shc_isobaric_food:pineapple_fresh` | 9266 Pineapple, raw, all varieties | exact |
+| `etb_shc_isobaric_food:pineapple_juice` | 9273 Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid | close |
+| `etb_shc_isobaric_food:plums` | 9279 Plums, raw | exact |
+| `etb_shc_isobaric_food:pomegranate` | 9286 Pomegranates, raw | exact |
+| `etb_shc_isobaric_food:prickly_pears` | 9287 Prickly pears, raw | exact |
+| `etb_shc_isobaric_food:prunes` | 9291 Plums, dried (prunes), uncooked | exact |
+| `etb_shc_isobaric_food:quinces` | 9296 Quinces, raw | exact |
+| `etb_shc_isobaric_food:raisins` | 9298 Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program) | close |
+| `etb_shc_isobaric_food:raspberries_red` | 9302 Raspberries, raw | exact |
+| `etb_shc_isobaric_food:rhubarb` | 9307 Rhubarb, raw | exact |
+| `etb_shc_isobaric_food:rose_apple` | 9312 Rose-apples, raw | exact |
+| `etb_shc_isobaric_food:sapodilla` | 9313 Sapodilla, raw | exact |
+| `etb_shc_isobaric_food:sapote` | 9314 Sapote, mamey, raw | close |
+| `etb_shc_isobaric_food:strawberries` | 9316 Strawberries, raw | exact |
+| `etb_shc_isobaric_food:sugar_apple_fresh` | 9321 Sugar-apples, (sweetsop), raw | exact |
+| `etb_shc_isobaric_food:watermelon` | 9326 Watermelon, raw | exact |
+| `etb_shc_isobaric_food:pears_beurre_bosc` | 9414 Pears, raw, bosc (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_shc_isobaric_food:pork_ham` | 10008 Pork, fresh, leg (ham), whole, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:pork_loin` | 10020 Pork, fresh, loin, whole, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:pork_shoulder` | 10070 Pork, fresh, shoulder, whole, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:pork_spareribs` | 10088 Pork, fresh, spareribs, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:tongue_pork` | 10121 Pork, fresh, variety meats and by-products, tongue, raw | exact |
+| `etb_shc_isobaric_food:bacon` | 10123 Pork, cured, bacon, unprepared | exact |
+| `etb_shc_isobaric_food:pork_bacon` | 10123 Pork, cured, bacon, unprepared | exact |
+| `etb_shc_isobaric_food:pork_salted` | 10165 Pork, cured, salt pork, raw | exact |
+| `etb_shc_isobaric_food:artichokes` | 11007 Artichokes, (globe or french), raw | exact |
+| `etb_shc_isobaric_food:asparagus` | 11011 Asparagus, raw | exact |
+| `etb_shc_isobaric_food:lima_beans` | 11031 Lima beans, immature seeds, raw | exact |
+| `etb_shc_isobaric_food:string_beans` | 11052 Beans, snap, green, raw | exact |
+| `etb_shc_isobaric_food:beets` | 11080 Beets, raw | exact |
+| `etb_shc_isobaric_food:broccoli` | 11090 Broccoli, raw | exact |
+| `etb_shc_isobaric_food:brussels_sprouts` | 11098 Brussels sprouts, raw | exact |
+| `etb_shc_isobaric_food:cabbage` | 11109 Cabbage, raw | exact |
+| `etb_shc_isobaric_food:carrots` | 11124 Carrots, raw | exact |
+| `etb_shc_isobaric_food:cauliflower` | 11135 Cauliflower, raw | exact |
+| `etb_shc_isobaric_food:celery` | 11143 Celery, raw | exact |
+| `etb_shc_isobaric_food:chard` | 11147 Chard, swiss, raw | exact |
+| `etb_shc_isobaric_food:cow_peas_fresh` | 11191 Cowpeas (blackeyes), immature seeds, raw | exact |
+| `etb_shc_isobaric_food:asparagus_beans` | 11199 Yardlong bean, raw | exact |
+| `etb_shc_isobaric_food:cucumber` | 11205 Cucumber, with peel, raw | exact |
+| `etb_shc_isobaric_food:dandelion_greens` | 11207 Dandelion greens, raw | exact |
+| `etb_shc_isobaric_food:eggplant` | 11209 Eggplant, raw | exact |
+| `etb_shc_isobaric_food:endive` | 11213 Endive, raw | exact |
+| `etb_shc_isobaric_food:garlic` | 11215 Garlic, raw | exact |
+| `etb_shc_isobaric_food:kale` | 11233 Kale, raw | exact |
+| `etb_shc_isobaric_food:kohlrabi` | 11241 Kohlrabi, raw | exact |
+| `etb_shc_isobaric_food:leeks` | 11246 Leeks, (bulb and lower leaf-portion), raw | exact |
+| `etb_shc_isobaric_food:mushrooms_fresh` | 11260 Mushrooms, white, raw | close |
+| `etb_shc_isobaric_food:onions` | 11282 Onions, raw | exact |
+| `etb_shc_isobaric_food:onion_welsh` | 11293 Onions, welsh, raw | exact |
+| `etb_shc_isobaric_food:peas_young` | 11304 Peas, green, raw | narrow |
+| `etb_shc_isobaric_food:peas_medium` | 11304 Peas, green, raw | narrow |
+| `etb_shc_isobaric_food:peas_old` | 11304 Peas, green, raw | narrow |
+| `etb_shc_isobaric_food:potato` | 11352 Potatoes, flesh and skin, raw | exact |
+| `etb_shc_isobaric_food:pumpkin` | 11422 Pumpkin, raw | exact |
+| `etb_shc_isobaric_food:radishes` | 11429 Radishes, raw | exact |
+| `etb_shc_isobaric_food:rutabagas` | 11435 Rutabagas, raw | exact |
+| `etb_shc_isobaric_food:sauerkraut` | 11439 Sauerkraut, canned, solids and liquids | exact |
+| `etb_shc_isobaric_food:sweet_potatoes` | 11507 Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_shc_isobaric_food:tomatoes_green` | 11527 Tomatoes, green, raw | exact |
+| `etb_shc_isobaric_food:tomatoes_red` | 11529 Tomatoes, red, ripe, raw, year round average | exact |
+| `etb_shc_isobaric_food:turnips` | 11564 Turnips, raw | exact |
+| `etb_shc_isobaric_food:watercress` | 11591 Watercress, raw | exact |
+| `etb_shc_isobaric_food:yams` | 11601 Yam, raw | exact |
+| `etb_shc_isobaric_food:peppers_ripe` | 11821 Peppers, sweet, red, raw | close |
+| `etb_shc_isobaric_food:tomato_juice` | 11886 Tomato juice, canned, without salt added | close |
+| `etb_shc_isobaric_food:nuts_almonds` | 12061 Nuts, almonds | exact |
+| `etb_shc_isobaric_food:nuts_pecans` | 12142 Nuts, pecans | exact |
+| `etb_shc_isobaric_food:nuts_walnuts` | 12155 Nuts, walnuts, english | exact |
+| `etb_shc_isobaric_food:nuts_peanuts_raw` | 16087 Peanuts, raw | exact |
+| `etb_shc_isobaric_food:liver_raw_beef` | 13325 Beef, variety meats and by-products, liver, raw | exact |
+| `etb_shc_isobaric_food:tongue_beef` | 13339 Beef, variety meats and by-products, tongue, raw | exact |
+| `etb_shc_isobaric_food:tripe_beef` | 13341 Beef, variety meats and by-products, tripe, raw | exact |
+| `etb_shc_isobaric_food:beef_corned` | 13346 Beef, cured, corned beef, brisket, raw | exact |
+| `etb_shc_isobaric_food:bass` | 15003 Fish, bass, fresh water, mixed species, raw | broad |
+| `etb_shc_isobaric_food:butter_fish` | 15007 Fish, butterfish, raw | exact |
+| `etb_shc_isobaric_food:carp` | 15008 Fish, carp, raw | exact |
+| `etb_shc_isobaric_food:codfish` | 15015 Fish, cod, Atlantic, raw | exact |
+| `etb_shc_isobaric_food:flounders` | 15028 Fish, flatfish (flounder and sole species), raw | exact |
+| `etb_shc_isobaric_food:haddock` | 15033 Fish, haddock, raw | exact |
+| `etb_shc_isobaric_food:halibut` | 15036 Fish, halibut, Atlantic and Pacific, raw | exact |
+| `etb_shc_isobaric_food:herring_smoked` | 15042 Fish, herring, Atlantic, kippered | close |
+| `etb_shc_isobaric_food:spanish_mackerel` | 15051 Fish, mackerel, spanish, raw | exact |
+| `etb_shc_isobaric_food:pike` | 15062 Fish, pike, northern, raw | broad |
+| `etb_shc_isobaric_food:pompano` | 15068 Fish, pompano, florida, raw | exact |
+| `etb_shc_isobaric_food:shad` | 15094 Fish, shad, american, raw | exact |
+| `etb_shc_isobaric_food:sturgeon_raw` | 15104 Fish, sturgeon, mixed species, raw | exact |
+| `etb_shc_isobaric_food:sturgeon_smoked` | 15106 Fish, sturgeon, mixed species, smoked | exact |
+| `etb_shc_isobaric_food:swordfish` | 15110 Fish, swordfish, raw | exact |
+| `etb_shc_isobaric_food:lobsters` | 15147 Crustaceans, lobster, northern, raw | exact |
+| `etb_shc_isobaric_food:clams_meat_only` | 15157 Mollusks, clam, mixed species, raw | exact |
+| `etb_shc_isobaric_food:oysters` | 15167 Mollusks, oyster, eastern, wild, raw | close |
+| `etb_shc_isobaric_food:shrimp` | 15270 Crustaceans, shrimp, raw | exact |
+| `etb_shc_isobaric_food:frogs_legs` | 80200 Frog legs, raw | exact |
+| `etb_shc_isobaric_food:turtle` | 93600 Turtle, green, raw | broad |
+| `etb_shc_isobaric_food:kidney_beans_dried` | 16027 Beans, kidney, all types, mature seeds, raw | exact |
+| `etb_shc_isobaric_food:cow_peas_dry` | 16062 Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw | exact |
+| `etb_shc_isobaric_food:peas_split` | 16085 Peas, green, split, mature seeds, raw | exact |
+| `etb_shc_isobaric_food:lamb_leg` | 17011 Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, raw | exact |
+| `etb_shc_isobaric_food:lamb_rib_cut` | 17029 Lamb, rib, separable lean and fat, trimmed to 1/4" fat, choice, raw | exact |
+| `etb_shc_isobaric_food:lamb_shoulder` | 17035 Lamb, shoulder, whole (arm and blade), separable lean and fat, trimmed to 1/4" fat, choice, raw | exact |
+| `etb_shc_isobaric_food:veal_loin` | 17104 Veal, loin, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:veal_rib` | 17110 Veal, rib, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:venison` | 17164 Game meat, deer, raw | exact |
+| `etb_shc_isobaric_food:rabbit` | 17177 Game meat, rabbit, domesticated, composite of cuts, raw | close |
+| `etb_shc_isobaric_food:tongue_lamb` | 17220 Lamb, variety meats and by-products, tongue, raw | exact |
+| `etb_shc_isobaric_food:tongue_sheep` | 17220 Lamb, variety meats and by-products, tongue, raw | close |
+| `etb_shc_isobaric_food:tongue_calf` | 17222 Veal, variety meats and by-products, tongue, raw | exact |
+| `etb_shc_isobaric_food:veal_shank` | 17435 Veal, shank, separable lean and fat, raw | exact |
+| `etb_shc_isobaric_food:sausage_frankfurter` | 7950 Frankfurter, meat | exact |
+| `etb_shc_isobaric_food:pickles_sweet` | 11940 Pickles, cucumber, sweet (includes bread and butter pickles) | exact |
+| `etb_shc_isobaric_food:eels` | 15025 Fish, eel, mixed species, raw | exact |
+| `etb_shc_isobaric_food:nuts_peanuts_roasted_salted` | 16090 Peanuts, all types, dry-roasted, with salt | close |
 
 #### `ETB_PH`: pH
 
 | ETB material | USDA food | Mapping |
 |---|---|---|
-| `ETB_PH:butter` | 1001 Butter, salted | exact |
-| `ETB_PH:eggs_fresh` | 1123 Egg, whole, raw, fresh | exact |
-| `ETB_PH:milk_cows` | 1211 Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D | close |
-| `ETB_PH:mustard` | 2046 Mustard, prepared, yellow | close |
-| `ETB_PH:vinegar_cider` | 2048 Vinegar, cider | exact |
-| `ETB_PH:capers` | 2054 Capers, canned | exact |
-| `ETB_PH:horseradish` | 2055 Horseradish, prepared | close |
-| `ETB_PH:apples` | 9003 Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_PH:apricots` | 9021 Apricots, raw | exact |
-| `ETB_PH:apricots_nectar` | 9036 Apricot nectar, canned, with added ascorbic acid | close |
-| `ETB_PH:avocados` | 9037 Avocados, raw, all commercial varieties | exact |
-| `ETB_PH:bananas` | 9040 Bananas, raw | exact |
-| `ETB_PH:blackberries` | 9042 Blackberries, raw | exact |
-| `ETB_PH:blueberries` | 9050 Blueberries, raw | exact |
-| `ETB_PH:gooseberries` | 9107 Gooseberries, raw | exact |
-| `ETB_PH:grapefruit` | 9111 Grapefruit, raw, pink and red and white, all areas | exact |
-| `ETB_PH:grapes` | 9132 Grapes, red or green (European type, such as Thompson seedless), raw | close |
-| `ETB_PH:lemons` | 9150 Lemons, raw, without peel | close |
-| `ETB_PH:lemon_juice` | 9152 Lemon juice, raw | exact |
-| `ETB_PH:limes` | 9159 Limes, raw | exact |
-| `ETB_PH:lime_juice` | 9160 Lime juice, raw | exact |
-| `ETB_PH:mango` | 9176 Mangos, raw | exact |
-| `ETB_PH:nectarines` | 9191 Nectarines, raw | exact |
-| `ETB_PH:olives_black` | 9193 Olives, ripe, canned (small-extra large) | close |
-| `ETB_PH:olives_green_fermented` | 9195 Olives, pickled, canned or bottled, green | exact |
-| `ETB_PH:oranges` | 9200 Oranges, raw, all commercial varieties | exact |
-| `ETB_PH:peaches` | 9236 Peaches, yellow, raw | exact |
-| `ETB_PH:pears` | 9252 Pears, raw | exact |
-| `ETB_PH:plums` | 9279 Plums, raw | exact |
-| `ETB_PH:raspberries` | 9302 Raspberries, raw | exact |
-| `ETB_PH:rhubarb` | 9307 Rhubarb, raw | exact |
-| `ETB_PH:strawberries` | 9316 Strawberries, raw | exact |
-| `ETB_PH:watermelon` | 9326 Watermelon, raw | exact |
-| `ETB_PH:artichokes` | 11007 Artichokes, (globe or french), raw | exact |
-| `ETB_PH:asparagus` | 11011 Asparagus, raw | exact |
-| `ETB_PH:beets` | 11080 Beets, raw | exact |
-| `ETB_PH:beets_canned` | 11082 Beets, canned, regular pack, solids and liquids | close |
-| `ETB_PH:broccoli_cooked` | 11091 Broccoli, cooked, boiled, drained, without salt | exact |
-| `ETB_PH:cabbage` | 11109 Cabbage, raw | exact |
-| `ETB_PH:carrots` | 11124 Carrots, raw | exact |
-| `ETB_PH:celery` | 11143 Celery, raw | exact |
-| `ETB_PH:corn` | 11167 Corn, sweet, yellow, raw | close |
-| `ETB_PH:leeks` | 11246 Leeks, (bulb and lower leaf-portion), raw | exact |
-| `ETB_PH:peas` | 11304 Peas, green, raw | close |
-| `ETB_PH:potatoes` | 11352 Potatoes, flesh and skin, raw | exact |
-| `ETB_PH:pumpkin` | 11422 Pumpkin, raw | exact |
-| `ETB_PH:sauerkraut` | 11439 Sauerkraut, canned, solids and liquids | exact |
-| `ETB_PH:spinach` | 11457 Spinach, raw | exact |
-| `ETB_PH:sweet_potatoes` | 11507 Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_PH:tomatoes` | 11529 Tomatoes, red, ripe, raw, year round average | exact |
-| `ETB_PH:tomatoes_puree` | 11547 Tomato products, canned, puree, without salt added | close |
-| `ETB_PH:turnips` | 11564 Turnips, raw | exact |
-| `ETB_PH:yams_cooked` | 11602 Yam, cooked, boiled, drained, or baked, without salt | exact |
-| `ETB_PH:tomatoes_juice` | 11886 Tomato juice, canned, without salt added | close |
-| `ETB_PH:pimento` | 11943 Pimento, canned | exact |
-| `ETB_PH:cactus` | 11963 Nopales, raw | close |
-| `ETB_PH:coconut` | 12104 Nuts, coconut meat, raw | exact |
-| `ETB_PH:coconut_milk` | 12117 Nuts, coconut milk, raw (liquid expressed from grated meat and water) | exact |
-| `ETB_PH:water_drinking` | 14411 Beverages, water, tap, drinking | exact |
-| `ETB_PH:carp` | 15008 Fish, carp, raw | exact |
-| `ETB_PH:herring` | 15039 Fish, herring, Atlantic, raw | broad |
-| `ETB_PH:abalone` | 15155 Mollusks, abalone, mixed species, raw | exact |
-| `ETB_PH:cuttlefish` | 15163 Mollusks, cuttlefish, mixed species, raw | exact |
-| `ETB_PH:oysters` | 15167 Mollusks, oyster, eastern, wild, raw | close |
-| `ETB_PH:calamari_squid` | 15175 Mollusks, squid, mixed species, raw | exact |
-| `ETB_PH:shrimp` | 15270 Crustaceans, shrimp, raw | exact |
-| `ETB_PH:peanut_butter` | 16398 Peanut butter, smooth style, without salt | close |
-| `ETB_PH:molasses` | 19304 Molasses | exact |
-| `ETB_PH:maple_syrup` | 19353 Syrups, maple | exact |
-| `ETB_PH:hominy_lye` | 20030 Hominy, canned, white | close |
-| `ETB_PH:flour_wheat` | 20081 Wheat flour, white, all-purpose, enriched, bleached | exact |
-| `ETB_PH:buttermilk` | 1230 Milk, buttermilk, fluid, whole | close |
-| `ETB_PH:ketchup` | 11935 Catsup | exact |
-| `ETB_PH:pickles_dill` | 11937 Pickles, cucumber, dill or kosher dill | exact |
-| `ETB_PH:pickles_sour` | 11941 Pickles, cucumber, sour | exact |
-| `ETB_PH:eel` | 15025 Fish, eel, mixed species, raw | exact |
-| `ETB_PH:soy_sauce` | 16123 Soy sauce made from soy and wheat (shoyu) | close |
-| `ETB_PH:bread_white` | 18069 Bread, white, commercially prepared | exact |
+| `etb_ph:butter` | 1001 Butter, salted | exact |
+| `etb_ph:eggs_fresh` | 1123 Egg, whole, raw, fresh | exact |
+| `etb_ph:milk_cows` | 1211 Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D | close |
+| `etb_ph:mustard` | 2046 Mustard, prepared, yellow | close |
+| `etb_ph:vinegar_cider` | 2048 Vinegar, cider | exact |
+| `etb_ph:capers` | 2054 Capers, canned | exact |
+| `etb_ph:horseradish` | 2055 Horseradish, prepared | close |
+| `etb_ph:apples` | 9003 Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_ph:apricots` | 9021 Apricots, raw | exact |
+| `etb_ph:apricots_nectar` | 9036 Apricot nectar, canned, with added ascorbic acid | close |
+| `etb_ph:avocados` | 9037 Avocados, raw, all commercial varieties | exact |
+| `etb_ph:bananas` | 9040 Bananas, raw | exact |
+| `etb_ph:blackberries` | 9042 Blackberries, raw | exact |
+| `etb_ph:blueberries` | 9050 Blueberries, raw | exact |
+| `etb_ph:gooseberries` | 9107 Gooseberries, raw | exact |
+| `etb_ph:grapefruit` | 9111 Grapefruit, raw, pink and red and white, all areas | exact |
+| `etb_ph:grapes` | 9132 Grapes, red or green (European type, such as Thompson seedless), raw | close |
+| `etb_ph:lemons` | 9150 Lemons, raw, without peel | close |
+| `etb_ph:lemon_juice` | 9152 Lemon juice, raw | exact |
+| `etb_ph:limes` | 9159 Limes, raw | exact |
+| `etb_ph:lime_juice` | 9160 Lime juice, raw | exact |
+| `etb_ph:mango` | 9176 Mangos, raw | exact |
+| `etb_ph:nectarines` | 9191 Nectarines, raw | exact |
+| `etb_ph:olives_black` | 9193 Olives, ripe, canned (small-extra large) | close |
+| `etb_ph:olives_green_fermented` | 9195 Olives, pickled, canned or bottled, green | exact |
+| `etb_ph:oranges` | 9200 Oranges, raw, all commercial varieties | exact |
+| `etb_ph:peaches` | 9236 Peaches, yellow, raw | exact |
+| `etb_ph:pears` | 9252 Pears, raw | exact |
+| `etb_ph:plums` | 9279 Plums, raw | exact |
+| `etb_ph:raspberries` | 9302 Raspberries, raw | exact |
+| `etb_ph:rhubarb` | 9307 Rhubarb, raw | exact |
+| `etb_ph:strawberries` | 9316 Strawberries, raw | exact |
+| `etb_ph:watermelon` | 9326 Watermelon, raw | exact |
+| `etb_ph:artichokes` | 11007 Artichokes, (globe or french), raw | exact |
+| `etb_ph:asparagus` | 11011 Asparagus, raw | exact |
+| `etb_ph:beets` | 11080 Beets, raw | exact |
+| `etb_ph:beets_canned` | 11082 Beets, canned, regular pack, solids and liquids | close |
+| `etb_ph:broccoli_cooked` | 11091 Broccoli, cooked, boiled, drained, without salt | exact |
+| `etb_ph:cabbage` | 11109 Cabbage, raw | exact |
+| `etb_ph:carrots` | 11124 Carrots, raw | exact |
+| `etb_ph:celery` | 11143 Celery, raw | exact |
+| `etb_ph:corn` | 11167 Corn, sweet, yellow, raw | close |
+| `etb_ph:leeks` | 11246 Leeks, (bulb and lower leaf-portion), raw | exact |
+| `etb_ph:peas` | 11304 Peas, green, raw | close |
+| `etb_ph:potatoes` | 11352 Potatoes, flesh and skin, raw | exact |
+| `etb_ph:pumpkin` | 11422 Pumpkin, raw | exact |
+| `etb_ph:sauerkraut` | 11439 Sauerkraut, canned, solids and liquids | exact |
+| `etb_ph:spinach` | 11457 Spinach, raw | exact |
+| `etb_ph:sweet_potatoes` | 11507 Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_ph:tomatoes` | 11529 Tomatoes, red, ripe, raw, year round average | exact |
+| `etb_ph:tomatoes_puree` | 11547 Tomato products, canned, puree, without salt added | close |
+| `etb_ph:turnips` | 11564 Turnips, raw | exact |
+| `etb_ph:yams_cooked` | 11602 Yam, cooked, boiled, drained, or baked, without salt | exact |
+| `etb_ph:tomatoes_juice` | 11886 Tomato juice, canned, without salt added | close |
+| `etb_ph:pimento` | 11943 Pimento, canned | exact |
+| `etb_ph:cactus` | 11963 Nopales, raw | close |
+| `etb_ph:coconut` | 12104 Nuts, coconut meat, raw | exact |
+| `etb_ph:coconut_milk` | 12117 Nuts, coconut milk, raw (liquid expressed from grated meat and water) | exact |
+| `etb_ph:water_drinking` | 14411 Beverages, water, tap, drinking | exact |
+| `etb_ph:carp` | 15008 Fish, carp, raw | exact |
+| `etb_ph:herring` | 15039 Fish, herring, Atlantic, raw | broad |
+| `etb_ph:abalone` | 15155 Mollusks, abalone, mixed species, raw | exact |
+| `etb_ph:cuttlefish` | 15163 Mollusks, cuttlefish, mixed species, raw | exact |
+| `etb_ph:oysters` | 15167 Mollusks, oyster, eastern, wild, raw | close |
+| `etb_ph:calamari_squid` | 15175 Mollusks, squid, mixed species, raw | exact |
+| `etb_ph:shrimp` | 15270 Crustaceans, shrimp, raw | exact |
+| `etb_ph:peanut_butter` | 16398 Peanut butter, smooth style, without salt | close |
+| `etb_ph:molasses` | 19304 Molasses | exact |
+| `etb_ph:maple_syrup` | 19353 Syrups, maple | exact |
+| `etb_ph:hominy_lye` | 20030 Hominy, canned, white | close |
+| `etb_ph:flour_wheat` | 20081 Wheat flour, white, all-purpose, enriched, bleached | exact |
+| `etb_ph:buttermilk` | 1230 Milk, buttermilk, fluid, whole | close |
+| `etb_ph:ketchup` | 11935 Catsup | exact |
+| `etb_ph:pickles_dill` | 11937 Pickles, cucumber, dill or kosher dill | exact |
+| `etb_ph:pickles_sour` | 11941 Pickles, cucumber, sour | exact |
+| `etb_ph:eel` | 15025 Fish, eel, mixed species, raw | exact |
+| `etb_ph:soy_sauce` | 16123 Soy sauce made from soy and wheat (shoyu) | close |
+| `etb_ph:bread_white` | 18069 Bread, white, commercially prepared | exact |
 
 #### `ETB_WATER`: water content
 
 | ETB material | USDA food | Mapping |
 |---|---|---|
-| `ETB_WATER:apple` | 9003 Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | exact |
-| `ETB_WATER:apricot` | 9021 Apricots, raw | exact |
-| `ETB_WATER:banana` | 9040 Bananas, raw | exact |
-| `ETB_WATER:blueberries` | 9050 Blueberries, raw | exact |
-| `ETB_WATER:cranberries` | 9078 Cranberries, raw | exact |
-| `ETB_WATER:grapefruit` | 9111 Grapefruit, raw, pink and red and white, all areas | exact |
-| `ETB_WATER:grapes` | 9132 Grapes, red or green (European type, such as Thompson seedless), raw | close |
-| `ETB_WATER:cantaloupe` | 9181 Melons, cantaloupe, raw | exact |
-| `ETB_WATER:orange` | 9200 Oranges, raw, all commercial varieties | exact |
-| `ETB_WATER:peach` | 9236 Peaches, yellow, raw | exact |
-| `ETB_WATER:pear` | 9252 Pears, raw | exact |
-| `ETB_WATER:pineapple` | 9266 Pineapple, raw, all varieties | exact |
-| `ETB_WATER:plum` | 9279 Plums, raw | exact |
-| `ETB_WATER:raspberries` | 9302 Raspberries, raw | exact |
-| `ETB_WATER:strawberries` | 9316 Strawberries, raw | exact |
-| `ETB_WATER:watermelon` | 9326 Watermelon, raw | exact |
-| `ETB_WATER:broccoli` | 11090 Broccoli, raw | exact |
-| `ETB_WATER:cabbage_green` | 11109 Cabbage, raw | exact |
-| `ETB_WATER:cabbage_red` | 11112 Cabbage, red, raw | exact |
-| `ETB_WATER:carrots` | 11124 Carrots, raw | exact |
-| `ETB_WATER:cauliflower` | 11135 Cauliflower, raw | exact |
-| `ETB_WATER:celery` | 11143 Celery, raw | exact |
-| `ETB_WATER:cucumber` | 11205 Cucumber, with peel, raw | exact |
-| `ETB_WATER:eggplant` | 11209 Eggplant, raw | exact |
-| `ETB_WATER:lettuce_iceberg` | 11252 Lettuce, iceberg (includes crisphead types), raw | exact |
-| `ETB_WATER:peas_green` | 11304 Peas, green, raw | exact |
-| `ETB_WATER:peppers_sweet` | 11333 Peppers, sweet, green, raw | broad |
-| `ETB_WATER:potato_white` | 11354 Potatoes, white, flesh and skin, raw | exact |
-| `ETB_WATER:radish` | 11429 Radishes, raw | exact |
-| `ETB_WATER:spinach` | 11457 Spinach, raw | exact |
-| `ETB_WATER:zucchini` | 11477 Squash, summer, zucchini, includes skin, raw | exact |
-| `ETB_WATER:tomato_green` | 11527 Tomatoes, green, raw | exact |
-| `ETB_WATER:tomato_red` | 11529 Tomatoes, red, ripe, raw, year round average | exact |
+| `etb_water:apple` | 9003 Apples, raw, with skin (Includes foods for USDA's Food Distribution Program) | exact |
+| `etb_water:apricot` | 9021 Apricots, raw | exact |
+| `etb_water:banana` | 9040 Bananas, raw | exact |
+| `etb_water:blueberries` | 9050 Blueberries, raw | exact |
+| `etb_water:cranberries` | 9078 Cranberries, raw | exact |
+| `etb_water:grapefruit` | 9111 Grapefruit, raw, pink and red and white, all areas | exact |
+| `etb_water:grapes` | 9132 Grapes, red or green (European type, such as Thompson seedless), raw | close |
+| `etb_water:cantaloupe` | 9181 Melons, cantaloupe, raw | exact |
+| `etb_water:orange` | 9200 Oranges, raw, all commercial varieties | exact |
+| `etb_water:peach` | 9236 Peaches, yellow, raw | exact |
+| `etb_water:pear` | 9252 Pears, raw | exact |
+| `etb_water:pineapple` | 9266 Pineapple, raw, all varieties | exact |
+| `etb_water:plum` | 9279 Plums, raw | exact |
+| `etb_water:raspberries` | 9302 Raspberries, raw | exact |
+| `etb_water:strawberries` | 9316 Strawberries, raw | exact |
+| `etb_water:watermelon` | 9326 Watermelon, raw | exact |
+| `etb_water:broccoli` | 11090 Broccoli, raw | exact |
+| `etb_water:cabbage_green` | 11109 Cabbage, raw | exact |
+| `etb_water:cabbage_red` | 11112 Cabbage, red, raw | exact |
+| `etb_water:carrots` | 11124 Carrots, raw | exact |
+| `etb_water:cauliflower` | 11135 Cauliflower, raw | exact |
+| `etb_water:celery` | 11143 Celery, raw | exact |
+| `etb_water:cucumber` | 11205 Cucumber, with peel, raw | exact |
+| `etb_water:eggplant` | 11209 Eggplant, raw | exact |
+| `etb_water:lettuce_iceberg` | 11252 Lettuce, iceberg (includes crisphead types), raw | exact |
+| `etb_water:peas_green` | 11304 Peas, green, raw | exact |
+| `etb_water:peppers_sweet` | 11333 Peppers, sweet, green, raw | broad |
+| `etb_water:potato_white` | 11354 Potatoes, white, flesh and skin, raw | exact |
+| `etb_water:radish` | 11429 Radishes, raw | exact |
+| `etb_water:spinach` | 11457 Spinach, raw | exact |
+| `etb_water:zucchini` | 11477 Squash, summer, zucchini, includes skin, raw | exact |
+| `etb_water:tomato_green` | 11527 Tomatoes, green, raw | exact |
+| `etb_water:tomato_red` | 11529 Tomatoes, red, ripe, raw, year round average | exact |
 
 ETB materials with no USDA food of the same kind and state are left unmapped; each list's
 comment in `source_usda_fdc.py` names them and says why.  For bulk density: beans,
@@ -1010,29 +1013,21 @@ starch and the materials that are not food (coal, cork, earth, wood and others).
 | `AGROVOC` | `http://aims.fao.org/aos/agrovoc/` |
 | `CDNO` | `http://purl.obolibrary.org/obo/CDNO_` |
 | `CHEBI` | `http://purl.obolibrary.org/obo/CHEBI_` |
-| `ETB_BD` | `https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#` |
-| `ETB_DENSITY` | `https://www.engineeringtoolbox.com/density-materials-d_1652.html#` |
-| `ETB_PH` | `https://www.engineeringtoolbox.com/food-ph-d_403.html#` |
-| `ETB_SHC_Isobaric_Food` | `https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#` |
-| `ETB_SHC_Isobaric_Liquid` | `https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html#` |
-| `ETB_SHC_Isobaric_Solid` | `https://www.engineeringtoolbox.com/specific-heat-solids-d_154.html#` |
-| `ETB_SHC_Isobaric_Water` | `https://www.engineeringtoolbox.com/specific-heat-capacity-water-d_660.html#` |
-| `ETB_STORAGE` | `https://www.engineeringtoolbox.com/fruits-vegetables-storage-conditions-d_710.html#` |
-| `ETB_WATER` | `https://www.engineeringtoolbox.com/water-content-d_131.html#` |
+| ETB prefixes (`etb_bd`, `etb_ph`, `etb_shc_isobaric_food`, `etb_water`, ...) | see [ETB source](etb.md#prefixes) |
 | `FOODON` | `http://purl.obolibrary.org/obo/FOODON_` |
 | `NCIT` | `http://purl.obolibrary.org/obo/NCIT_` |
-| `USDA_FDC_Nutrient` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/` |
-| `USDA_Food_Category` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/` |
-| `USDA_Multi_Component_Food` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Multi_Component_Food/` |
-| `USDA_Single_Taxon_Food` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Single_Taxon_Food/` |
-| `USDA_SR_Nutrient` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` |
+| `usda_fdc_nutrient` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/` |
+| `usda_food_category` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/` |
+| `usda_multi_component_food` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Multi_Component_Food/` |
+| `usda_single_taxon_food` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Single_Taxon_Food/` |
+| `usda_sr_nutrient` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` |
 | `ENVO` | `http://purl.obolibrary.org/obo/ENVO_` |
 
-`FOODON`, `USDA_Food_Category` and the four ETB prefixes are added when
-`USDA_Single_Taxon_Food` or `USDA_Multi_Component_Food` is built, and `AGROVOC`, `NCIT`
-and `FOODON` when `Reference_Variable` is.  USDA publishes no IRIs for FDC nutrient
-ids, SR numbers or food category codes, so `USDA_FDC_Nutrient`, `USDA_SR_Nutrient` and
-`USDA_Food_Category` expand under term-harvester namespaces by default; `prefix_dict` in
+`FOODON`, `usda_food_category` and the four ETB prefixes (`etb_bd`, `etb_shc_isobaric_food`,
+`etb_ph`, `etb_water`) are added when `USDA_Single_Taxon_Food` or `USDA_Multi_Component_Food`
+is built, and `AGROVOC`, `NCIT` and `FOODON` when `Reference_Variable` is.  USDA publishes no IRIs for FDC nutrient
+ids, SR numbers or food category codes, so `usda_fdc_nutrient`, `usda_sr_nutrient` and
+`usda_food_category` expand under term-harvester namespaces by default; `prefix_dict` in
 the config entry overrides them.
 
 ### Mappings
@@ -1085,22 +1080,22 @@ configuration, not one compound, so it is broader than the chemical mapped:
 
 | `CDNO_Nutrient` value | `broad_mappings` | FDC name |
 |---|---|---|
-| `CHEBI_131693` 7,10,13,16-docosatetraenoic acid | `usda_fdc_nutrient:1411` | PUFA 22:4 |
-| `CHEBI_32425` (11Z)-icos-11-enoic acid | `usda_fdc_nutrient:2012` | MUFA 20:1 c |
-| `CHEBI_44247` (15Z)-tetracosenoic acid | `usda_fdc_nutrient:1312` | MUFA 24:1 c |
-| `CHEBI_32389` all-cis-octadeca-6,9,12,15-tetraenoic acid | `usda_fdc_nutrient:1276` | PUFA 18:4 |
-| `CHEBI_36005` docosahexaenoic acid | `usda_fdc_nutrient:1272` | PUFA 22:6 n-3 (DHA) |
-| `CHEBI_61204` docosapentaenoic acid | `usda_fdc_nutrient:1280` | PUFA 22:5 n-3 (DPA) |
-| `CHEBI_27997` elaidic acid | `usda_fdc_nutrient:1304` | TFA 18:1 t |
-| `CHEBI_72850` icosadienoic acid | `usda_fdc_nutrient:1313` | PUFA 20:2 n-6 c,c |
-| `CHEBI_36006` icosapentaenoic acid | `usda_fdc_nutrient:1278` | PUFA 20:5 n-3 (EPA) |
-| `CHEBI_25048` linolenic acid | `usda_fdc_nutrient:1270` | PUFA 18:3 |
-| `CHEBI_27781` myristoleic acid | `usda_fdc_nutrient:2009` | MUFA 14:1 c |
-| `CHEBI_16196` oleic acid | `usda_fdc_nutrient:1315` | MUFA 18:1 c |
-| `CHEBI_59265` palmitelaidic acid | `usda_fdc_nutrient:1303` | TFA 16:1 t |
-| `CHEBI_28716` palmitoleic acid | `usda_fdc_nutrient:1314` | MUFA 16:1 c |
-| `CHEBI_36023` vaccenic acid | `usda_fdc_nutrient:1412` | MUFA 18:1-11 t (18:1t n-7) |
-| `CHEBI_36023` vaccenic acid | `usda_fdc_nutrient:1413` | MUFA 18:1-11 c (18:1c n-7) |
+| `"CHEBI:131693"` 7,10,13,16-docosatetraenoic acid | `usda_fdc_nutrient:1411` | PUFA 22:4 |
+| `"CHEBI:32425"` (11Z)-icos-11-enoic acid | `usda_fdc_nutrient:2012` | MUFA 20:1 c |
+| `"CHEBI:44247"` (15Z)-tetracosenoic acid | `usda_fdc_nutrient:1312` | MUFA 24:1 c |
+| `"CHEBI:32389"` all-cis-octadeca-6,9,12,15-tetraenoic acid | `usda_fdc_nutrient:1276` | PUFA 18:4 |
+| `"CHEBI:36005"` docosahexaenoic acid | `usda_fdc_nutrient:1272` | PUFA 22:6 n-3 (DHA) |
+| `"CHEBI:61204"` docosapentaenoic acid | `usda_fdc_nutrient:1280` | PUFA 22:5 n-3 (DPA) |
+| `"CHEBI:27997"` elaidic acid | `usda_fdc_nutrient:1304` | TFA 18:1 t |
+| `"CHEBI:72850"` icosadienoic acid | `usda_fdc_nutrient:1313` | PUFA 20:2 n-6 c,c |
+| `"CHEBI:36006"` icosapentaenoic acid | `usda_fdc_nutrient:1278` | PUFA 20:5 n-3 (EPA) |
+| `"CHEBI:25048"` linolenic acid | `usda_fdc_nutrient:1270` | PUFA 18:3 |
+| `"CHEBI:27781"` myristoleic acid | `usda_fdc_nutrient:2009` | MUFA 14:1 c |
+| `"CHEBI:16196"` oleic acid | `usda_fdc_nutrient:1315` | MUFA 18:1 c |
+| `"CHEBI:59265"` palmitelaidic acid | `usda_fdc_nutrient:1303` | TFA 16:1 t |
+| `"CHEBI:28716"` palmitoleic acid | `usda_fdc_nutrient:1314` | MUFA 16:1 c |
+| `"CHEBI:36023"` vaccenic acid | `usda_fdc_nutrient:1412` | MUFA 18:1-11 t (18:1t n-7) |
+| `"CHEBI:36023"` vaccenic acid | `usda_fdc_nutrient:1413` | MUFA 18:1-11 c (18:1c n-7) |
 
 Note: `MUFA 18:1-11 c` (1413) is cis-vaccenic acid, while `CHEBI:36023` vaccenic acid is
 the trans isomer; a separate cis-vaccenic term may fit it better.
@@ -1109,43 +1104,43 @@ the trans isomer; a separate cis-vaccenic term may fit it better.
 
 | `CDNO_Nutrient` value | `narrow_mappings` | FDC name |
 |---|---|---|
-| `CHEBI_15354` choline | `usda_fdc_nutrient:1195` | Choline, from phosphocholine |
-| `CHEBI_15354` choline | `usda_fdc_nutrient:1196` | Choline, from phosphotidyl choline |
-| `CHEBI_15354` choline | `usda_fdc_nutrient:1197` | Choline, from glycerophosphocholine |
-| `CHEBI_15354` choline | `usda_fdc_nutrient:1199` | Choline, from sphingomyelin |
-| `CHEBI_17015` riboflavin | `usda_fdc_nutrient:1244` | Riboflavin, added |
-| `CHEBI_17015` riboflavin | `usda_fdc_nutrient:1250` | Riboflavin, intrinsic |
-| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1163` | Vitamin C, reduced ascorbic acid |
-| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1164` | Vitamin C, dehydro ascorbic acid |
-| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1241` | Vitamin C, added |
-| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1247` | Vitamin C, intrinsic |
-| `CHEBI_33234` vitamin E | `usda_fdc_nutrient:1242` | Vitamin E, added |
-| `CHEBI_33234` vitamin E | `usda_fdc_nutrient:1248` | Vitamin E, intrinsic |
+| `"CHEBI:15354"` choline | `usda_fdc_nutrient:1195` | Choline, from phosphocholine |
+| `"CHEBI:15354"` choline | `usda_fdc_nutrient:1196` | Choline, from phosphotidyl choline |
+| `"CHEBI:15354"` choline | `usda_fdc_nutrient:1197` | Choline, from glycerophosphocholine |
+| `"CHEBI:15354"` choline | `usda_fdc_nutrient:1199` | Choline, from sphingomyelin |
+| `"CHEBI:17015"` riboflavin | `usda_fdc_nutrient:1244` | Riboflavin, added |
+| `"CHEBI:17015"` riboflavin | `usda_fdc_nutrient:1250` | Riboflavin, intrinsic |
+| `"CHEBI:176783"` vitamin C | `usda_fdc_nutrient:1163` | Vitamin C, reduced ascorbic acid |
+| `"CHEBI:176783"` vitamin C | `usda_fdc_nutrient:1164` | Vitamin C, dehydro ascorbic acid |
+| `"CHEBI:176783"` vitamin C | `usda_fdc_nutrient:1241` | Vitamin C, added |
+| `"CHEBI:176783"` vitamin C | `usda_fdc_nutrient:1247` | Vitamin C, intrinsic |
+| `"CHEBI:33234"` vitamin E | `usda_fdc_nutrient:1242` | Vitamin E, added |
+| `"CHEBI:33234"` vitamin E | `usda_fdc_nutrient:1248` | Vitamin E, intrinsic |
 
 **Chemicals with more than one FDC nutrient in `exact_mappings`**, mostly because CDNO
 cross-references several FDC rows that measure the same compound by another method or unit:
 
 | `CDNO_Nutrient` value | FDC nutrients |
 |---|---|
-| `CHEBI_16646` carbohydrate | 1005 Carbohydrate, by difference; 1050 Carbohydrate, by summation; 1072 Carbohydrate, other |
-| `CDNO_0000005` dietary fibre | 1079 Fiber, total dietary; 2033 Total dietary fiber (AOAC 2011.25) |
-| `CDNO_0000008` insoluble dietary fibre | 1084 Fiber, insoluble; 2034 Insoluble dietary fiber (IDF) |
-| `CHEBI_50699` oligosaccharide | 1069 Oligosaccharides; 2064 Oligosaccharides |
-| `CDNO_0000006` soluble dietary fibre | 1082 Fiber, soluble; 2035 Soluble dietary fiber (SDFP+SDFS); 2036 Soluble dietary fiber (SDFP); 2037 Soluble dietary fiber (SDFS) |
-| `CHEBI_18059` lipid | 1004 Total lipid (fat); 1085 Total fat (NLEA) |
-| `CHEBI_15354` choline | 1180 Choline, total; 1194 Choline, free |
-| `CHEBI_12777` vitamin A | 1104 Vitamin A, IU; 1106 Vitamin A, RAE; 1156 Vitamin A, RE; 2067 Vitamin A |
-| `CHEBI_176842` vitamin B9 | 1177 Folate, total; 1187 Folate, food |
-| `CHEBI_27300` vitamin D | 1110 Vitamin D (D2 + D3), International Units; 1114 Vitamin D (D2 + D3) |
-| `CHEBI_33234` vitamin E | 1124 Vitamin E (label entry primarily); 1158 Vitamin E; 2068 Vitamin E |
-| `CHEBI_23053` catechin | 1363 Catechins, total; 1364 Catechin |
+| `"CHEBI:16646"` carbohydrate | 1005 Carbohydrate, by difference; 1050 Carbohydrate, by summation; 1072 Carbohydrate, other |
+| `"CDNO:0000005"` dietary fibre | 1079 Fiber, total dietary; 2033 Total dietary fiber (AOAC 2011.25) |
+| `"CDNO:0000008"` insoluble dietary fibre | 1084 Fiber, insoluble; 2034 Insoluble dietary fiber (IDF) |
+| `"CHEBI:50699"` oligosaccharide | 1069 Oligosaccharides; 2064 Oligosaccharides |
+| `"CDNO:0000006"` soluble dietary fibre | 1082 Fiber, soluble; 2035 Soluble dietary fiber (SDFP+SDFS); 2036 Soluble dietary fiber (SDFP); 2037 Soluble dietary fiber (SDFS) |
+| `"CHEBI:18059"` lipid | 1004 Total lipid (fat); 1085 Total fat (NLEA) |
+| `"CHEBI:15354"` choline | 1180 Choline, total; 1194 Choline, free |
+| `"CHEBI:12777"` vitamin A | 1104 Vitamin A, IU; 1106 Vitamin A, RAE; 1156 Vitamin A, RE; 2067 Vitamin A |
+| `"CHEBI:176842"` vitamin B9 | 1177 Folate, total; 1187 Folate, food |
+| `"CHEBI:27300"` vitamin D | 1110 Vitamin D (D2 + D3), International Units; 1114 Vitamin D (D2 + D3) |
+| `"CHEBI:33234"` vitamin E | 1124 Vitamin E (label entry primarily); 1158 Vitamin E; 2068 Vitamin E |
+| `"CHEBI:23053"` catechin | 1363 Catechins, total; 1364 Catechin |
 
 **Repairs to CDNO cross-references** — two of CDNO's own `USDA_fdc_id` cross-references
 are wrong; `_CDNO_XREF_REPAIRS` in `source_usda_fdc.py` blocks them before any matching:
 
 | FDC nutrient | Blocked CDNO xref | Reason | Result |
 |---|---|---|---|
-| 1048 Ursolic acid | `CDNO:0200438` concentration of tartaric acid | a different compound | label match to `CHEBI_9908` ursolic acid |
+| 1048 Ursolic acid | `CDNO:0200438` concentration of tartaric acid | a different compound | label match to `"CHEBI:9908"` ursolic acid |
 | 1216 Cystine | `CDNO:0200051` concentration of cysteine | the disulfide dimer of cysteine, not cysteine | no CDNO match |
 
 #### USDA food and FoodOn

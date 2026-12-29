@@ -693,6 +693,7 @@ sources:
       CHEBI: http://purl.obolibrary.org/obo/CHEBI_
       FOODON: http://purl.obolibrary.org/obo/FOODON_
       NCIT: http://purl.obolibrary.org/obo/NCIT_
+      ref_var: https://github.com/ClimateSmartAgCollab/term-harvester/Reference_Variable/
       usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
       usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
       usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
