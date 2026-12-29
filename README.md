@@ -44,7 +44,7 @@ Briefly, we recognize that:
  - We use LinkML as the format for storing the variables.
  - From this locally stored shared format, we can then use the configuration file to retrieve or omit certain branches of vocabulary, also taking into account term status (e.g. skip deprecated terms).
 
-The term_harvester.py script fetches vocabulary sources, processes them into LinkML enum YAML files, and assembles them into a `schema.yaml` suitable for use with DataHarmonizer.
+The term_harvester.py script fetches vocabulary sources, processes them into LinkML enum YAML files, and assembles them into a `schema.yaml` suitable for use with local software or 3rd party tools such as [DataHarmonizer](https://github.com/cidgoh/DataHarmonizer/).
 
 Term Harvester processes authoritative vocabulary sources into a single merged, normalized file in 3 stages:
 
