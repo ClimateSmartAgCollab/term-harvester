@@ -346,17 +346,78 @@ def name_candidates(place):
     return out
 
 
+# Wikidata items of Canada's provinces and territories.
+CA_PROVINCE_QIDS = {
+    "Q2003": "NL", "Q1978": "PE", "Q1952": "NS", "Q1965": "NB", "Q176": "QC",
+    "Q1904": "ON", "Q1948": "MB", "Q1989": "SK", "Q1951": "AB", "Q1973": "BC",
+    "Q2009": "YT", "Q2007": "NT", "Q2023": "NU",
+}
+
+
+def _bare_qid(k):
+    k = str(k)
+    return k.split(":", 1)[1] if k.startswith("wd:") else k
+
+
 class PlaceIndex:
     """Values of the GeoWiki enums named in uses:, by normalized title within
-    their province (the region value they lie under by is_a)."""
+    their province.  A value's province comes from, in order: its
+    STATCAN_SGC exact mapping (the code's first two digits), its is_a chain
+    (followed through every sources/GeoWiki_*.yaml, since an ADM3 or
+    settlement file may leave its provinces to the ADM1/ADM2 files it
+    inherits), or a province named in its description ("town in Ontario,
+    Canada")."""
 
-    def __init__(self, region_titles):
+    def __init__(self, region_titles, country="CA"):
         self.region_by_title = {norm_name(t): k for k, t in region_titles.items()}
         self.names = collections.defaultdict(lambda: collections.defaultdict(dict))
         self.city_names = collections.defaultdict(lambda: collections.defaultdict(dict))
         self.values = {}
         self.region_qids = {}
+        self.sgc_links = {}      # STATCAN_SGC:<code> -> wd:Q...
         self.loaded = []
+        self.country = country
+        self._parents = None
+        if country == "CA":
+            for q, abbr in CA_PROVINCE_QIDS.items():
+                self.region_qids[_ca_region(abbr)] = f"wd:{q}"
+
+    def _all_parents(self, folder):
+        """{qid: (is_a, title)} of every value in sources/GeoWiki_*.yaml."""
+        if self._parents is None:
+            self._parents = {}
+            for fn in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+                if fn.startswith("GeoWiki_") and fn.endswith(".yaml"):
+                    try:
+                        with open(os.path.join(folder, fn), encoding="utf-8") as f:
+                            doc = yaml.safe_load(f) or {}
+                    except (OSError, yaml.YAMLError):
+                        continue
+                    for enum in (doc.get("enums") or {}).values():
+                        for k, pv in ((enum or {}).get("permissible_values") or {}).items():
+                            pv = pv or {}
+                            self._parents.setdefault(_bare_qid(k), (
+                                _bare_qid(pv["is_a"]) if pv.get("is_a") else None,
+                                pv.get("title") or ""))
+        return self._parents
+
+    def _region_of_qid(self, qid, parents):
+        """A region key if qid is a province or territory: its Wikidata item,
+        or a value titled like one whose parent is a header or nothing."""
+        if self.country == "CA" and qid in CA_PROVINCE_QIDS:
+            return _ca_region(CA_PROVINCE_QIDS[qid])
+        is_a, title = parents.get(qid, (None, ""))
+        r = self.region_by_title.get(norm_name(title))
+        if r and (not is_a or not parents.get(is_a, (None, ""))[0]):
+            return r
+        return None
+
+    def _region_from_description(self, desc):
+        d = norm_name(desc or "")
+        for t, r in self.region_by_title.items():
+            if t and re.search(rf"\bin {re.escape(t)}\b", d):
+                return r
+        return None
 
     def load(self, path):
         with open(path, encoding="utf-8") as f:
@@ -369,41 +430,44 @@ class PlaceIndex:
             for enum in ((loc or {}).get("enums") or {}).values():
                 for k, pv in ((enum or {}).get("permissible_values") or {}).items():
                     if (pv or {}).get("title"):
-                        locale_titles[k].append(pv["title"])
-        # Region values: titled like a region and at the top, or under a
-        # header value that has no is_a itself (Province, Territory).
-        region_qid = {}
+                        locale_titles[_bare_qid(k)].append(pv["title"])
+        parents = dict(self._all_parents(os.path.dirname(path) or "."))
         for k, pv in pvs.items():
             pv = pv or {}
-            r = self.region_by_title.get(norm_name(pv.get("title", "")))
-            parent = pvs.get(pv.get("is_a")) if pv.get("is_a") else None
-            if r and (not pv.get("is_a") or (parent is not None and not (parent or {}).get("is_a"))):
-                region_qid[k] = r
-                q = str(k)
-                self.region_qids.setdefault(r, q if ":" in q else f"wd:{q}")
+            parents[_bare_qid(k)] = (_bare_qid(pv["is_a"]) if pv.get("is_a") else None,
+                                     pv.get("title") or "")
         n = 0
         for k, pv in pvs.items():
             pv = pv or {}
-            if k in region_qid or not pv.get("title"):
+            qid = _bare_qid(k)
+            if not pv.get("title") or self._region_of_qid(qid, parents):
+                if self._region_of_qid(qid, parents):
+                    self.region_qids.setdefault(self._region_of_qid(qid, parents), f"wd:{qid}")
                 continue
-            region, seen, p = None, set(), pv.get("is_a")
-            while p and p not in seen:
-                if p in region_qid:
-                    region = region_qid[p]
-                    break
+            region = None
+            sgc = [m.split(":", 1)[1] for m in pv.get("exact_mappings") or []
+                   if str(m).startswith("STATCAN_SGC:")]
+            if sgc and sgc[0][:2] in CA_PROVINCES and self.country == "CA":
+                region = _ca_region(CA_PROVINCES[sgc[0][:2]][0])
+            seen, p = set(), parents.get(qid, (None, ""))[0]
+            while not region and p and p not in seen:
+                region = self._region_of_qid(p, parents)
                 seen.add(p)
-                p = (pvs.get(p) or {}).get("is_a")
+                p = parents.get(p, (None, ""))[0]
+            if not region:
+                region = self._region_from_description(pv.get("description"))
             if not region:
                 continue
-            qid = str(k)
-            curie = qid if ":" in qid else f"wd:{qid}"
+            curie = str(k) if ":" in str(k) else f"wd:{k}"
+            for code in sgc:
+                self.sgc_links.setdefault(f"STATCAN_SGC:{code}", curie)
             # A settlement value carries its settlement type as a mixin;
             # administrative units (regional county municipalities and
             # the like) in the same file carry none.
             typed = bool(pv.get("mixins")) and pv.get("status") not in ("historical", "obsolete")
             self.values[curie] = {"title": pv["title"], "description": pv.get("description"),
                                   "region": region, "typed": typed}
-            names = [pv["title"]] + list(pv.get("aliases") or []) + locale_titles.get(k, [])
+            names = [pv["title"]] + list(pv.get("aliases") or []) + locale_titles.get(qid, [])
             # Wikidata titles that carry a qualifier ("Lancaster (St.
             # Catharines)", "Mount Hebron, New Brunswick") also answer to the
             # bare name.
@@ -417,6 +481,11 @@ class PlaceIndex:
                     self.city_names[region][short][curie] = True
             n += 1
         self.loaded.append((os.path.basename(path), n))
+        if not n and pvs:
+            print(f"  Warning: {os.path.basename(path)}: none of its {len(pvs)} values "
+                  f"could be placed in a province (no STATCAN_SGC mapping, no is_a "
+                  f"chain to a province in sources/GeoWiki_*.yaml, no province in "
+                  f"the description)", file=sys.stderr)
         return n
 
     def match(self, place, region):
@@ -551,6 +620,15 @@ class Places:
                 first = (st, cur, cands)
         return first or ("no index", None, [])
 
+    def exact(self, chosen):
+        """Wikidata items whose STATCAN_SGC exact mapping is this place."""
+        out = []
+        for idx in self.indexes:
+            q = getattr(idx, "sgc_links", {}).get(chosen)
+            if q and q not in out:
+                out.append(q)
+        return out
+
     def also(self, place, region, chosen):
         out = []
         for idx in self.indexes:
@@ -595,11 +673,19 @@ class Builder:
                 pv["description"] = info["description"]
             pv["annotations"] = {"level": "place"}
             self.pvs[cur] = pv
-        if rep[0] != "override" and hasattr(self.places, "also"):
-            for other in self.places.also(place, region, cur):
-                cm = self.pvs[cur].setdefault("close_mappings", [])
-                if other not in cm:
-                    cm.append(other)
+        if hasattr(self.places, "also"):
+            exact = self.places.exact(cur)
+            for q in exact:
+                em = self.pvs[cur].setdefault("exact_mappings", [])
+                if q not in em:
+                    em.append(q)
+            if rep[0] != "override":
+                for other in self.places.also(place, region, cur):
+                    if other in exact:
+                        continue
+                    cm = self.pvs[cur].setdefault("close_mappings", [])
+                    if other not in cm:
+                        cm.append(other)
         return cur
 
 
@@ -814,7 +900,7 @@ def _places(country, source, config_file, region_titles):
             else:
                 if not os.path.exists(f"sources/{k}.yaml"):
                     raise FileNotFoundError(f"sources/{k}.yaml")
-                idx = PlaceIndex(region_titles)
+                idx = PlaceIndex(region_titles, country)
                 idx.load(f"sources/{k}.yaml")
         except (OSError, ValueError) as e:
             print(f"  Warning: uses: {k}, but {e} is missing or unreadable; run "

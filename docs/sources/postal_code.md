@@ -85,7 +85,14 @@ each built first:
   about 27,000 names).  Read from `sources/STATCAN_SGC.zip`, so the SGC
   source's variants don't matter.
 - **`GeoWiki_Settlement_CA`** (or `GeoWiki_ADM3_CA`, `GeoWiki_ADM3ADM4_CA`):
-  Wikidata settlements by title, French title and alias.  When several
+  Wikidata settlements by title, French title and alias.  A value's
+  province comes from its `STATCAN_SGC:` exact mapping (the code's first two
+  digits), else its `is_a` chain, followed through every
+  `sources/GeoWiki_*.yaml` (an ADM3 file leaves its provinces to the ADM1 and
+  ADM2 files it inherits) up to a province's Wikidata item, else a province
+  named in its description.  Where a GeoWiki value's `STATCAN_SGC:` exact
+  mapping names a census subdivision used as a place, its Wikidata item goes
+  on that place as an `exact_mappings` entry, with no name matching.  When several
   values share a name, settlements (values with a settlement-type mixin, not
   historical) win over administrative units of the same name, and
   `Quebec City` also answers to `Quebec`.
@@ -109,8 +116,9 @@ more than one value stays unmatched (`ambiguous`; New Brunswick has two
 
 The first source that matches gives the place value, keyed by its CURIE
 (`STATCAN_SGC:3506008` titled `Ottawa (ON, CSD)` as STATCAN_SGC shows it,
-or `wd:Q1930`), `meaning` the same CURIE, `is_a` its province.  A match in
-a later source becomes `close_mappings` (the Ottawa CSD gets `wd:Q1930`).
+or `wd:Q1930`), `meaning` the same CURIE, `is_a` its province.  A name match in
+a later source becomes `close_mappings` (the Ottawa CSD gets `wd:Q1930`),
+unless it is already an exact mapping.
 `STATCAN_SGC:` uses the same prefix URI as the GeoWiki sources.
 
 Measured on SGC 2021 and the example `GeoWiki_Settlement_CA` (about 11,000
