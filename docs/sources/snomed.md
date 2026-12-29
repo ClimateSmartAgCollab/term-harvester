@@ -89,6 +89,20 @@ sources:
 
 ---
 
+## SNOMED CT from RF2 files
+
+A SNOMED CT reference set, such as the Nutrition Care Process Terminology
+(NCPT) reference set, spans several hierarchies and is published only in RF2
+release files.  The stand-alone [SNOMED CT (RF2 release files)](snomed_ct.md)
+source (`SNOMED_CT`) reads those files, which you download yourself under a
+SNOMED CT Affiliate Licence, and builds NCPT and branch enums from them.
+
+```bash
+python term_harvester.py -a SNOMED_CT_NCPT
+```
+
+---
+
 ## API configuration note
 
 `SNOMED` should appear in the `ols` api's `ontologies` list in `config.yaml`

@@ -372,6 +372,11 @@ from source_asfis import (
     fetch_asfis_source,
     match_asfis,
 )
+from source_snomed_ct import (
+    process_snomed_ct_source,
+    fetch_snomed_ct_source,
+    match_snomed_ct,
+)
 from source_efsa_foodex2 import (
     process_efsa_foodex2_source,
     fetch_efsa_foodex2_source,
@@ -1149,10 +1154,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's and POSTAL_CODE's are branch keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's and SNOMED_CT's are value keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1893,6 +1898,10 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_snomed(url, config_file):
             continue
+        # SNOMED_CT (RF2): before match_ontology_term, which would take
+        # SNOMED_CT:<conceptId> for a CURIE.
+        if match_snomed_ct(url, config_file):
+            continue
         try:
             with open(config_file) as _pf:
                 _pre_keys = set((yaml.safe_load(_pf) or {}).get("sources", {}).keys())
@@ -2596,6 +2605,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "POSTAL_CODE":
             if not _require_source_file(key, "zip"): continue
             process_postal_code_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "SNOMED_CT":
+            if not _require_source_file(key, "zip"): continue
+            process_snomed_ct_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "FreeText":
@@ -4951,6 +4965,12 @@ def main():
             # Canada's census FSA list into sources/{key}.zip; then rebuild YAML.
             if content_type == "POSTAL_CODE":
                 fetch_postal_code_source(key, source, config_file)
+                continue
+            # SNOMED_CT: its components' concepts (refset members such as NCPT,
+            # branches) and what the enums need of the edition, read from the
+            # RF2 zips the user downloaded through MLDS, into sources/{key}.zip.
+            if content_type == "SNOMED_CT":
+                fetch_snomed_ct_source(key, source, config_file)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":

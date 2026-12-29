@@ -156,8 +156,11 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[LOINC (HL7 clinical terminology)](docs/sources/loinc.md)** (varies by entry)  
   [`LOINC`](docs/sources/loinc.md) (listing page), [`LOINCCodeSystem`](docs/sources/loinc.md) (single code system), [`LOINCValueSet`](docs/sources/loinc.md) (~1,400 typical) — HL7 LOINC clinical observation, lab test, and measurement code systems and value sets. (URL from `terminology.hl7.org` with `.html` extension, or `.json` file with `resourceType: CodeSystem` or `resourceType: ValueSet`)
 
-- **[SNOMED CT](docs/sources/snomed.md)** (350,000+ terms, subtree on request)  
+- **[SNOMED CT (via OLS4)](docs/sources/snomed.md)** (350,000+ terms, subtree on request)  
   [`SNOMED CT`](docs/sources/snomed.md) → `OntologyAPI` — Comprehensive clinical health terminology covering diseases, procedures, findings, and anatomy. (URL matches `snomed.info/id/{conceptId}`, pre-download)
+
+- **[SNOMED CT (RF2 release files)](docs/sources/snomed_ct.md)** (NCPT: ~1,700 refset members; branches on request)  
+  [`SNOMED_CT`](docs/sources/snomed_ct.md) — Stand-alone SNOMED CT source read from RF2 release files you download through MLDS under a SNOMED CT Affiliate Licence (free in Canada through Canada Health Infoway), apart from the OLS4 one.  Components: the Nutrition Care Process Terminology (NCPT) reference set (1303957004) as `SNOMED_CT_NCPT_Intervention`, `_Diagnosis`, `_Assessment`, `_Environment` (split by SNOMED hierarchy), `_Substance` (nutrients, foods and supplements of Direct substance) and `_Focus` (Has focus, Interprets); any branch as `SNOMED_CT_<conceptId>`; and any other simple refset (e.g. pan-Canadian value sets) as `SNOMED_CT_REFSET_<refsetId>`; keyed `SNOMED:<conceptId>`, Canadian French as a locale. (`SNOMED_CT`, `SNOMED_CT_NCPT`, `SNOMED_CT:<conceptId>` or `SNOMED_CT_REFSET:<refsetId>` shorthand; RF2 zips in `sources/SNOMED_CT/`)
 
 [↑ Index](#table-of-contents)
 
