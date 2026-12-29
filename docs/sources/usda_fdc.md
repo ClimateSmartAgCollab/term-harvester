@@ -9,6 +9,9 @@ See the [Enumeration and mapping reference](#enumeration-and-mapping-reference) 
 for value counts and cross-mapping details.
 
 ```bash
+# Shorthand — equivalent to the download-page URL below
+python term_harvester.py -a USDA_FDC
+
 # Newest Foundation Foods CSV release linked from the FDC download page
 python term_harvester.py -a https://fdc.nal.usda.gov/download-datasets
 

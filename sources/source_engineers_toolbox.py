@@ -46,10 +46,11 @@ instead: ``-a path/to/page.html`` or ``-a path/to/page.mhtml``.
 
 -c writes sources/{key}.yaml with one enum per table, named for the table's key
 (ETB_PH, ...), whose permissible values are the table's materials: the key is
-the material's name in lower case with runs of other characters turned into
-"_" ("Grain, Corn - shelled" is grain_corn_shelled), the title the material's
-name as the table gives it, and the meaning its CURIE (ETB_PH:apples), under a
-prefix that expands to the page URL plus "#".  The values themselves stay in
+the material's CURIE (etb_ph:apples) — a quoted YAML key — where the prefix is
+the lower-case table key and the local part is the material name in lower case
+with runs of non-alphanumeric characters turned into "_" ("Grain, Corn - shelled"
+is etb_bd:grain_corn_shelled), and the title the material's name as the table
+gives it, under a prefix that expands to the page URL plus "#".  The values themselves stay in
 the TSVs, the data tables that other sources (USDA FDC Reference Terms) map to.
 The yaml also holds the tables' schema: a slot per TSV column, named for its
 header, each min/max column is_a a slot for the variable it measures
@@ -198,7 +199,7 @@ TABLES = {
                     ("water_after_drying_max_percent", "%")]},
 }
 
-PREFIXES = {k: t["page"] + "#" for k, t in TABLES.items()}
+PREFIXES = {k.lower(): t["page"] + "#" for k, t in TABLES.items()}
 
 _HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (term-harvester; +https://github.com/ClimateSmartAgCollab/term-harvester)",
@@ -207,8 +208,8 @@ _HTTP_HEADERS = {
 
 
 def etb_id(material, key="ETB_BD"):
-    """The CURIE of a material in table *key*: ETB_PH:apples."""
-    return f"{key}:" + local_id(material)
+    """The CURIE of a material in table *key*: etb_ph:apples."""
+    return f"{key.lower()}:" + local_id(material)
 
 
 def local_id(material):
@@ -786,7 +787,6 @@ def _table_entry(key, year=None, page_title=None):
                      f"{t['what']} of {t['subject']}. {SITE_DESCRIPTION}"))
     entry["see_also"] = SITE
     entry["slots"] = "all"
-    entry["prefix_dict"] = {key: PREFIXES[key]}
     return entry
 
 
@@ -796,7 +796,6 @@ def _main_entry():
                               description=SITE_DESCRIPTION)
     entry["tables"] = list(TABLES)
     entry["slots"] = "all"
-    entry["prefix_dict"] = dict(PREFIXES)
     return entry
 
 
@@ -886,8 +885,8 @@ MAPPING_PREFIXES = {
 
 # Columns that are not a min/max pair: (title, description).
 COLUMN_SLOTS = {
-    "id": ("ETB id", "The material's CURIE in its ETB table (ETB_PH:apples), which "
-                     "is also the meaning of its value in the table's enum."),
+    "id": ("ETB id", "The material's CURIE in its ETB table (etb_ph:apples), "
+                     "also the enum's permissible value key for this material."),
     "material": ("material", "The material's name as the ETB table gives it."),
     "chill_point_C": ("chill point", "Chill point the table gives for the produce."),
     "freezing_point_C": ("freezing point",
@@ -1043,12 +1042,14 @@ def _build_enum(key, foodon=None):
     t = TABLES[key]
     pvs = {}
     for r in rows:
-        lid = r["id"].split(":", 1)[1]
+        # Normalise to lowercase prefix in case the TSV was built before the rename.
+        raw = r["id"]
+        pfx, lid = raw.split(":", 1) if ":" in raw else (key, raw)
+        curie = f"{pfx.lower()}:{lid}"
         pv = {"title": r["material"]} if r["material"].lower() != lid else {}
-        pv["meaning"] = r["id"]
-        for slot, oid in (foodon or {}).get(r["id"], ()):
+        for slot, oid in (foodon or {}).get(curie, ()):
             pv.setdefault(slot, []).append(oid)
-        pvs[lid] = pv
+        pvs[curie] = pv
     units = ", ".join(sorted({u for _c, u in t["columns"] if u}))
     enum = {
         "name": key,
@@ -1078,7 +1079,7 @@ def process_etb_source(key, source, config_file=MENU_CONFIG, locales=None):
         print(f"  Warning: {key} has no ETB tables to build", file=sys.stderr)
         return
     slots = schema_slots(enums)
-    prefixes = {t: PREFIXES[t] for t in enums}
+    prefixes = {t.lower(): PREFIXES[t.lower()] for t in enums}
     used = {m.split(":", 1)[0] for d in slots.values()
             for k in ("exact_mappings", "broad_mappings") for m in d.get(k) or []}
     prefixes.update({p: u for p, u in MAPPING_PREFIXES.items() if p in used})

@@ -177,22 +177,430 @@ _ENUMS = ("FOODON_Reference_Food", "FOODON_FDC_Map")
 # label is given here.  The config's etb_foodon_overrides (same keys) adds to
 # or replaces these.
 _ETB_FOODON_OVERRIDES = [
-    {"subject_id": "ETB_BD:coffee_ground", "object_id": "FOODON:00005828",
+    {"subject_id": "etb_bd:coffee_ground", "object_id": "FOODON:00005828",
      "object_label": "ground coffee",
      "comment": "Damion, 2026-12-15: draft FoodOn term, not yet in foodon-edit.ofn"},
-    {"subject_id": "ETB_DENSITY:coffee_ground", "object_id": "FOODON:00005828",
+    {"subject_id": "etb_density:coffee_ground", "object_id": "FOODON:00005828",
      "object_label": "ground coffee",
      "comment": "Damion, 2026-12-15: draft FoodOn term, not yet in foodon-edit.ofn"},
-    {"subject_id": "ETB_BD:brewers_grain_spent_dry", "object_id": "FOODON:03305501",
+    {"subject_id": "etb_bd:brewers_grain_spent_dry", "object_id": "FOODON:03305501",
      "object_label": "spent brewers grain (dry)",
      "comment": "Damion, 2026-12-15: existing term, renamed (label here is his wording)"},
-    {"subject_id": "ETB_BD:brewers_grain_spent_wet", "object_id": "FOODON:00005829",
+    {"subject_id": "etb_bd:brewers_grain_spent_wet", "object_id": "FOODON:00005829",
      "object_label": "spent brewers grain (wet)",
      "comment": "Damion, 2026-12-15: draft FoodOn term, not yet in foodon-edit.ofn"},
-    {"subject_id": "ETB_DENSITY:brewers_grain", "object_id": "FOODON:00005829",
+    {"subject_id": "etb_density:brewers_grain", "object_id": "FOODON:00005829",
      "object_label": "spent brewers grain (wet)",
      "comment": "Damion, 2026-12-16: plain Brewers grain density row maps to the wet draft term"},
 ]
+
+# ---------------------------------------------------------------------------
+# ETB↔USDA food mapping tables and helpers
+# ---------------------------------------------------------------------------
+# Hand-checked matches of ETB bulk density materials to USDA foods: (ETB
+# material, NDB number, mapping slot on the USDA food).  exact_mappings where the ETB
+# material and the USDA food are the same food in the same state; any other
+# slot reads from the USDA food's side (broad_mappings: the ETB material is
+# broader).  Single taxon foods go in USDA_Single_Taxon_Food, multi-component
+# foods (single taxon 0 in the sheet) in USDA_Multi_Component_Food.  A config
+# entry's etb_mappings list (the same three fields, and a fourth, the table's
+# prefix, for a table other than ETB_BD) adds to or replaces these by table,
+# ETB material and NDB number.
+# ETB materials with no matching USDA food: Beans (no generic USDA food),
+# Brewers grain and Grain, distillery spent (not in SR Legacy), Coffee beans,
+# Coffee ground and roasted (only brewed and instant coffee in SR Legacy),
+# Corn syrup (USDA has dark and light), Grain, Corn - ear, Grain, Rice rough,
+# Grain, Rice, hulled and Rice, clean (state unclear), Mustard seed (USDA has
+# only ground), Oil, vegetable (a class, not one oil), Peanuts in shells,
+# Rapeseed, Soybeans, cracked, Sugar, raw cane, Sugar, sucrose (crystal
+# density of the chemical), Walnut shells, crushed, Wheat and Grain, Wheat
+# (USDA has six wheat classes, no generic wheat).
+_ETB_MAPPINGS = [
+    ("Barley", "20004", "exact_mappings"),
+    ("Grain, Barley", "20004", "exact_mappings"),
+    ("Beets, whole", "11080", "exact_mappings"),
+    ("Butter", "1001", "exact_mappings"),
+    ("Cashew nuts", "12087", "exact_mappings"),
+    ("Corn, shelled", "20014", "exact_mappings"),
+    ("Grain, Corn - shelled", "20014", "exact_mappings"),
+    ("Corn starch, loosely packed", "20027", "exact_mappings"),
+    ("Corn starch, tightly packed", "20027", "exact_mappings"),
+    ("Flour, wheat", "20081", "exact_mappings"),
+    ("Grain, Flax", "12220", "exact_mappings"),
+    ("Grain, Millet", "20031", "exact_mappings"),
+    ("Oats", "20038", "exact_mappings"),
+    ("Grain, Oats", "20038", "exact_mappings"),
+    ("Rye", "20062", "exact_mappings"),
+    ("Grain, Rye", "20062", "exact_mappings"),
+    ("Honey", "19296", "exact_mappings"),
+    ("Milk, whole dried", "1212", "exact_mappings"),
+    ("Peanuts, shelled", "16087", "exact_mappings"),
+    ("Peas, dried", "16085", "exact_mappings"),
+    ("Salt, Sodium Chloride", "2047", "exact_mappings"),
+    ("Soybeans, whole", "16108", "exact_mappings"),
+    ("Sugar, granulated", "19335", "exact_mappings"),
+    # Multi-component foods
+    ("Mayonnaise", "4025", "exact_mappings"),
+    ("Mayonnaise, light", "4641", "exact_mappings"),
+    ("Coconut, shredded", "12179", "broad_mappings"),   # USDA's is sweetened
+]
+
+# The specific heat, pH and water content tables matched the same way.  Only
+# exact_mappings say the ETB values hold for the USDA food; close_mappings
+# name a near match (another variety, a cooked or canned form, a related
+# animal) that should not lend its values.
+# ETB_SHC_Isobaric_Food materials with no USDA food: cuts and carcasses that USDA splits
+# by grade and trim (Beef cuts, Beef, hamburger, Lamb, carcass, Veal, carcass,
+# flank and quarter), organs and fish named without a species (Brains,
+# Kidneys, Gizzards, Crabs, Cod Roe, Fish, canned / fresh, Perch, Pickerel,
+# Porgy, Reindeer, Salmon, Sand dab, Sardines, Terrapin, Trout, Whitefish),
+# mixed foods with no single USDA match (Candy, Chocolate, Cream, Cheese,
+# cottage, Ice cream, Figs, candied, Pickles, mixed and sour and dill, Pig's
+# feet, pickled, Sausages but frankfurter, Tomato soup, concentrate, Tripe,
+# pickled), juices USDA does not list fresh (Grape, Loganberry, Peach,
+# Raspberry, Strawberry juice), and Coconut, Currants, Dates, Flour, Lettuce,
+# Mushrooms, dried, Persimmons, Raspberries, black, Rice, 10% moisture,
+# Starch (more than one USDA food each, or the state is unclear).
+_ETB_SHC_MAPPINGS = [
+    ("Apples", "9003", "exact_mappings"),
+    ("Apricots, fresh", "9021", "exact_mappings"),
+    ("Artichokes", "11007", "exact_mappings"),
+    ("Asparagus", "11011", "exact_mappings"),
+    ("Asparagus beans", "11199", "exact_mappings"),     # yardlong bean
+    ("Avocados", "9037", "exact_mappings"),
+    ("Bacon", "10123", "exact_mappings"),
+    ("Bananas", "9040", "exact_mappings"),
+    ("Bass", "15003", "broad_mappings"),
+    ("Beef, corned", "13346", "exact_mappings"),
+    ("Beets", "11080", "exact_mappings"),
+    ("Blackberry", "9042", "exact_mappings"),
+    ("Blueberries", "9050", "exact_mappings"),
+    ("Broccoli", "11090", "exact_mappings"),
+    ("Brussels sprouts", "11098", "exact_mappings"),
+    ("Butter", "1001", "exact_mappings"),
+    ("Butter-fish", "15007", "exact_mappings"),
+    ("Cabbage", "11109", "exact_mappings"),
+    ("Carp", "15008", "exact_mappings"),
+    ("Carrots", "11124", "exact_mappings"),
+    ("Cauliflower", "11135", "exact_mappings"),
+    ("Celery", "11143", "exact_mappings"),
+    ("Chard", "11147", "exact_mappings"),
+    ("Cherries, sour", "9063", "exact_mappings"),
+    ("Cherries, sweet", "9070", "exact_mappings"),
+    ("Chicken, squab", "5160", "close_mappings"),      # squab is pigeon
+    ("Chicken, broilers", "5006", "exact_mappings"),
+    ("Chicken, fryers", "5006", "exact_mappings"),
+    ("Chicken, hens", "5123", "close_mappings"),       # USDA: stewing chicken
+    ("Chicken, capons", "5135", "exact_mappings"),
+    ("Clams, meat only", "15157", "exact_mappings"),
+    ("Codfish", "15015", "exact_mappings"),
+    ("Cow-peas, fresh", "11191", "exact_mappings"),
+    ("Cow-peas, dry", "16062", "exact_mappings"),
+    ("Crab apples", "9077", "exact_mappings"),
+    ("Cranberries", "9078", "exact_mappings"),
+    ("Cucumber", "11205", "exact_mappings"),
+    ("Dandelion greens", "11207", "exact_mappings"),
+    ("Eels", "15025", "exact_mappings"),
+    ("Eggs", "1123", "exact_mappings"),
+    ("Eggplant", "11209", "exact_mappings"),
+    ("Endive", "11213", "exact_mappings"),
+    ("Figs, fresh", "9089", "exact_mappings"),
+    ("Figs, dried", "9094", "exact_mappings"),
+    ("Flounders", "15028", "exact_mappings"),
+    ("Frogs, legs", "80200", "exact_mappings"),
+    ("Garlic", "11215", "exact_mappings"),
+    ("Goose", "5146", "exact_mappings"),
+    ("Gooseberry", "9107", "exact_mappings"),
+    ("Granadilla", "9231", "close_mappings"),          # USDA: purple passion-fruit
+    ("Grapefruit", "9111", "exact_mappings"),
+    ("Grapes", "9132", "close_mappings"),              # USDA: European type
+    ("Guavas", "9139", "exact_mappings"),
+    ("Guinea hen", "5151", "exact_mappings"),
+    ("Haddock", "15033", "exact_mappings"),
+    ("Halibut", "15036", "exact_mappings"),
+    ("Herring, smoked", "15042", "close_mappings"),    # USDA: kippered
+    ("Horseradish, prepared", "2055", "exact_mappings"),
+    ("Kale", "11233", "exact_mappings"),
+    ("Kidney beans, dried", "16027", "exact_mappings"),
+    ("Kohlrabi", "11241", "exact_mappings"),
+    ("Kumquats", "9149", "exact_mappings"),
+    ("Lamb, leg", "17011", "exact_mappings"),
+    ("Lamb, rib cut", "17029", "exact_mappings"),
+    ("Lamb, shoulder", "17035", "exact_mappings"),
+    ("Lard", "4002", "exact_mappings"),
+    ("Leeks", "11246", "exact_mappings"),
+    ("Lemons", "9150", "close_mappings"),              # USDA: without peel
+    ("Lemon juice", "9152", "exact_mappings"),
+    ("Lima beans", "11031", "exact_mappings"),
+    ("Limes", "9159", "exact_mappings"),
+    ("Lime juice", "9160", "exact_mappings"),
+    ("Litchi fruits, dried", "9165", "exact_mappings"),
+    ("Liver, raw beef", "13325", "exact_mappings"),
+    ("Lobsters", "15147", "exact_mappings"),
+    ("Loganberries", "9167", "close_mappings"),        # USDA: frozen
+    ("Milk, cow - whole pasteurized", "1211", "exact_mappings"),
+    ("Milk, dry no fat", "1091", "exact_mappings"),
+    ("Milk, skim", "1151", "exact_mappings"),
+    ("Skim milk", "1151", "exact_mappings"),
+    ("Mushrooms, fresh", "11260", "close_mappings"),   # USDA: white mushrooms
+    ("Muskmelons", "9181", "exact_mappings"),          # cantaloupe
+    ("Nectarines", "9191", "exact_mappings"),
+    ("Nuts, Almonds", "12061", "exact_mappings"),
+    ("Nuts, Peanuts raw", "16087", "exact_mappings"),
+    ("Nuts, Peanuts roasted salted", "16090", "close_mappings"),
+    ("Nuts, Pecans", "12142", "exact_mappings"),
+    ("Nuts, Walnuts", "12155", "exact_mappings"),
+    ("Olives, green", "9195", "exact_mappings"),
+    ("Onions", "11282", "exact_mappings"),
+    ("Onion, Welsh", "11293", "exact_mappings"),
+    ("Oranges, fresh", "9200", "exact_mappings"),
+    ("Orange juice", "9206", "exact_mappings"),
+    ("Oysters", "15167", "close_mappings"),            # USDA: eastern, wild
+    ("Peaches, Georgina", "9236", "exact_mappings"),   # origin only
+    ("Peaches, North Carolina", "9236", "exact_mappings"),
+    ("Peaches, Maryland", "9236", "exact_mappings"),
+    ("Peaches, New Jersey", "9236", "exact_mappings"),
+    ("Pears, Bartlet", "9252", "narrow_mappings"),
+    ("Pears, Beurre Bosc", "9414", "exact_mappings"),
+    ("Pears. dried", "9259", "exact_mappings"),
+    ("Peas, young", "11304", "narrow_mappings"),
+    ("Peas, medium", "11304", "narrow_mappings"),
+    ("Peas, old", "11304", "narrow_mappings"),
+    ("Peas, split", "16085", "exact_mappings"),
+    ("Peppers, ripe", "11821", "close_mappings"),      # USDA: sweet red
+    ("Pheasant", "5153", "exact_mappings"),
+    ("Pickles, sweet", "11940", "exact_mappings"),
+    ("Pike", "15062", "broad_mappings"),
+    ("Pineapple, fresh", "9266", "exact_mappings"),
+    ("Pineapple, juice", "9273", "close_mappings"),
+    ("Plums", "9279", "exact_mappings"),
+    ("Pomegranate", "9286", "exact_mappings"),
+    ("Pompano", "15068", "exact_mappings"),
+    ("Pork, bacon", "10123", "exact_mappings"),
+    ("Pork, ham", "10008", "exact_mappings"),
+    ("Pork, loin", "10020", "exact_mappings"),
+    ("Pork, shoulder", "10070", "exact_mappings"),
+    ("Pork, spareribs", "10088", "exact_mappings"),
+    ("Pork, salted", "10165", "exact_mappings"),
+    ("Potato", "11352", "exact_mappings"),
+    ("Prickly pears", "9287", "exact_mappings"),
+    ("Prunes", "9291", "exact_mappings"),
+    ("Pumpkin", "11422", "exact_mappings"),
+    ("Quinces", "9296", "exact_mappings"),
+    ("Rabbit", "17177", "close_mappings"),
+    ("Radishes", "11429", "exact_mappings"),
+    ("Raisins", "9298", "close_mappings"),             # USDA: dark, seedless
+    ("Raspberries, red", "9302", "exact_mappings"),
+    ("Rhubarb", "9307", "exact_mappings"),
+    ("Rose Apple", "9312", "exact_mappings"),
+    ("Rutabagas", "11435", "exact_mappings"),
+    ("Sapodilla", "9313", "exact_mappings"),
+    ("Sapote", "9314", "close_mappings"),              # USDA: mamey sapote
+    ("Sauerkraut", "11439", "exact_mappings"),
+    ("Sausage, Frankfurter", "7950", "exact_mappings"),
+    ("Shad", "15094", "exact_mappings"),
+    ("Shrimp", "15270", "exact_mappings"),
+    ("Spanish mackerel", "15051", "exact_mappings"),
+    ("Strawberries", "9316", "exact_mappings"),
+    ("String beans", "11052", "exact_mappings"),
+    ("Sturgeon, raw", "15104", "exact_mappings"),
+    ("Sturgeon, smoked", "15106", "exact_mappings"),
+    ("Sugar apple, fresh", "9321", "exact_mappings"),
+    ("Sweet potatoes", "11507", "exact_mappings"),
+    ("Swordfish", "15110", "exact_mappings"),
+    ("Tomatoes, red", "11529", "exact_mappings"),
+    ("Tomatoes, green", "11527", "exact_mappings"),
+    ("Tomato, juice", "11886", "close_mappings"),      # USDA: canned
+    ("Tongue, beef", "13339", "exact_mappings"),
+    ("Tongue, calf", "17222", "exact_mappings"),
+    ("Tongue, lamb", "17220", "exact_mappings"),
+    ("Tongue, pork", "10121", "exact_mappings"),
+    ("Tongue, sheep", "17220", "close_mappings"),
+    ("Tripe, beef", "13341", "exact_mappings"),
+    ("Turkey", "5165", "exact_mappings"),
+    ("Turnips", "11564", "exact_mappings"),
+    ("Turtle", "93600", "broad_mappings"),
+    ("Veal, loin", "17104", "exact_mappings"),
+    ("Veal, rib", "17110", "exact_mappings"),
+    ("Veal, shank", "17435", "exact_mappings"),
+    ("Venison", "17164", "exact_mappings"),
+    ("Watercress", "11591", "exact_mappings"),
+    ("Watermelon", "9326", "exact_mappings"),
+    ("Yams", "11601", "exact_mappings"),
+]
+
+# ETB_PH materials with no USDA food: Aloe Vera, Apricots, canned, Bass, sea,
+# broiled, Beans, Beers, Cheese, Cherries, Chili sauce, Cider, Cod liver,
+# Crab meat, Crackers, Cranberry juice, Curry sauce, Dates, Fruit cocktail,
+# Jams, Jellies, Strawberry jam, Melons, Salmon, Sardines, Sherry, Soft
+# drinks, Soybean milk, Squash, Tea, Tuna, Vegetable juice, Vinegar, Wines.
+_ETB_PH_MAPPINGS = [
+    ("Abalone", "15155", "exact_mappings"),
+    ("Apples", "9003", "exact_mappings"),
+    ("Apricots", "9021", "exact_mappings"),
+    ("Apricots, nectar", "9036", "close_mappings"),    # USDA: added vitamin C
+    ("Artichokes", "11007", "exact_mappings"),
+    ("Asparagus", "11011", "exact_mappings"),
+    ("Avocados", "9037", "exact_mappings"),
+    ("Bananas", "9040", "exact_mappings"),
+    ("Beets", "11080", "exact_mappings"),
+    ("Beets, canned", "11082", "close_mappings"),
+    ("Blackberries", "9042", "exact_mappings"),
+    ("Blueberries", "9050", "exact_mappings"),
+    ("Bread, white", "18069", "exact_mappings"),
+    ("Broccoli, cooked", "11091", "exact_mappings"),
+    ("Butter", "1001", "exact_mappings"),
+    ("Buttermilk", "1230", "close_mappings"),
+    ("Cabbage", "11109", "exact_mappings"),
+    ("Cactus", "11963", "close_mappings"),             # USDA: nopales
+    ("Calamari (squid)", "15175", "exact_mappings"),
+    ("Capers", "2054", "exact_mappings"),
+    ("Carp", "15008", "exact_mappings"),
+    ("Carrots", "11124", "exact_mappings"),
+    ("Celery", "11143", "exact_mappings"),
+    ("Coconut", "12104", "exact_mappings"),
+    ("Coconut milk", "12117", "exact_mappings"),
+    ("Corn", "11167", "close_mappings"),               # USDA: sweet, yellow
+    ("Cuttlefish", "15163", "exact_mappings"),
+    ("Eel", "15025", "exact_mappings"),
+    ("Eggs, fresh", "1123", "exact_mappings"),
+    ("Flour, wheat", "20081", "exact_mappings"),
+    ("Gooseberries", "9107", "exact_mappings"),
+    ("Grapefruit", "9111", "exact_mappings"),
+    ("Grapes", "9132", "close_mappings"),
+    ("Herring", "15039", "broad_mappings"),
+    ("Hominy (lye)", "20030", "close_mappings"),
+    ("Horseradish", "2055", "close_mappings"),
+    ("Ketchup", "11935", "exact_mappings"),
+    ("Leeks", "11246", "exact_mappings"),
+    ("Lemons", "9150", "close_mappings"),
+    ("Lemon juice", "9152", "exact_mappings"),
+    ("Limes", "9159", "exact_mappings"),
+    ("Lime juice", "9160", "exact_mappings"),
+    ("Mango", "9176", "exact_mappings"),
+    ("Maple syrup", "19353", "exact_mappings"),
+    ("Milk, cows", "1211", "close_mappings"),
+    ("Molasses", "19304", "exact_mappings"),
+    ("Mustard", "2046", "close_mappings"),             # USDA: prepared, yellow
+    ("Nectarines", "9191", "exact_mappings"),
+    ("Olives, green, fermented", "9195", "exact_mappings"),
+    ("Olives, black", "9193", "close_mappings"),
+    ("Oranges", "9200", "exact_mappings"),
+    ("Oysters", "15167", "close_mappings"),
+    ("Peaches", "9236", "exact_mappings"),
+    ("Peanut butter", "16398", "close_mappings"),
+    ("Pears", "9252", "exact_mappings"),
+    ("Peas", "11304", "close_mappings"),
+    ("Pickles, sour", "11941", "exact_mappings"),
+    ("Pickles, dill", "11937", "exact_mappings"),
+    ("Pimento", "11943", "exact_mappings"),
+    ("Plums", "9279", "exact_mappings"),
+    ("Potatoes", "11352", "exact_mappings"),
+    ("Pumpkin", "11422", "exact_mappings"),
+    ("Raspberries", "9302", "exact_mappings"),
+    ("Rhubarb", "9307", "exact_mappings"),
+    ("Sauerkraut", "11439", "exact_mappings"),
+    ("Shrimp", "15270", "exact_mappings"),
+    ("Soy sauce", "16123", "close_mappings"),
+    ("Spinach", "11457", "exact_mappings"),
+    ("Strawberries", "9316", "exact_mappings"),
+    ("Sweet potatoes", "11507", "exact_mappings"),
+    ("Tomatoes", "11529", "exact_mappings"),
+    ("Tomatoes, juice", "11886", "close_mappings"),
+    ("Tomatoes, puree", "11547", "close_mappings"),
+    ("Turnips", "11564", "exact_mappings"),
+    ("Vinegar, cider", "2048", "exact_mappings"),
+    ("Water, drinking", "14411", "exact_mappings"),
+    ("Watermelon", "9326", "exact_mappings"),
+    ("Yams cooked", "11602", "exact_mappings"),
+]
+
+# ETB_WATER materials with no USDA food: Cherries, Grain, Macaroni, Pasta,
+# Starch, and the materials that are not food (coal, cork, earth, glue,
+# hides, peat, rubber, soap, wood, yarn).
+_ETB_WATER_MAPPINGS = [
+    ("Apple", "9003", "exact_mappings"),
+    ("Apricot", "9021", "exact_mappings"),
+    ("Banana", "9040", "exact_mappings"),
+    ("Blueberries", "9050", "exact_mappings"),
+    ("Broccoli", "11090", "exact_mappings"),
+    ("Cabbage (green)", "11109", "exact_mappings"),
+    ("Cabbage (red)", "11112", "exact_mappings"),
+    ("Cantaloupe", "9181", "exact_mappings"),
+    ("Carrots", "11124", "exact_mappings"),
+    ("Cauliflower", "11135", "exact_mappings"),
+    ("Celery", "11143", "exact_mappings"),
+    ("Cranberries", "9078", "exact_mappings"),
+    ("Cucumber", "11205", "exact_mappings"),
+    ("Eggplant", "11209", "exact_mappings"),
+    ("Grapefruit", "9111", "exact_mappings"),
+    ("Grapes", "9132", "close_mappings"),
+    ("Lettuce (iceberg)", "11252", "exact_mappings"),
+    ("Orange", "9200", "exact_mappings"),
+    ("Peach", "9236", "exact_mappings"),
+    ("Pear", "9252", "exact_mappings"),
+    ("Peas (green)", "11304", "exact_mappings"),
+    ("Peppers (sweet)", "11333", "broad_mappings"),
+    ("Pineapple", "9266", "exact_mappings"),
+    ("Plum", "9279", "exact_mappings"),
+    ("Potato (white)", "11354", "exact_mappings"),
+    ("Radish", "11429", "exact_mappings"),
+    ("Raspberries", "9302", "exact_mappings"),
+    ("Spinach", "11457", "exact_mappings"),
+    ("Strawberries", "9316", "exact_mappings"),
+    ("Tomato (green)", "11527", "exact_mappings"),
+    ("Tomato (red)", "11529", "exact_mappings"),
+    ("Watermelon", "9326", "exact_mappings"),
+    ("Zucchini", "11477", "exact_mappings"),
+]
+
+_ETB_ALL_MAPPINGS = (
+    [("ETB_BD",) + m for m in _ETB_MAPPINGS]
+    + [("ETB_SHC_Isobaric_Food",) + m for m in _ETB_SHC_MAPPINGS]
+    + [("ETB_PH",) + m for m in _ETB_PH_MAPPINGS]
+    + [("ETB_WATER",) + m for m in _ETB_WATER_MAPPINGS])
+
+
+def _etb_rules(source):
+    """{(prefix, material lower case, ndb): (material, slot)} from the lists above
+    and the config's etb_mappings ([material, ndb, slot] or [material, ndb,
+    slot, prefix]; the prefix defaults to ETB_BD)."""
+    rules = {}
+    extra = [(str(x[3]) if len(x) > 3 else "ETB_BD",) + tuple(x[:3])
+             for x in (source.get("etb_mappings") or [])]
+    for item in _ETB_ALL_MAPPINGS + extra:
+        prefix, material, ndb, slot = (str(x).strip() for x in item[:4])
+        if prefix not in etb.TABLES:
+            print(f"  Warning: etb_mappings prefix '{prefix}' for '{material}' is not "
+                  f"one of {', '.join(etb.TABLES)}; skipped", file=sys.stderr)
+            continue
+        if slot not in _MAPPING_SLOTS:
+            print(f"  Warning: etb_mappings slot '{slot}' for '{material}' is not a "
+                  f"mapping slot; skipped", file=sys.stderr)
+            continue
+        rules[(prefix, material.lower(), usda._ndb_key(ndb))] = (material, slot)
+    return rules
+
+
+def _etb_mappings(source):
+    """{ndb: [(slot, ETB CURIE), ...]} for every ETB table."""
+    out = {}
+    for (prefix, _m, ndb), (material, slot) in _etb_rules(source).items():
+        out.setdefault(ndb, []).append((slot, etb.etb_id(material, prefix)))
+    return out
+
+
+def _add_etb(foods, etb_maps):
+    """Add each food's ETB CURIEs to its mapping lists; return the number added."""
+    n = 0
+    for ndb, maps in etb_maps.items():
+        if ndb in foods:
+            for slot, curie in maps:
+                if curie not in foods[ndb]["maps"][slot]:
+                    foods[ndb]["maps"][slot].append(curie)
+                    n += 1
+    return n
+
 
 # SSSOM predicate on an ETB row -> (its mapping list on the ETB value, the
 # reverse list on the FoodOn term).
@@ -825,7 +1233,7 @@ def _via_usda(foods, mc_foods):
             fos = [(slot.split("_")[0], m) for slot in _MAPPING_SLOTS
                    for m in maps.get(slot) or [] if m.startswith("FOODON:")]
             for m in maps.get("exact_mappings") or []:
-                if m.startswith("ETB"):
+                if m.startswith("etb"):
                     for kind, f in fos:
                         via[m].add((f, kind, str(nkey)))
     return via
@@ -1193,6 +1601,17 @@ def process_foodon_reference_source(key, source, config_file=MENU_CONFIG, locale
     else:
         print("  Warning: no USDA_FDC source in uses:; USDA foods left out", file=sys.stderr)
         foods, other_foods, mc_foods = {}, {}, {}
+
+    # Apply ETB↔USDA mappings so that _via_usda() and _build_reference_food()
+    # see the full picture.  These tables live here (not in source_usda_fdc.py)
+    # so that USDA_Single_Taxon_Food stays free of ETB CURIEs.
+    if foods or mc_foods:
+        etb_maps = _etb_mappings(source)
+        n_etb_st = _add_etb(foods, etb_maps)
+        n_etb_mc = _add_etb(mc_foods, etb_maps)
+        if n_etb_st or n_etb_mc:
+            print(f"  Added {n_etb_st + n_etb_mc} ETB mappings to USDA foods "
+                  f"({n_etb_st} single taxon, {n_etb_mc} multi-component)")
 
     overrides = _overrides(source)
     draft_labels = {o["object_id"]: o.get("object_label", "") for o in overrides.values()
