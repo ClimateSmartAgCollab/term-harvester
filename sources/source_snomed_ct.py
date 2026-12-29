@@ -23,13 +23,18 @@ component's enums:
       component is given an enums: split.
   a branch component (branch: SNOMED:<concept id>)
       the concept and every concept under it by is_a, one enum
-      SNOMED_CT_<concept id>.
+      SNOMED_CT_<concept id>, each value's attribute links (attributes:,
+      default causative_agent 246075003) as annotations, and per attribute
+      an enum SNOMED_CT_<concept id>_<Attribute> of the concepts they point
+      to outside the branch: for 40733004 |Disorder due to infection| the
+      diseases and SNOMED_CT_40733004_Causative_Agent, their organisms.
 
 Commands (from the folder that holds config.yaml):
 
   python term_harvester.py -a SNOMED_CT              # the entry, no components yet
   python term_harvester.py -a SNOMED_CT_NCPT         # add the NCPT component
   python term_harvester.py -a SNOMED_CT:255620007    # add a branch (also SNOMED_CT_255620007)
+  python term_harvester.py -a SNOMED_CT:40733004     # infectious diseases + their organisms
   python term_harvester.py -a SNOMED_CT_REFSET:<id>  # add any simple refset, one enum
   python term_harvester.py -f SNOMED_CT              # re-read the RF2 files (new release)
   python term_harvester.py -c SNOMED_CT              # rebuild sources/SNOMED_CT.yaml
@@ -177,6 +182,14 @@ DESCRIPTION = (
     "of this source. " + LICENCE)
 
 SUBSTANCE_ROOTS = ["105590001", "373873005"]
+CAUSATIVE_AGENT = "246075003"
+# Attribute links a branch component keeps unless it sets attributes: (an
+# empty attributes: {} turns them off).  Causative agent links a disorder to
+# the organism, substance or physical force that causes it, so a branch of
+# Disorder due to infection (40733004) gets each disease's organism.
+BRANCH_ATTRIBUTES = {
+    "causative_agent": CAUSATIVE_AGENT,
+}
 NCPT_ATTRIBUTES = {
     "direct_substance": "363701004",
     "using_substance": "424361007",
@@ -296,6 +309,8 @@ def components(source):
             spec["refset"] = concept_id(spec["refset"])
         if spec.get("branch"):
             spec["branch"] = concept_id(spec["branch"])
+            if "attributes" not in spec:
+                spec["attributes"] = dict(BRANCH_ATTRIBUTES)
         out[name] = spec
     return out
 
@@ -511,7 +526,8 @@ def read_rf2(inputs, comps):
             # the date of the biggest concept file: the edition, not a small package
             "edition_release": concept_dates.most_common(1)[0][0] if concept_dates else "",
             "components": {n: {"refset": s.get("refset", ""), "branch": s.get("branch", ""),
-                               "release": max(refset_dates[n]) if refset_dates.get(n) else ""}
+                               "release": max(refset_dates[n]) if refset_dates.get(n) else "",
+                               "attributes": sorted(s.get("attributes") or {})}
                            for n, s in comps.items()},
             "inputs": [os.path.basename(p) for p in inputs],
             "files": sorted(label for _, label, _ in files),
@@ -803,6 +819,75 @@ def plan_refset(key, name, spec, graph, members, links):
     return plan, out_links, referenced
 
 
+def _attribute_words(a):
+    """'causative_agent' -> 'Causative agent'."""
+    return a.replace("_", " ").strip().capitalize()
+
+
+def _attribute_suffix(a):
+    """'causative_agent' -> 'Causative_Agent'."""
+    return "_".join(w.capitalize() for w in a.split("_") if w)
+
+
+def plan_branch(key, name, spec, graph, members, links, titles, tags, concepts,
+                manifest, add, entry_ancestors=None):
+    """Enums for a branch component: SNOMED_CT_<root>, every concept under the
+    root, its attribute links (attributes:, default causative_agent) as
+    annotations; and for each attribute, SNOMED_CT_<root>_<Attribute> with the
+    concepts the branch points to by it that are outside the branch (for
+    40733004 |Disorder due to infection|, the organisms)."""
+    root = spec["branch"]
+    attributes = spec.get("attributes") or {}
+    read = manifest.get("attributes")
+    if attributes and read is not None and set(attributes) - set(read):
+        print(f"  Warning: {key}: component {name} asks for attributes "
+              f"{', '.join(sorted(set(attributes) - set(read)))} that sources/{key}.zip "
+              f"was not read with; run -f {key}", file=sys.stderr)
+    out_links = collections.defaultdict(lambda: collections.defaultdict(set))
+    targets = collections.defaultdict(set)           # attribute -> outside targets
+    for s, a, t in links:
+        out_links[s][a].add(t)
+        if t not in members:
+            targets[a].add(t)
+    rt = (titles.get(root) or {}).get("title") or root
+    enum_name = f"{key}_{root}" if name != root else f"{key}_{name}"
+    link_note = ""
+    if attributes:
+        link_note = " ".join(
+            f"Annotation {a} lists each value's {_attribute_words(a)} "
+            f"({concept_id(t)}) targets; those outside this branch are in "
+            f"{enum_name}_{_attribute_suffix(a)}."
+            for a, t in attributes.items())
+    up = tree(graph, members, [root], compact=False)
+    pvs = make_values(graph, up, members, titles, tags, concepts, out_links=out_links)
+    add(enum_name, spec.get("title") or rt,
+        _description(" ".join(x for x in [
+            spec.get("description") or
+            f"SNOMED CT concept {root} |{rt}| and every concept under it.",
+            link_note] if x), spec.get("note")),
+        up, pvs)
+    compact = (spec.get("ancestors") or entry_ancestors or "compact") != "all"
+    derived = spec.get("derived") or {}
+    for a, t in attributes.items():
+        core = targets.get(a)
+        if not core:
+            continue
+        d = derived.get(a) or {}
+        words = _attribute_words(a)
+        tops = sorted({x for c in core for x in graph.ancestors(c) | {c}
+                       if ROOT in graph.parents.get(x, ())})
+        tup = tree(graph, core, tops, compact)
+        tpvs = make_values(graph, tup, core, titles, tags, concepts)
+        add(f"{enum_name}_{_attribute_suffix(a)}",
+            d.get("title") or f"{words}s of {rt}",
+            _description(d.get("description") or
+                         f"Concepts that values of {enum_name} (SNOMED CT {root} |{rt}| and "
+                         f"the concepts under it) point to by {words} ({concept_id(t)}), "
+                         f"with the ancestors that group them under their top-level "
+                         f"hierarchies.", spec.get("note")),
+            tup, tpvs)
+
+
 def _description(text, note=""):
     return " ".join(x for x in [(text or "").strip(), (note or "").strip(), LICENCE] if x)
 
@@ -829,11 +914,11 @@ def build_enums(key, source, data, langs):
         if not pvs:
             return
         enums[enum_name] = {"name": enum_name, "title": title,
-                            "description": description, "see_also": see_also,
+                            "description": description, "see_also": list(see_also),
                             "permissible_values": pvs}
         for lang in langs[1:]:
             lt = table.get(lang, {})
-            lp = {curie(c): dict(lt[c]) for c in up if lt.get(c)}
+            lp = {k: dict(lt[concept_id(k)]) for k in pvs if lt.get(concept_id(k))}
             if lp:
                 locale_pvs[lang][enum_name] = {"permissible_values": lp}
 
@@ -844,16 +929,9 @@ def build_enums(key, source, data, langs):
                   f"run -f {key}", file=sys.stderr)
             continue
         if spec.get("branch"):
-            root = spec["branch"]
-            up = tree(graph, members, [root], compact=False)
-            pvs = make_values(graph, up, members, titles, tags, concepts)
-            rt = (titles.get(root) or {}).get("title") or root
-            add(f"{key}_{root}" if name != root else f"{key}_{name}",
-                spec.get("title") or rt,
-                _description(spec.get("description") or
-                             f"SNOMED CT concept {root} |{rt}| and every concept under it.",
-                             spec.get("note")),
-                up, pvs)
+            plan_branch(key, name, spec, graph, members, links_by.get(name, []),
+                        titles, tags, concepts, releases.get(name) or {}, add,
+                        source.get("ancestors"))
             continue
         compact = (spec.get("ancestors") or source.get("ancestors") or "compact") != "all"
         plan, out_links, referenced = plan_refset(key, name, spec, graph, members,

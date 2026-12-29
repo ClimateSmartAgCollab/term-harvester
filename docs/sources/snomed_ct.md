@@ -20,7 +20,10 @@ One config entry, `SNOMED_CT` (content type `SNOMED_CT`, module
   for the concepts the members point to when it has `attributes:`.  NCPT has
   its split and attributes set up already.
 - a **branch component** (`branch: SNOMED:<concept id>`): the concept and
-  every concept under it, as one enum `SNOMED_CT_<concept id>`.
+  every concept under it, as one enum `SNOMED_CT_<concept id>`, with each
+  value's Causative agent as an annotation, plus an enum
+  `SNOMED_CT_<concept id>_Causative_Agent` of the organisms and substances
+  they point to (see [Infectious diseases](#infectious-diseases)).
 
 ```bash
 # 1. put the RF2 zips, as downloaded, in sources/SNOMED_CT/
@@ -28,6 +31,7 @@ One config entry, `SNOMED_CT` (content type `SNOMED_CT`, module
 python term_harvester.py -a SNOMED_CT              # the entry, no components yet
 python term_harvester.py -a SNOMED_CT_NCPT         # add the NCPT component
 python term_harvester.py -a SNOMED_CT:255620007    # add a branch (Foods); also SNOMED_CT_255620007
+python term_harvester.py -a SNOMED_CT:40733004     # all infectious diseases, with their organisms
 python term_harvester.py -a SNOMED_CT_REFSET:<id>  # add any other simple refset
 python term_harvester.py -b
 ```
@@ -139,6 +143,89 @@ Sources: [NCPT reference set release notes](https://conf.spaces.snomed.org/wiki/
 
 ---
 
+## Infectious diseases
+
+SNOMED CT keeps its infectious diseases under
+`40733004 |Disorder due to infection (disorder)|` (formerly *Infectious
+disease*).  Each disease is linked to its organism by the Causative agent
+attribute.
+
+- **Main branch:** `40733004`.  SNOMED defines it as any disorder whose
+  Pathological process (`370135005`) is Infectious process (`441862004`).
+  It holds about 7,100 concepts (7,149 in an OpenCodelists list of the UK
+  Clinical Edition, January 2022, which includes UK extension concepts; the
+  International Edition is likely a little smaller).
+- **Sub-branches:** `87628006` Bacterial infectious disease, `34014006` Viral
+  disease, `3218000` Mycosis, `17322007` Disease caused by parasite
+  (Pathological process Parasitic process, `442614005`), `8098009`
+  Sexually transmitted infectious disease and `408678008` Healthcare
+  associated infectious disease, plus about 100 more groupings by body system
+  (e.g. `275498002` Respiratory tract infection) or by course (`63171007`
+  Acute infectious disease, `177010002` Chronic infectious disease).
+- **Organisms:** the Organism hierarchy starts at `410607006` Organism.  Its
+  top levels, from SNOMED's proposal for them (not checked against a
+  current release), are Domain Bacteria `409822003`, Virus `49872002`,
+  Domain Eukarya `415671008` (fungi, `414561005` Kingdom Fungi, sit under
+  it), Domain Archaea `419036000`, Prion `84676004` and Kingdom Protista
+  `370570004`.  Its size is not confirmed here; `-a SNOMED_CT:410607006`
+  reports it.
+- **Causative agent:** the attribute `246075003`.  Its value can be an
+  organism, a substance (a toxin), a physical force or a vaccine product, but
+  never a vector, such as the mosquito that carries malaria.  SNOMED CT's
+  inferred relationships carry it on every disease that has it, inherited
+  ones included, so Pulmonary tuberculosis has Mycobacterium tuberculosis as
+  well as Tuberculosis.
+- **Notifiable or reportable lists:** SNOMED International publishes no
+  reference set of notifiable or reportable diseases (the May 2026
+  International Edition release notes name no infection refset).  The US
+  Reportable Condition Trigger Codes (RCTC) for electronic case reporting are
+  a value set mixing SNOMED CT, LOINC and ICD-10-CM codes, not a refset, and
+  the CDC's NNDSS list of notifiable conditions uses the CDC's own event
+  codes.  No public pan-Canadian notifiable disease subset was found
+  (Infoway's Terminology Gateway needs a sign-in); `--list-refsets` on the
+  Canadian Edition shows whether there is one.
+
+```bash
+python term_harvester.py -a SNOMED_CT:40733004   # all infectious diseases
+python term_harvester.py -a SNOMED_CT:87628006   # bacterial only
+python term_harvester.py -a SNOMED_CT:34014006   # viral only
+python term_harvester.py -a SNOMED_CT:410607006  # organisms (large)
+python term_harvester.py -a http://snomed.info/id/40733004   # the same branch via OLS4 (snomed.md), no RF2 files
+```
+
+`-a SNOMED_CT:40733004` gives two enums:
+
+| Enum | Holds |
+|---|---|
+| `SNOMED_CT_40733004` | Disorder due to infection and every disease under it.  Each value's annotation `causative_agent` lists its Causative agent keys, e.g. `SNOMED:154283005` Pulmonary tuberculosis has `causative_agent: [SNOMED:113861009]` (Mycobacterium tuberculosis) |
+| `SNOMED_CT_40733004_Causative_Agent` | The organisms (and toxins and other agents) those diseases point to, with the ancestors that group them under Organism, Substance and the other top-level hierarchies (compact, as for a refset's enums; `ancestors: all` keeps every ancestor) |
+
+Every branch component reads Causative agent by default; a branch without
+any (such as Foods) just gets no `causative_agent` annotations and no
+`_Causative_Agent` enum.  A branch's `attributes:` replaces the default:
+`attributes: {}` turns it off, and more attributes add one annotation and
+one `_<Attribute>` enum each, e.g.
+
+```yaml
+      '40733004':
+        branch: SNOMED:40733004
+        attributes:
+          causative_agent: SNOMED:246075003
+          finding_site: SNOMED:363698007      # SNOMED_CT_40733004_Finding_Site
+```
+
+Run `-f SNOMED_CT` after changing `attributes:` (`-c` warns when the stored
+zip was read without one of them).
+
+Sources: [SNOMED CT concept 40733004 on ART-DECOR](https://art-decor.org/terminology/snomed/viewConcept/40733004),
+[OpenCodelists: Infectious disease + all descendants](https://www.opencodelists.org/codelist/user/kate-mansfield/infectious-disease-all-descendants/7a299437/),
+[SNOMED CT Editorial Guide: clinical finding defining attributes](https://docs.snomed.org/education/snomed-ct-education-editorial-guide/readme/authoring/domain-specific-modeling/clinical-finding-and-disorder/clinical-finding-defining-attributes),
+[SNOMED proposal on the top levels of the Organism hierarchy](https://conf.spaces.snomed.org/wiki/spaces/IHTSDO1/pages/130978672/IHTSDO-1003+Clarification+simplification+and+correction+of+the+top+levels+of+the+SNOMED+CT+Organism+hierarchy),
+[May 2026 International Edition release notes](https://conf.spaces.snomed.org/wiki/spaces/RMT/pages/806125569/SNOMED+CT+May+2026+International+Edition+-+SNOMED+International+Release+notes),
+[RCTC value set (HL7 eCR)](https://hl7.org/fhir/uv/ecr/2018Jan/ValueSet-rctc.html).
+
+---
+
 ## NCPT component
 
 The [Nutrition Care Process Terminology (NCPT)](https://docs.snomed.org/implementation-guides/ncpt-implementation-guide/2-what-is-ncp-and-ncpt)
@@ -186,8 +273,8 @@ Besides the value fields above:
 
 ## `config.yaml` entry
 
-Written by `-a SNOMED_CT`, then `-a SNOMED_CT_NCPT` and
-`-a SNOMED_CT:255620007`:
+Written by `-a SNOMED_CT`, then `-a SNOMED_CT_NCPT`,
+`-a SNOMED_CT:255620007` and `-a SNOMED_CT:40733004`:
 
 ```yaml
 sources:
@@ -215,6 +302,8 @@ sources:
         title: SNOMED CT Nutrition Care Process Terminology (NCPT) reference set
       '255620007':
         branch: SNOMED:255620007
+      '40733004':
+        branch: SNOMED:40733004    # reads causative_agent by default
 ```
 
 Optional keys on the entry:
@@ -223,7 +312,7 @@ Optional keys on the entry:
 |---|---|
 | `rf2:` | List of RF2 zips or unzipped folders to read, in place of everything in `rf2_folder:` |
 | `language_refsets:` | `{lang: [SNOMED:<language refset id>, ...]}`, in place of picking the language refsets by language |
-| `ancestors:` | `compact` (default) or `all`, for every refset component |
+| `ancestors:` | `compact` (default) or `all`, for every refset component and every branch's attribute target enums |
 | `include.concepts` / `minus.concepts` | Value keys (`SNOMED:386373004`) applied at `-c` to every enum: `include` keeps each named value with everything under it (and the values above it); `minus` drops a value with everything under it |
 
 Optional keys on a component (NCPT's defaults are in the module; a key set
@@ -233,7 +322,8 @@ here replaces the default):
 |---|---|
 | `title`, `description` | The branch enum's title and description (a branch's title defaults to its root's preferred term) |
 | `enums:` | A refset's member split: `{suffix: {title, description, roots: [SNOMED:<id>, ...]}}` |
-| `attributes:` | `{annotation name: SNOMED:<attribute id>}`, the attribute links to keep (NCPT: `direct_substance: SNOMED:363701004`, `using_substance: SNOMED:424361007`, `component: SNOMED:246093002`, `has_focus: SNOMED:363702006`, `interprets: SNOMED:363714003`); run `-f` after changing it |
+| `attributes:` | `{annotation name: SNOMED:<attribute id>}`, the attribute links to keep (NCPT: `direct_substance: SNOMED:363701004`, `using_substance: SNOMED:424361007`, `component: SNOMED:246093002`, `has_focus: SNOMED:363702006`, `interprets: SNOMED:363714003`; a branch: `causative_agent: SNOMED:246075003`, and `{}` for none); run `-f` after changing it |
+| `derived:` | A branch's attribute target enums: `{annotation name: {title, description}}`, in place of the default title (`Causative agents of <root>`) and description |
 | `member_annotation:` | The annotation that marks non-members (NCPT: `ncpt_member`) |
 | `ancestors:` | `compact` or `all` for this component |
 
@@ -253,8 +343,8 @@ ancestors that connect them to their top-level hierarchies) go in one enum
 
 Compared with an OLS4 SNOMED entry (`-a http://snomed.info/id/<id>`), a
 branch component gives the same values under the same keys, and adds text
-definitions, Canadian French, every parent (`mixins`) and inactive concepts
-as `status: obsolete`; it always includes the branch's own concept (OLS4's
+definitions, Canadian French, every parent (`mixins`), inactive concepts
+as `status: obsolete` and Causative agent links; it always includes the branch's own concept (OLS4's
 `include_self: true`).  It reads your local RF2 files, so `-f SNOMED_CT`
 takes the place of `-l`.
 
