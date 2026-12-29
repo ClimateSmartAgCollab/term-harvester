@@ -598,6 +598,9 @@ sources:
       - STATCAN_SGC
       - GeoWiki_ADM3_CA
       - GeoWiki_Settlement_CA
+    prefixes:
+      STATCAN_SGC: https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/element/
+      wd: http://www.wikidata.org/entity/
   STATCAN_SGC:
     title: Statistics Canada Standard Geographical Classification (SGC) 2021
     name: STATCAN_SGC
