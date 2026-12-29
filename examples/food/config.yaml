@@ -654,9 +654,9 @@ sources:
     description: Reference term vocabularies drawn from the tables of the USDA FoodData Central (FDC) Foundation Foods CSV release, published by the USDA Agricultural Research Service. Foundation Foods provides nutrient and food component values for commodity and minimally processed foods, with extensive analytical metadata.
     see_also: https://fdc.nal.usda.gov/download-datasets
     enums:
+      - CDNO_Nutrient
       - USDA_FDC_Nutrient
       - USDA_SR_Nutrient
-      - CDNO_Nutrient
       - USDA_Food_Category
       - USDA_FDC_Derivation
       - USDA_Single_Taxon_Food
@@ -676,25 +676,18 @@ sources:
       CDNO: http://purl.obolibrary.org/obo/CDNO_
       FOODON: http://purl.obolibrary.org/obo/FOODON_
       usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
-      ETB_BD: https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#
-      ETB_SHC_Isobaric_Food: https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#
-      ETB_SHC_Isobaric_Liquid: https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html#
-      ETB_SHC_Isobaric_Solid: https://www.engineeringtoolbox.com/specific-heat-solids-d_154.html#
-      ETB_SHC_Isobaric_Water: https://www.engineeringtoolbox.com/specific-heat-capacity-water-d_660.html#
-      ETB_DENSITY: https://www.engineeringtoolbox.com/density-materials-d_1652.html#
-      ETB_PH: https://www.engineeringtoolbox.com/food-ph-d_403.html#
-      ETB_STORAGE: https://www.engineeringtoolbox.com/fruits-vegetables-storage-conditions-d_710.html#
-      ETB_WATER: https://www.engineeringtoolbox.com/water-content-d_131.html#
+      ref_var: https://github.com/ClimateSmartAgCollab/term-harvester/Reference_Variable/
       AGROVOC: http://aims.fao.org/aos/agrovoc/
       NCIT: http://purl.obolibrary.org/obo/NCIT_
+      OM: http://www.ontology-of-units-of-measure.org/resource/om-2/
     prefixes:
       AGROVOC: http://aims.fao.org/aos/agrovoc/
       CDNO: http://purl.obolibrary.org/obo/CDNO_
       CHEBI: http://purl.obolibrary.org/obo/CHEBI_
       FOODON: http://purl.obolibrary.org/obo/FOODON_
       NCIT: http://purl.obolibrary.org/obo/NCIT_
+      OM: http://www.ontology-of-units-of-measure.org/resource/om-2/
       ref_var: https://github.com/ClimateSmartAgCollab/term-harvester/Reference_Variable/
       usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
       usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
       usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
-      ENVO: http://purl.obolibrary.org/obo/ENVO_
