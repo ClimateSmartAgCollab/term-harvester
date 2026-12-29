@@ -4,3 +4,6 @@
 /examples/dwc/sources
 /examples/food/sources
 /examples/sawgraph/sources
+# SNOMED CT RF2 files and what is built from them (Affiliate Licence)
+/sources/SNOMED_CT/
+/sources/SNOMED_CT.*
