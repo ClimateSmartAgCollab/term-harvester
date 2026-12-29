@@ -3,7 +3,8 @@
 FoodOn is the hub that ties the food reference sources together: each FoodOn
 term lists the USDA FoodData Central foods (USDA_FDC source) and the
 Engineering ToolBox table rows (ETB source) it covers, and sits under its
-FoodOn parent.  A later weave step can then join their values on FoodOn ids.
+FoodOn parent.  Its reference_table: option (source_foodon_tables.py) joins
+their values on FoodOn ids.
 
 Where FoodOn comes from
 -----------------------
@@ -75,8 +76,8 @@ USDA_Multi_Component_Food foods, with the same re-judged match types and
 repairs); the source key is named in ``uses:``.  NDB numbers are reused
 across SR Legacy and Foundation Foods for different foods (9501 is
 "Apples, raw, golden delicious" in SR Legacy and "Apples, honeycrisp" in
-Foundation Foods), so foods are named here by dataset: ``USDA_SR_Food:9003``,
-``USDA_FF_Food:9501``.  The Foundation Foods rows that USDA_Single_Taxon_Food
+Foundation Foods), so foods are named here by dataset: ``usda_sr_food:9003``,
+``usda_ff_food:9501``.  The Foundation Foods rows that USDA_Single_Taxon_Food
 leaves out because SR Legacy uses the same number for another food are kept
 here with their own FoodOn terms.
 
@@ -161,13 +162,13 @@ _OBO = "http://purl.obolibrary.org/obo/"
 _TH = "https://github.com/ClimateSmartAgCollab/term-harvester/"
 PREFIXES = {
     "FOODON": _OBO + "FOODON_",
-    "USDA_SR_Food": _TH + "USDA_SR_Food/",
-    "USDA_FF_Food": _TH + "USDA_FF_Food/",
+    "usda_sr_food": _TH + "USDA_SR_Food/",
+    "usda_ff_food": _TH + "USDA_FF_Food/",
 }
 _FDC_MAP_PREFIXES = {
     "FOODON": _OBO + "FOODON_",
-    "USDA_Single_Taxon_Food": _TH + "USDA_Single_Taxon_Food/",
-    "USDA_Multi_Component_Food": _TH + "USDA_Multi_Component_Food/",
+    "usda_single_taxon_food": _TH + "USDA_Single_Taxon_Food/",
+    "usda_multi_component_food": _TH + "USDA_Multi_Component_Food/",
 }
 
 _ENUMS = ("FOODON_Reference_Food", "FOODON_FDC_Map")
@@ -620,6 +621,278 @@ _CANDIDATE_COLUMNS = ["table", "subject_id", "subject_label", "state_named",
                       "predicate_id", "object_id", "object_label", "confidence",
                       "match_method", "branch", "other_candidates", "via_usda",
                       "agrees_with_usda_route"]
+_USDA_MAPPING_COLUMNS = _MAPPING_COLUMNS + ["reviewer_label"]
+_USDA_CANDIDATE_COLUMNS = ["subject_id", "subject_label", "object_id", "object_label",
+                           "confidence", "match_method", "other_candidates",
+                           "sheet_mappings", "in_mapping_file"]
+
+# USDA foods with nutrient data whose exact FoodOn term the FoodOn / USDA
+# mapping sheet does not give (Damion, 2026-12-29: "Blueberries, raw" has
+# "blueberry (raw)"), judged one at a time where the description is one word
+# away from a FoodOn label or synonym: (USDA food, predicate, FoodOn term, its
+# label, why).  Reviewed by Claude (an LLM) on 2026-12-29 for Damion to check;
+# -c seeds them into the curated USDA mapping file, which then remembers them.
+# A word dropped only says where a sample came from (restaurant, commercial,
+# bottled, a region) or names a variety, ripeness or cut that FoodOn has no
+# term for: those foods stay narrower than the term and are left out here.
+_USDA_FOODON_REVIEWED = [
+    ('usda_ff_food:1001', 'skos:exactMatch', 'FOODON:03302643', 'butter (salted)',
+     "stick is the product's shape"),
+    ('usda_ff_food:1137', 'skos:exactMatch', 'FOODON:03305042', 'chicken egg yolk (dried)',
+     'USDA egg is chicken egg'),
+    ('usda_ff_food:1145', 'skos:exactMatch', 'FOODON:03301777', 'butter (unsalted)',
+     "stick is the product's shape"),
+    ('usda_ff_food:1173', 'skos:exactMatch', 'FOODON:03305612', 'chicken egg white (dried)',
+     'USDA egg is chicken egg'),
+    ('usda_ff_food:7022', 'skos:exactMatch', 'FOODON:03310577', 'beef frankfurter',
+     'unheated: as sold'),
+    ('usda_ff_food:9094', 'skos:exactMatch', 'FOODON:03305104', 'fig (dried)',
+     'uncooked repeats dried'),
+    ('usda_ff_food:9181', 'skos:exactMatch', 'FOODON:03302805', 'cantaloupe (raw)',
+     'melons is the category'),
+    ('usda_ff_food:9297', 'skos:exactMatch', 'FOODON:00004264', 'seedless golden raisin (dried)',
+     'raisins are dried'),
+    ('usda_ff_food:11090', 'skos:exactMatch', 'FOODON:03301713', 'broccoli floret (raw)',
+     'same term as SR Broccoli, raw (11090)'),
+    ('usda_ff_food:11112', 'skos:exactMatch', 'FOODON:03304685', 'red cabbage head (raw)',
+     'cabbage is eaten as the head'),
+    ('usda_ff_food:11130', 'skos:exactMatch', 'FOODON:03304759', 'carrot (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_ff_food:11135', 'skos:exactMatch', 'FOODON:03302732', 'cauliflower floret (raw)',
+     'the edible part is the floret'),
+    ('usda_ff_food:11143', 'skos:exactMatch', 'FOODON:03301727', 'celery stalk (raw)',
+     'the edible part is the stalk'),
+    ('usda_ff_food:11161', 'skos:exactMatch', 'FOODON:03304860', 'collard leaf (raw)',
+     'the edible part is the leaf'),
+    ('usda_ff_food:11215', 'skos:exactMatch', 'FOODON:03305208', 'garlic bulb (raw)',
+     'the edible part is the bulb'),
+    ('usda_ff_food:11233', 'skos:exactMatch', 'FOODON:03304859', 'kale leaf (raw)',
+     'the edible part is the leaf'),
+    ('usda_ff_food:11333', 'skos:exactMatch', 'FOODON:03306726', 'sweet green bell pepper (raw)',
+     'bell peppers are sweet peppers'),
+    ('usda_ff_food:11482', 'skos:exactMatch', 'FOODON:03315223', 'acorn squash (raw)',
+     'winter is the category'),
+    ('usda_ff_food:11485', 'skos:exactMatch', 'FOODON:00002981', 'butternut squash (raw)',
+     'winter is the category'),
+    ('usda_ff_food:11952', 'skos:exactMatch', 'FOODON:00004564', 'radicchio head (raw)',
+     'radicchio is eaten as the head'),
+    ('usda_ff_food:11960', 'skos:exactMatch', 'FOODON:03309388', 'baby carrot root (raw)',
+     'the edible part is the root'),
+    ('usda_ff_food:12014', 'skos:exactMatch', 'FOODON:00005613', 'pumpkin seed (raw)',
+     'pepitas is a synonym'),
+    ('usda_ff_food:12120', 'skos:exactMatch', 'FOODON:03310015', 'filbert nut (raw)',
+     'hazelnut is a synonym'),
+    ('usda_ff_food:12142', 'skos:exactMatch', 'FOODON:03315232', 'pecan nut (raw)',
+     'halves is the cut'),
+    ('usda_ff_food:17224', 'skos:exactMatch', 'FOODON:02021206', 'lamb meat (ground, raw)',
+     'ground lamb is lamb meat'),
+    ('usda_ff_food:100299', 'skos:exactMatch', 'FOODON:00002543', 'oaxaca cheese',
+     'solid: not shredded'),
+    ('usda_ff_food:100301', 'skos:exactMatch', 'FOODON:00002542', 'cotija cheese',
+     'solid: not shredded'),
+    ('usda_ff_food:100332', 'skos:exactMatch', 'FOODON:03309596', 'yellow summer squash (raw)',
+     'includes skin: whole fruit'),
+    ('usda_ff_food:100348', 'skos:exactMatch', 'FOODON:00005193', 'hass avocado (raw)',
+     'peeled: edible portion'),
+    ('usda_ff_food:100359', 'skos:exactMatch', 'FOODON:00004923', 'Tommy Atkins mango (raw)',
+     'peeled: edible portion'),
+    ('usda_ff_food:100376', 'skos:exactMatch', 'FOODON:02020857', 'bison meat (ground, raw)',
+     'ground bison is bison meat'),
+    ('usda_ff_food:100387', 'skos:exactMatch', 'FOODON:03309574', 'rutabaga (raw)',
+     'peeled: edible portion'),
+    ('usda_ff_food:100388', 'skos:exactMatch', 'FOODON:03309584', 'tomatillo (raw)',
+     'dehusked: edible portion'),
+    ('usda_ff_food:100397', 'skos:exactMatch', 'FOODON:03000023', 'jalapeno pepper (raw)',
+     'seeded: edible portion'),
+    ('usda_ff_food:100399', 'skos:exactMatch', 'FOODON:03000129', 'serrano pepper (raw)',
+     'seeded: edible portion'),
+    ('usda_sr_food:1003', 'skos:exactMatch', 'FOODON:03302508', 'butter oil',
+     'butter oil is anhydrous'),
+    ('usda_sr_food:1052', 'skos:exactMatch', 'FOODON:03301796', 'light whipping cream',
+     'fluid repeats cream'),
+    ('usda_sr_food:1095', 'skos:exactMatch', 'FOODON:03304384', 'sweetened condensed milk',
+     'canned is the package'),
+    ('usda_sr_food:1112', 'skos:exactMatch', 'FOODON:00005579', 'acid whey',
+     'fluid: liquid whey'),
+    ('usda_sr_food:1114', 'skos:exactMatch', 'FOODON:00005580', 'sweet whey',
+     'fluid: liquid whey'),
+    ('usda_sr_food:1137', 'skos:exactMatch', 'FOODON:03305042', 'chicken egg yolk (dried)',
+     'USDA egg is chicken egg'),
+    ('usda_sr_food:1153', 'skos:exactMatch', 'FOODON:00005485', 'evaporated milk (with added vitamin A)',
+     'canned is the package'),
+    ('usda_sr_food:1173', 'skos:exactMatch', 'FOODON:03305612', 'chicken egg white (dried)',
+     'USDA egg is chicken egg'),
+    ('usda_sr_food:1323', 'skos:exactMatch', 'FOODON:00005495', 'clarified butter',
+     'ghee is a synonym'),
+    ('usda_sr_food:4001', 'skos:exactMatch', 'FOODON:00005487', 'beef tallow',
+     'fat is the category'),
+    ('usda_sr_food:4513', 'skos:exactMatch', 'FOODON:03310486', 'palm kernel oil',
+     'vegetable oil is the category'),
+    ('usda_sr_food:4572', 'skos:exactMatch', 'FOODON:00003223', 'nutmeg butter',
+     'oil is the category'),
+    ('usda_sr_food:4588', 'skos:closeMatch', 'FOODON:03311725', 'oat bran oil',
+     'oat oil is pressed from the whole kernel, not only the bran'),
+    ('usda_sr_food:4589', 'skos:exactMatch', 'FOODON:03000463', 'cod liver oil',
+     'fish oil is the category'),
+    ('usda_sr_food:4590', 'skos:exactMatch', 'FOODON:00005460', 'herring oil',
+     'fish oil is the category'),
+    ('usda_sr_food:4591', 'skos:exactMatch', 'FOODON:03000465', 'menhaden oil',
+     'fish oil is the category'),
+    ('usda_sr_food:4593', 'skos:exactMatch', 'FOODON:03311599', 'salmon oil',
+     'fish oil is the category'),
+    ('usda_sr_food:4594', 'skos:exactMatch', 'FOODON:03000464', 'sardine oil',
+     'fish oil is the category'),
+    ('usda_sr_food:5143', 'skos:exactMatch', 'FOODON:02020137', 'duck liver (raw)',
+     'domesticated duck'),
+    ('usda_sr_food:5643', 'skos:exactMatch', 'FOODON:02000382', 'ostrich fan fillet (raw)',
+     'the fan is a fillet'),
+    ('usda_sr_food:5655', 'skos:exactMatch', 'FOODON:02000394', 'ostrich tip (raw)',
+     'trimmed is the cut'),
+    ('usda_sr_food:9048', 'skos:exactMatch', 'FOODON:03305149', 'blackberry (frozen)',
+     'unsweetened: plain frozen'),
+    ('usda_sr_food:9054', 'skos:exactMatch', 'FOODON:03302120', 'blueberry (frozen)',
+     'unsweetened: plain frozen'),
+    ('usda_sr_food:9063', 'skos:exactMatch', 'FOODON:00004218', 'sour cherry (raw)',
+     'sour cherries are red'),
+    ('usda_sr_food:9085', 'skos:exactMatch', 'FOODON:03303395', 'zante currant',
+     'zante currants are dried grapes'),
+    ('usda_sr_food:9094', 'skos:exactMatch', 'FOODON:03305104', 'fig (dried)',
+     'uncooked repeats dried'),
+    ('usda_sr_food:9139', 'skos:exactMatch', 'FOODON:03305317', 'guava (raw)',
+     'common guava'),
+    ('usda_sr_food:9143', 'skos:exactMatch', 'FOODON:00005513', 'guava sauce',
+     'guava sauce is cooked'),
+    ('usda_sr_food:9175', 'skos:exactMatch', 'FOODON:00004200', 'mamey apple (raw)',
+     'mammy-apple is a spelling of mamey'),
+    ('usda_sr_food:9181', 'skos:exactMatch', 'FOODON:03302805', 'cantaloupe (raw)',
+     'melons is the category'),
+    ('usda_sr_food:9214', 'skos:exactMatch', 'FOODON:03301829', 'orange juice concentrate (frozen, unsweetened)',
+     'undiluted: as sold'),
+    ('usda_sr_food:9297', 'skos:exactMatch', 'FOODON:00004264', 'seedless golden raisin (dried)',
+     'raisins are dried'),
+    ('usda_sr_food:9309', 'skos:exactMatch', 'FOODON:03304643', 'rhubarb (frozen)',
+     'uncooked repeats frozen'),
+    ('usda_sr_food:9311', 'skos:exactMatch', 'FOODON:00004244', 'roselle calyx (raw)',
+     'the edible part is the calyx'),
+    ('usda_sr_food:10004', 'skos:exactMatch', 'FOODON:00005413', 'pork backfat (raw)',
+     'fresh: not cured'),
+    ('usda_sr_food:10005', 'skos:exactMatch', 'FOODON:02000282', 'pork belly (raw)',
+     'fresh: not cured'),
+    ('usda_sr_food:11018', 'skos:exactMatch', 'FOODON:03301366', 'asparagus (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11031', 'skos:exactMatch', 'FOODON:03000188', 'lima bean (raw, immature)',
+     'immature seeds'),
+    ('usda_sr_food:11100', 'skos:exactMatch', 'FOODON:03301385', 'brussels sprout (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11130', 'skos:exactMatch', 'FOODON:03304759', 'carrot (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11137', 'skos:exactMatch', 'FOODON:03305392', 'cauliflower (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11149', 'skos:exactMatch', 'FOODON:03311502', 'chayote (raw)',
+     'the chayote is the fruit'),
+    ('usda_sr_food:11156', 'skos:exactMatch', 'FOODON:03311167', 'chive leaf (raw)',
+     'the edible part is the leaf'),
+    ('usda_sr_food:11161', 'skos:exactMatch', 'FOODON:03304860', 'collard leaf (raw)',
+     'the edible part is the leaf'),
+    ('usda_sr_food:11235', 'skos:exactMatch', 'FOODON:03311034', 'kale (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11272', 'skos:exactMatch', 'FOODON:03310955', 'mustard greens (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11442', 'skos:exactMatch', 'FOODON:00005239', 'agar (raw)',
+     'seaweed is the category'),
+    ('usda_sr_food:11445', 'skos:exactMatch', 'FOODON:00004358', 'kelp (raw)',
+     'seaweed is the category'),
+    ('usda_sr_food:11446', 'skos:exactMatch', 'FOODON:00005353', 'laver (raw)',
+     'seaweed is the category'),
+    ('usda_sr_food:11482', 'skos:exactMatch', 'FOODON:03315223', 'acorn squash (raw)',
+     'winter is the category'),
+    ('usda_sr_food:11485', 'skos:exactMatch', 'FOODON:00002981', 'butternut squash (raw)',
+     'winter is the category'),
+    ('usda_sr_food:11489', 'skos:exactMatch', 'FOODON:03000076', 'hubbard squash (raw)',
+     'winter is the category'),
+    ('usda_sr_food:11492', 'skos:exactMatch', 'FOODON:03000078', 'spaghetti squash (raw)',
+     'winter is the category'),
+    ('usda_sr_food:11507', 'skos:exactMatch', 'FOODON:03301717', 'sweet potato (raw)',
+     'unprepared repeats raw'),
+    ('usda_sr_food:11574', 'skos:exactMatch', 'FOODON:03310956', 'turnip greens (frozen)',
+     'unprepared repeats frozen'),
+    ('usda_sr_food:11595', 'skos:exactMatch', 'FOODON:03000163', 'winged bean (raw, immature)',
+     'immature seeds'),
+    ('usda_sr_food:11663', 'skos:exactMatch', 'FOODON:00005238', 'agar (dried)',
+     'seaweed is the category'),
+    ('usda_sr_food:11667', 'skos:exactMatch', 'FOODON:00005240', 'spirulina (dried)',
+     'seaweed is the category'),
+    ('usda_sr_food:11978', 'skos:exactMatch', 'FOODON:00002994', 'ancho pepper',
+     'anchos are dried'),
+    ('usda_sr_food:11982', 'skos:exactMatch', 'FOODON:00005363', 'pasilla pepper',
+     'pasillas are dried'),
+    ('usda_sr_food:12120', 'skos:exactMatch', 'FOODON:03310015', 'filbert nut (raw)',
+     'hazelnut is a synonym; raw form, no state named'),
+    ('usda_sr_food:12169', 'skos:exactMatch', 'FOODON:03304154', 'sesame seed paste',
+     'sesame butter is the paste'),
+    ('usda_sr_food:13348', 'skos:exactMatch', 'FOODON:03305825', 'corned beef (canned)',
+     'corned beef is cured'),
+    ('usda_sr_food:16001', 'skos:exactMatch', 'FOODON:00005276', 'adzuki bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16016', 'skos:exactMatch', 'FOODON:00005277', 'black turtle bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16024', 'skos:exactMatch', 'FOODON:00005278', 'great northern bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16030', 'skos:exactMatch', 'FOODON:00005270', 'Red California kidney bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16032', 'skos:exactMatch', 'FOODON:00005280', 'red kidney bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16037', 'skos:exactMatch', 'FOODON:03000191', 'navy bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16040', 'skos:exactMatch', 'FOODON:03000192', 'pink bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16042', 'skos:exactMatch', 'FOODON:03000193', 'pinto bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16047', 'skos:exactMatch', 'FOODON:03000195', 'yellow bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16049', 'skos:exactMatch', 'FOODON:03000194', 'white bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16067', 'skos:exactMatch', 'FOODON:03000199', 'hyacinth bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16080', 'skos:exactMatch', 'FOODON:03000197', 'mung bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16108', 'skos:exactMatch', 'FOODON:03000207', 'soybean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16135', 'skos:exactMatch', 'FOODON:03000198', 'winged bean (raw, mature)',
+     'mature seeds'),
+    ('usda_sr_food:16144', 'skos:exactMatch', 'FOODON:03000116', 'pink lentil (raw)',
+     'pink and red lentil are one food'),
+    ('usda_sr_food:17330', 'skos:exactMatch', 'FOODON:02020857', 'bison meat (ground, raw)',
+     'game meat is the category'),
+    ('usda_sr_food:17338', 'skos:exactMatch', 'FOODON:02021430', 'elk meat (ground, raw)',
+     'game meat is the category'),
+    ('usda_sr_food:17343', 'skos:exactMatch', 'FOODON:02022294', 'deer meat (ground, raw)',
+     'game meat is the category'),
+    ('usda_sr_food:19034', 'skos:exactMatch', 'FOODON:00005504', 'popcorn (air-popped)',
+     'snacks is the category'),
+    ('usda_sr_food:20037', 'skos:exactMatch', 'FOODON:00004373', 'long-grain brown rice kernel (cooked)',
+     'rice is the kernel'),
+    ('usda_sr_food:20060', 'skos:exactMatch', 'FOODON:03306185', 'rice bran',
+     'crude: unprocessed bran'),
+    ('usda_sr_food:20068', 'skos:exactMatch', 'FOODON:00003146', 'tapioca pearls',
+     'tapioca pearls are sold dry'),
+    ('usda_sr_food:20071', 'skos:exactMatch', 'FOODON:03309946', 'hard red spring wheat kernel',
+     'wheat is the kernel'),
+    ('usda_sr_food:20076', 'skos:exactMatch', 'FOODON:00003416', 'durum wheat kernel',
+     'wheat is the kernel (not the plant)'),
+    ('usda_sr_food:20077', 'skos:exactMatch', 'FOODON:03304608', 'wheat bran',
+     'crude: unprocessed bran'),
+    ('usda_sr_food:20078', 'skos:exactMatch', 'FOODON:03301595', 'wheat germ',
+     'crude: unprocessed germ'),
+    ('usda_sr_food:20080', 'skos:exactMatch', 'FOODON:03302340', 'whole wheat flour',
+     'whole-grain wheat flour is whole wheat flour'),
+    ('usda_sr_food:20089', 'skos:exactMatch', 'FOODON:00005623', 'wild rice kernel (cooked)',
+     'rice is the kernel'),
+    ('usda_sr_food:35063', 'skos:exactMatch', 'FOODON:03000183', 'alaska wild-rhubarb leaf',
+     'Alaska Native is the data source'),
+    ('usda_sr_food:48052', 'skos:exactMatch', 'FOODON:03310809', 'wheat gluten',
+     'vital wheat gluten is wheat gluten'),
+]
 
 
 # ---------------------------------------------------------------------------
@@ -633,6 +906,12 @@ def _zip_path(key):
 def mapping_file(key=DEFAULT_KEY, source=None):
     """Path of the curated ETB -> FoodOn SSSOM file."""
     name = (source or {}).get("mapping_file") or f"{key}_mappings.tsv"
+    return name if os.path.dirname(name) else os.path.join("sources", name)
+
+
+def usda_mapping_file(key=DEFAULT_KEY, source=None):
+    """Path of the curated USDA food -> FoodOn SSSOM file."""
+    name = (source or {}).get("usda_mapping_file") or f"{key}_usda_mappings.tsv"
     return name if os.path.dirname(name) else os.path.join("sources", name)
 
 
@@ -1221,7 +1500,7 @@ def _usda_foods(ukey, usrc):
 
 
 def _usda_curie(nkey, food):
-    return f"USDA_{'FF' if food.get('db') == 'Foundation Foods' else 'SR'}_Food:{nkey}"
+    return f"usda_{'ff' if food.get('db') == 'Foundation Foods' else 'sr'}_food:{nkey}"
 
 
 def _via_usda(foods, mc_foods):
@@ -1349,6 +1628,169 @@ def etb_foodon_mappings(path):
 
 
 # ---------------------------------------------------------------------------
+# Matching USDA food descriptions to FoodOn
+# ---------------------------------------------------------------------------
+# USDA descriptions put the food first and its qualifiers after commas
+# ("Blueberries, raw", "Fish, haddock, raw").  A food maps exactly to a FoodOn
+# term whose label (else synonym) has the same words in any order, singular,
+# ignoring a leading category word ("Spices", "Nuts", "Fish", ...).  Where
+# the description names no state and the term has a raw form, the raw form is
+# taken (natural semantics, as for ETB rows), except for processed products.
+
+_USDA_BOILER_RE = re.compile(r"\s*\(includes foods for usda's food distribution program\)",
+                             re.I)
+_USDA_CATEGORY_WORDS = {"spices", "nuts", "seeds", "fish", "beverages", "crustaceans",
+                        "mollusks", "game meat"}
+_BAG_STOP = {"and", "or", "of", "the", "in"}
+_USDA_NUTRIENT_TABLES = ("USDA_FF_Analytic_Nutrients", "USDA_SR_Analytic_Nutrients",
+                         "USDA_FF_Derived_Nutrients", "USDA_SR_Derived_Nutrients")
+
+
+def _bag(text):
+    text = _norm(text.replace("(", " ").replace(")", " "))
+    return frozenset(w for w in text.split() if w not in _BAG_STOP)
+
+
+def usda_table_foods(zip_path):
+    """{usda_sr_food / usda_ff_food CURIE: description} of the foods in the USDA
+    source's nutrient tables (4 header rows; NDB number and description columns).
+    Table members are matched in any case (usda_ff_analytic_nutrients.tsv)."""
+    out = {}
+    if not zip_path or not os.path.exists(zip_path):
+        return out
+    with zipfile.ZipFile(zip_path) as z:
+        names = {n.lower(): n for n in z.namelist()}
+        for t in _USDA_NUTRIENT_TABLES:
+            member = names.get(f"{t}.tsv".lower())
+            if not member:
+                continue
+            dataset = "usda_ff_food" if t.startswith("USDA_FF") else "usda_sr_food"
+            rows = list(csv.reader(io.StringIO(z.read(member).decode("utf-8")),
+                                   delimiter="\t"))
+            for r in rows[4:]:
+                ndb = usda._ndb_key(r[0] if r else "")
+                if ndb and len(r) > 2:
+                    out.setdefault(f"{dataset}:{ndb}", r[2])
+    return out
+
+
+class _UsdaMatcher:
+    """Exact FoodOn terms for USDA food descriptions, by word bags."""
+
+    def __init__(self, fo, allowed):
+        self.fo = fo
+        self.label_idx = collections.defaultdict(set)
+        self.syn_idx = collections.defaultdict(set)
+        for t in allowed:
+            if fo.label.get(t):
+                self.label_idx[_bag(fo.label[t])].add(t)
+            for n in fo.synonyms.get(t, ()):
+                self.syn_idx[_bag(n)].add(t)
+
+    def match(self, desc):
+        """(terms, confidence, method) for a description; ([], "", "") if none."""
+        d = _USDA_BOILER_RE.sub("", desc or "").strip()
+        parts = [p.strip() for p in d.split(",") if p.strip()]
+        bags = [_bag(d)]
+        if len(parts) > 1 and parts[0].lower() in _USDA_CATEGORY_WORDS:
+            bags.append(_bag(", ".join(parts[1:])))
+        for idx, conf, how in ((self.label_idx, "high", "label"),
+                               (self.syn_idx, "medium", "synonym")):
+            for b in bags:
+                ts = sorted(idx.get(b) or ())
+                if ts:
+                    if (len(ts) == 1 and not _STATE_RE.search(d)
+                            and not _PROCESSED_RE.search(d.lower())):
+                        raw = sorted(self.label_idx.get(_bag(self.fo.label.get(ts[0], ""))
+                                                        | {"raw"}) or ())
+                        if len(raw) == 1:
+                            return raw, "medium", f"{how}, raw form (no state named)"
+                    return ts, conf, how
+        return [], "", ""
+
+
+def usda_candidates(fo, allowed, table_foods, sheet_exact, sheet_maps, curated):
+    """Review rows for USDA foods with nutrient data and no exact FoodOn term in
+    the mapping sheet: the matcher's term (if one), and the sheet's mappings."""
+    m = _UsdaMatcher(fo, allowed)
+    rows = []
+    for food in sorted(table_foods, key=lambda c: (c.split(":")[0], usda._natural_key(c))):
+        if food in sheet_exact:
+            continue
+        ts, conf, how = m.match(table_foods[food])
+        rows.append({
+            "subject_id": food, "subject_label": table_foods[food],
+            "object_id": ts[0] if len(ts) == 1 else "",
+            "object_label": fo.label.get(ts[0], "") if len(ts) == 1 else "",
+            "confidence": conf if len(ts) == 1 else ("low" if ts else ""),
+            "match_method": how + (" (several terms)" if len(ts) > 1 else ""),
+            "other_candidates": "; ".join(f"{t} {fo.label.get(t, '')}" for t in ts[1:]
+                                          if len(ts) > 1) if len(ts) > 1 else "",
+            "sheet_mappings": "; ".join(f"{p} {t}" for p, t in sheet_maps.get(food, ())),
+            "in_mapping_file": "yes" if food in curated else "",
+        })
+    return rows
+
+
+def seed_usda_mappings(candidates, fo):
+    """Curated USDA SSSOM rows: the reviewed list, then unique label (high) and
+    synonym or raw-form (medium) matches of foods the list leaves out."""
+    out, seen = [], set()
+    for sid, pred, oid, olabel, why in _USDA_FOODON_REVIEWED:
+        seen.add(sid)
+        out.append({"subject_id": sid, "subject_label": "", "predicate_id": pred,
+                    "object_id": oid, "object_label": fo.label.get(oid, olabel),
+                    "mapping_justification": "semapv:LexicalMatching",
+                    "confidence": "medium", "comment": why,
+                    "reviewer_label": "Claude (LLM) review, 2026-12-29"})
+    labels = {r["subject_id"]: r["subject_label"] for r in candidates}
+    for r in out:
+        r["subject_label"] = labels.get(r["subject_id"], "")
+    for r in candidates:
+        if r["subject_id"] in seen or not r["object_id"]:
+            continue
+        if r["confidence"] not in ("high", "medium"):
+            continue
+        out.append({"subject_id": r["subject_id"], "subject_label": r["subject_label"],
+                    "predicate_id": "skos:exactMatch", "object_id": r["object_id"],
+                    "object_label": r["object_label"],
+                    "mapping_justification": "semapv:LexicalMatching",
+                    "confidence": r["confidence"], "comment": r["match_method"],
+                    "reviewer_label": ""})
+    out.sort(key=lambda r: (r["subject_id"].split(":")[0],
+                            usda._natural_key(r["subject_id"])))
+    return out
+
+
+def usda_curated(path):
+    """{USDA food CURIE: [(predicate, FoodOn CURIE, object label)]} from the file."""
+    out = collections.defaultdict(list)
+    for r in read_mappings(path):
+        pred = r["predicate_id"].strip()
+        if pred not in _PREDICATE_SLOTS:
+            print(f"  Warning: {r['subject_id']}: unknown predicate {pred}", file=sys.stderr)
+            continue
+        out[r["subject_id"].strip()].append(
+            (pred, r["object_id"].strip(), (r.get("object_label") or "").strip()))
+    return out
+
+
+def _sheet_usda_maps(foods, other_foods, mc_foods):
+    """({food CURIE with an exact FoodOn term}, {food CURIE: [(match, FoodOn CURIE)]})."""
+    exact, maps = set(), collections.defaultdict(list)
+    for group in (foods, other_foods, mc_foods):
+        for nkey, food in group.items():
+            curie = _usda_curie(nkey, food)
+            for slot in _MAPPING_SLOTS:
+                for fid in food["maps"].get(slot) or []:
+                    if fid.startswith("FOODON:"):
+                        maps[curie].append((slot.split("_")[0], fid))
+                        if slot == "exact_mappings":
+                            exact.add(curie)
+    return exact, maps
+
+
+# ---------------------------------------------------------------------------
 # Enumerations
 # ---------------------------------------------------------------------------
 
@@ -1357,8 +1799,11 @@ def _term_key(curie):
 
 
 def _build_reference_food(key, fo, allowed, roots, food_material, mappings,
-                          foods, other_foods, mc_foods, draft_labels):
-    """The FOODON_Reference_Food enum dict."""
+                          foods, other_foods, mc_foods, draft_labels, usda_rows=None):
+    """The FOODON_Reference_Food enum dict.  usda_rows (the curated USDA file:
+    {food: [(predicate, FoodOn CURIE, label)]}) replaces the sheet's mapping of
+    a food to the same FoodOn term and adds the rest."""
+    usda_rows = usda_rows or {}
     terms = collections.defaultdict(lambda: collections.defaultdict(list))
     sheet_labels = {}
     n_usda = n_etb = 0
@@ -1366,9 +1811,10 @@ def _build_reference_food(key, fo, allowed, roots, food_material, mappings,
         for nkey in sorted(group, key=usda._natural_key):
             food = group[nkey]
             curie = _usda_curie(nkey, food)
+            curated_terms = {fid for _p, fid, _l in usda_rows.get(curie, ())}
             for slot in _MAPPING_SLOTS:
                 for fid in food["maps"].get(slot) or []:
-                    if not fid.startswith("FOODON:"):
+                    if not fid.startswith("FOODON:") or fid in curated_terms:
                         continue
                     rslot = usda._FDC_MAP_REVERSE[slot]
                     if curie not in terms[fid][rslot]:
@@ -1380,6 +1826,14 @@ def _build_reference_food(key, fo, allowed, roots, food_material, mappings,
             for fid, lab in (food.get("labels") or {}).items():
                 if lab:
                     sheet_labels.setdefault(fid, lab)
+    for curie in sorted(usda_rows, key=lambda c: (c.split(":")[0], usda._natural_key(c))):
+        for pred, fid, lab in usda_rows[curie]:
+            rslot = _PREDICATE_SLOTS[pred][1]
+            if curie not in terms[fid][rslot]:
+                terms[fid][rslot].append(curie)
+                n_usda += 1
+            if lab:
+                sheet_labels.setdefault(fid, lab)
     for r in mappings:
         rslot = _PREDICATE_SLOTS.get(r["predicate_id"].strip(), (None, None))[1]
         fid = r["object_id"].strip()
@@ -1461,8 +1915,8 @@ def _build_reference_food(key, fo, allowed, roots, food_material, mappings,
         "name": "FOODON_Reference_Food",
         "title": "FoodOn reference food",
         "description": (
-            "FoodOn terms that USDA FoodData Central foods (SR Legacy as USDA_SR_Food, "
-            "Foundation Foods as USDA_FF_Food, by NDB number) and Engineering ToolBox "
+            "FoodOn terms that USDA FoodData Central foods (SR Legacy as usda_sr_food, "
+            "Foundation Foods as usda_ff_food, by NDB number) and Engineering ToolBox "
             "table rows map to, under their FoodOn parents (is_a; further parents in "
             "mixins) up to food material and organism material. Mappings are seen from "
             "the FoodOn term: a food or row whose FoodOn term is broader is in "
@@ -1491,7 +1945,7 @@ def _build_foodon_fdc_map(source, foods, mc_foods):
             if label:
                 t["labels"][label] = t["labels"].get(label, 0) + 1
             slot = usda._FDC_MAP_REVERSE[m["slot"]]
-            curie = f"USDA_Single_Taxon_Food:{nkey}"
+            curie = f"usda_single_taxon_food:{nkey}"
             if curie not in t["maps"].setdefault(slot, []):
                 t["maps"][slot].append(curie)
     for nkey in sorted(mc_foods or {}, key=usda._natural_key):
@@ -1505,7 +1959,7 @@ def _build_foodon_fdc_map(source, foods, mc_foods):
                 if label:
                     t["labels"][label] = t["labels"].get(label, 0) + 1
                 slot = usda._FDC_MAP_REVERSE[fslot]
-                curie = f"USDA_Multi_Component_Food:{nkey}"
+                curie = f"usda_multi_component_food:{nkey}"
                 if curie not in t["maps"].setdefault(slot, []):
                     t["maps"][slot].append(curie)
 
@@ -1650,11 +2104,41 @@ def process_foodon_reference_source(key, source, config_file=MENU_CONFIG, locale
         print(f"  Note: {len(stale)} rows of {mfile} name ETB rows not in "
               f"{etb.ZIP_PATH}: {', '.join(stale[:5])}{' ...' if len(stale) > 5 else ''}")
 
+    # USDA foods with nutrient data that the sheet gives no exact FoodOn term:
+    # matcher candidates (review table, every -c) and the curated USDA file
+    # (seeded once, then only read).
+    usda_rows = {}
+    if ukey:
+        table_foods = usda_table_foods(f"sources/{ukey}.zip")
+        sheet_exact, sheet_maps = _sheet_usda_maps(foods, other_foods, mc_foods)
+        ufile = usda_mapping_file(key, source)
+        ucands = usda_candidates(fo, allowed, table_foods, sheet_exact, sheet_maps,
+                                 usda_curated(ufile))
+        upath = f"sources/{key}_usda_candidates.tsv"
+        _write_tsv(upath, _USDA_CANDIDATE_COLUMNS, ucands)
+        n_found = sum(1 for r in ucands if r["object_id"])
+        print(f"  Wrote {upath}: {len(ucands)} USDA foods with nutrient data and no exact "
+              f"FoodOn term in the mapping sheet; {n_found} with an exact candidate")
+        if not os.path.exists(ufile):
+            seeded = seed_usda_mappings(ucands, fo)
+            _write_tsv(ufile, _USDA_MAPPING_COLUMNS, seeded)
+            print(f"  Seeded {ufile} with {len(seeded)} USDA food to FoodOn mappings "
+                  f"(reviewed list, then label, synonym and raw-form matches); edit it "
+                  f"to review")
+        usda_rows = usda_curated(ufile)
+        new = [r for r in ucands if r["object_id"] and r["subject_id"] not in usda_rows]
+        if new:
+            print(f"  Note: {len(new)} exact candidates in {upath} are not in {ufile} "
+                  f"(in_mapping_file empty); copy the ones you accept")
+        if not table_foods:
+            print(f"  Warning: no nutrient tables in sources/{ukey}.zip; USDA candidates "
+                  f"skipped", file=sys.stderr)
+
     enums = {}
     if "FOODON_Reference_Food" in wanted:
         enums["FOODON_Reference_Food"] = _build_reference_food(
             key, fo, allowed, roots, food_material, mappings,
-            foods, other_foods, mc_foods, draft_labels)
+            foods, other_foods, mc_foods, draft_labels, usda_rows)
     if "FOODON_FDC_Map" in wanted:
         e = _build_foodon_fdc_map(source, foods, mc_foods)
         if e:
@@ -1690,6 +2174,11 @@ def process_foodon_reference_source(key, source, config_file=MENU_CONFIG, locale
         yaml.dump(schema, f, Dumper=IndentedDumper, default_flow_style=False, sort_keys=False)
     print(f"  Written {len(enums)} enum(s) to {yaml_path}")
     update_source_config(key, {"prefixes": dict(prefixes)}, config_file)
+    if source.get("reference_table"):
+        # FoodOn reference tables (source_foodon_tables.py), built from this
+        # source's output: sources/{key}_Tables.zip.
+        from source_foodon_tables import build_reference_tables
+        build_reference_tables(key, source, config_file)
 
 
 # ---------------------------------------------------------------------------

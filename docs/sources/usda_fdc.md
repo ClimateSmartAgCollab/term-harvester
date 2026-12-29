@@ -50,7 +50,7 @@ publishes no IRIs for nutrients, so no `meaning` is set on them.
         title: Alanine
         is_a: amino acid
         exact_mappings:
-          - USDA_SR_Nutrient:513
+          - usda_sr_nutrient:513
         unit:
           ucum_code: g
 ```
@@ -60,7 +60,7 @@ prefix expands to
 `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` by
 default, and the `USDA_FDC_Nutrient` prefix used by the reverse mapping (below) to
 `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/`; set
-`prefix_dict: {USDA_SR_Nutrient: ..., USDA_FDC_Nutrient: ...}` in the config entry to
+`prefix_dict: {usda_sr_nutrient: ..., usda_fdc_nutrient: ...}` in the config entry to
 use other namespaces.
 
 FDC units map to UCUM as follows; units that FDC qualifies with an equivalence
@@ -106,7 +106,7 @@ Config options adjust the result:
   USDA_FDC_Reference_Terms:
     enums: [USDA_FDC_Nutrient, USDA_SR_Nutrient, CDNO_Nutrient, USDA_Food_Category,
             USDA_FDC_Derivation, USDA_Single_Taxon_Food, USDA_Multi_Component_Food,
-            Reference_Enumeration]
+            Reference_Variable]
     slots: all                    # a menu slot per enum, gathered into SlotLibrary
     branches: [macronutrient, micronutrient]   # leave out "other food component"
     nutrient_classes:           # overrides, by FDC nutrient id or exact name
@@ -127,7 +127,7 @@ enumerations alone.
 their legacy USDA Standard Reference (SR) nutrient number, the `nutrient_nbr`
 column.  Each key is the number (e.g. `203`), its `title` is the FDC nutrient
 name, its `exact_mappings` give the FDC nutrient id as a `USDA_FDC_Nutrient` CURIE
-(`USDA_FDC_Nutrient:1003` on SR number `203`), and its `unit` the UCUM code
+(`usda_fdc_nutrient:1003` on SR number `203`), and its `unit` the UCUM code
 as above.  Values are in
 numeric order with no hierarchy.  FDC's group-header rows and the newer FDC
 nutrients that have no SR number are left out.
@@ -148,7 +148,7 @@ CDNO component class where CDNO has no ChEBI term:
         related_mappings:
           - CDNO:0200076
         exact_mappings:
-          - USDA_FDC_Nutrient:1265
+          - usda_fdc_nutrient:1265
 ```
 
 `related_mappings` holds the CDNO "concentration of ... in material entity"
@@ -242,7 +242,7 @@ grouped with `is_a` under their USDA food category, the sheet's
 `object_category`.  Those names are the FDC food category names, matched
 without regard to case, so each category value is keyed by its FDC category
 code and title as in `USDA_Food_Category`, with `exact_mappings` to that value
-(`USDA_Food_Category:1300`).  A name that is not an FDC category is kept as its
+(`usda_food_category:1300`).  A name that is not an FDC category is kept as its
 own value, keyed by the name, with a warning.  The single taxon level goes on
 each food as the annotation `single_taxon`.  The sheet's `single taxon` column
 is a 0 to 7 scale, described at the top of its Stats tab:
@@ -343,7 +343,7 @@ separate taro leaf and taro shoot foods).
       '0100':
         title: Dairy and Egg Products
         exact_mappings:
-          - USDA_Food_Category:0100
+          - usda_food_category:0100
       '1138':
         title: Egg, duck, whole, fresh, raw
         is_a: '0100'
@@ -436,7 +436,7 @@ The same foods keyed by FoodOn term, `FOODON_FDC_Map`, are built by the
 [FoodOn reference ingredients source](#foodon-reference-ingredients-foodon_reference_ingredient-foodon_ref)
 (`FOODON_Reference_Ingredient`), which reads this source's foods.
 
-**`Reference_Enumeration`** (title "Reference Enumeration") lists the physical
+**`Reference_Variable`** (title "Reference Variable") lists the physical
 variables that the reference data tables give values in, each with its unit as
 a UCUM code and, where OLS gave one, an ontology term in `meaning`.  Variables
 of one kind sit under a group value (`is_a`).
@@ -449,7 +449,7 @@ of one kind sit under a group value (`is_a`).
 | | bulk density | `kg/m3` | NCIT:C134260 (Powder Bulk Density) | ETB bulk density |
 | | household measure density | `g/mL` | | FDC portion tables (`USDA_FF_Portions`, `USDA_SR_Portions`) and their per-food medians (`USDA_FF_Household_Density`, `USDA_SR_Household_Density`) |
 | | pH | `[pH]` | NCIT:C45997 | ETB pH |
-| water content (AGROVOC:c_4886) | before drying | `%` | | ETB water content |
+| water content (AGROVOC:c_4886) | before drying | `%` | exact mapping `usda_fdc_nutrient:1051` (water, g per 100 g) | ETB water content; a [FoodOn reference table](foodon_tables.md) also draws on FDC water |
 | | after drying | `%` | | ETB water content |
 | | true nutrient retention factor | `%` | FOODON:00003843 | USDA Nutrient Retention Factor table (`USDA_NRF`) |
 
@@ -556,7 +556,7 @@ NDB_number	fdc_id	description	food category	seq_num	amount	measure unit	measure 
 ```
 
 The household density tables, `USDA_FF_Household_Density.tsv` and
-`USDA_SR_Household_Density.tsv`, give one value per food for the weave: the
+`USDA_SR_Household_Density.tsv`, give one value per food for the FoodOn reference tables: the
 median of the household densities of the food's cup measures, or, where it has
 none, of its other volume measures (tablespoon, teaspoon, fl oz, cubic inch).
 Each row also gives the min and max of those densities, how many measures they
@@ -585,7 +585,7 @@ the protein value calculated):
 ```
 food	food	food	food	nutrient: lipid	nutrient: protein
 NDB_number	fdc_id	description	food category	Total lipid (fat)	Protein
-		rdfs:label		USDA_FDC_Nutrient:1004	USDA_FDC_Nutrient:1003
+		rdfs:label		usda_fdc_nutrient:1004	usda_fdc_nutrient:1003
 				g/(100.g)	g/(100.g)
 1088	2259792	Buttermilk, low fat	0100	1.081	
 ```
@@ -622,7 +622,7 @@ release of 2026-11-17.  Regenerating with newer releases can change them.
 | `USDA_FDC_Derivation` | 74 (64 derivations + 10 sources) | FDC derivation code (`NC`) | `food_nutrient_derivation.csv`, `food_nutrient_source.csv` (SR Legacy zip) |
 | `USDA_Single_Taxon_Food` | 4330 (4307 foods + 23 food categories) | NDB number (`1138`) | FoodOn / USDA mapping sheet, Complete Mappings tab |
 | `USDA_Multi_Component_Food` | 21 (13 foods + 8 food categories) | NDB number (`4025`) | the same sheet (single taxon 0) and the Engineering ToolBox tables |
-| `Reference_Enumeration` | 10 (8 variables + 2 groups) | variable name (`ph`) | built by hand |
+| `Reference_Variable` | 10 (8 variables + 2 groups) | variable name (`ph`) | built by hand |
 
 ### `USDA_Single_Taxon_Food` by food category
 
@@ -1030,7 +1030,7 @@ starch and the materials that are not food (coal, cork, earth, wood and others).
 
 `FOODON`, `USDA_Food_Category` and the four ETB prefixes are added when
 `USDA_Single_Taxon_Food` or `USDA_Multi_Component_Food` is built, and `AGROVOC`, `NCIT`
-and `FOODON` when `Reference_Enumeration` is.  USDA publishes no IRIs for FDC nutrient
+and `FOODON` when `Reference_Variable` is.  USDA publishes no IRIs for FDC nutrient
 ids, SR numbers or food category codes, so `USDA_FDC_Nutrient`, `USDA_SR_Nutrient` and
 `USDA_Food_Category` expand under term-harvester namespaces by default; `prefix_dict` in
 the config entry overrides them.
@@ -1085,22 +1085,22 @@ configuration, not one compound, so it is broader than the chemical mapped:
 
 | `CDNO_Nutrient` value | `broad_mappings` | FDC name |
 |---|---|---|
-| `CHEBI_131693` 7,10,13,16-docosatetraenoic acid | `USDA_FDC_Nutrient:1411` | PUFA 22:4 |
-| `CHEBI_32425` (11Z)-icos-11-enoic acid | `USDA_FDC_Nutrient:2012` | MUFA 20:1 c |
-| `CHEBI_44247` (15Z)-tetracosenoic acid | `USDA_FDC_Nutrient:1312` | MUFA 24:1 c |
-| `CHEBI_32389` all-cis-octadeca-6,9,12,15-tetraenoic acid | `USDA_FDC_Nutrient:1276` | PUFA 18:4 |
-| `CHEBI_36005` docosahexaenoic acid | `USDA_FDC_Nutrient:1272` | PUFA 22:6 n-3 (DHA) |
-| `CHEBI_61204` docosapentaenoic acid | `USDA_FDC_Nutrient:1280` | PUFA 22:5 n-3 (DPA) |
-| `CHEBI_27997` elaidic acid | `USDA_FDC_Nutrient:1304` | TFA 18:1 t |
-| `CHEBI_72850` icosadienoic acid | `USDA_FDC_Nutrient:1313` | PUFA 20:2 n-6 c,c |
-| `CHEBI_36006` icosapentaenoic acid | `USDA_FDC_Nutrient:1278` | PUFA 20:5 n-3 (EPA) |
-| `CHEBI_25048` linolenic acid | `USDA_FDC_Nutrient:1270` | PUFA 18:3 |
-| `CHEBI_27781` myristoleic acid | `USDA_FDC_Nutrient:2009` | MUFA 14:1 c |
-| `CHEBI_16196` oleic acid | `USDA_FDC_Nutrient:1315` | MUFA 18:1 c |
-| `CHEBI_59265` palmitelaidic acid | `USDA_FDC_Nutrient:1303` | TFA 16:1 t |
-| `CHEBI_28716` palmitoleic acid | `USDA_FDC_Nutrient:1314` | MUFA 16:1 c |
-| `CHEBI_36023` vaccenic acid | `USDA_FDC_Nutrient:1412` | MUFA 18:1-11 t (18:1t n-7) |
-| `CHEBI_36023` vaccenic acid | `USDA_FDC_Nutrient:1413` | MUFA 18:1-11 c (18:1c n-7) |
+| `CHEBI_131693` 7,10,13,16-docosatetraenoic acid | `usda_fdc_nutrient:1411` | PUFA 22:4 |
+| `CHEBI_32425` (11Z)-icos-11-enoic acid | `usda_fdc_nutrient:2012` | MUFA 20:1 c |
+| `CHEBI_44247` (15Z)-tetracosenoic acid | `usda_fdc_nutrient:1312` | MUFA 24:1 c |
+| `CHEBI_32389` all-cis-octadeca-6,9,12,15-tetraenoic acid | `usda_fdc_nutrient:1276` | PUFA 18:4 |
+| `CHEBI_36005` docosahexaenoic acid | `usda_fdc_nutrient:1272` | PUFA 22:6 n-3 (DHA) |
+| `CHEBI_61204` docosapentaenoic acid | `usda_fdc_nutrient:1280` | PUFA 22:5 n-3 (DPA) |
+| `CHEBI_27997` elaidic acid | `usda_fdc_nutrient:1304` | TFA 18:1 t |
+| `CHEBI_72850` icosadienoic acid | `usda_fdc_nutrient:1313` | PUFA 20:2 n-6 c,c |
+| `CHEBI_36006` icosapentaenoic acid | `usda_fdc_nutrient:1278` | PUFA 20:5 n-3 (EPA) |
+| `CHEBI_25048` linolenic acid | `usda_fdc_nutrient:1270` | PUFA 18:3 |
+| `CHEBI_27781` myristoleic acid | `usda_fdc_nutrient:2009` | MUFA 14:1 c |
+| `CHEBI_16196` oleic acid | `usda_fdc_nutrient:1315` | MUFA 18:1 c |
+| `CHEBI_59265` palmitelaidic acid | `usda_fdc_nutrient:1303` | TFA 16:1 t |
+| `CHEBI_28716` palmitoleic acid | `usda_fdc_nutrient:1314` | MUFA 16:1 c |
+| `CHEBI_36023` vaccenic acid | `usda_fdc_nutrient:1412` | MUFA 18:1-11 t (18:1t n-7) |
+| `CHEBI_36023` vaccenic acid | `usda_fdc_nutrient:1413` | MUFA 18:1-11 c (18:1c n-7) |
 
 Note: `MUFA 18:1-11 c` (1413) is cis-vaccenic acid, while `CHEBI:36023` vaccenic acid is
 the trans isomer; a separate cis-vaccenic term may fit it better.
@@ -1109,18 +1109,18 @@ the trans isomer; a separate cis-vaccenic term may fit it better.
 
 | `CDNO_Nutrient` value | `narrow_mappings` | FDC name |
 |---|---|---|
-| `CHEBI_15354` choline | `USDA_FDC_Nutrient:1195` | Choline, from phosphocholine |
-| `CHEBI_15354` choline | `USDA_FDC_Nutrient:1196` | Choline, from phosphotidyl choline |
-| `CHEBI_15354` choline | `USDA_FDC_Nutrient:1197` | Choline, from glycerophosphocholine |
-| `CHEBI_15354` choline | `USDA_FDC_Nutrient:1199` | Choline, from sphingomyelin |
-| `CHEBI_17015` riboflavin | `USDA_FDC_Nutrient:1244` | Riboflavin, added |
-| `CHEBI_17015` riboflavin | `USDA_FDC_Nutrient:1250` | Riboflavin, intrinsic |
-| `CHEBI_176783` vitamin C | `USDA_FDC_Nutrient:1163` | Vitamin C, reduced ascorbic acid |
-| `CHEBI_176783` vitamin C | `USDA_FDC_Nutrient:1164` | Vitamin C, dehydro ascorbic acid |
-| `CHEBI_176783` vitamin C | `USDA_FDC_Nutrient:1241` | Vitamin C, added |
-| `CHEBI_176783` vitamin C | `USDA_FDC_Nutrient:1247` | Vitamin C, intrinsic |
-| `CHEBI_33234` vitamin E | `USDA_FDC_Nutrient:1242` | Vitamin E, added |
-| `CHEBI_33234` vitamin E | `USDA_FDC_Nutrient:1248` | Vitamin E, intrinsic |
+| `CHEBI_15354` choline | `usda_fdc_nutrient:1195` | Choline, from phosphocholine |
+| `CHEBI_15354` choline | `usda_fdc_nutrient:1196` | Choline, from phosphotidyl choline |
+| `CHEBI_15354` choline | `usda_fdc_nutrient:1197` | Choline, from glycerophosphocholine |
+| `CHEBI_15354` choline | `usda_fdc_nutrient:1199` | Choline, from sphingomyelin |
+| `CHEBI_17015` riboflavin | `usda_fdc_nutrient:1244` | Riboflavin, added |
+| `CHEBI_17015` riboflavin | `usda_fdc_nutrient:1250` | Riboflavin, intrinsic |
+| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1163` | Vitamin C, reduced ascorbic acid |
+| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1164` | Vitamin C, dehydro ascorbic acid |
+| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1241` | Vitamin C, added |
+| `CHEBI_176783` vitamin C | `usda_fdc_nutrient:1247` | Vitamin C, intrinsic |
+| `CHEBI_33234` vitamin E | `usda_fdc_nutrient:1242` | Vitamin E, added |
+| `CHEBI_33234` vitamin E | `usda_fdc_nutrient:1248` | Vitamin E, intrinsic |
 
 **Chemicals with more than one FDC nutrient in `exact_mappings`**, mostly because CDNO
 cross-references several FDC rows that measure the same compound by another method or unit:

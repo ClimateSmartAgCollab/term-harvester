@@ -392,6 +392,7 @@ from source_postal_code import (
     fetch_postal_code_source,
     match_postal_code,
 )
+from source_foodon_tables import match_foodon_tables
 from source_freetext import (
     match_freetext,
     process_freetext_source,
@@ -1901,6 +1902,9 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
         # SNOMED_CT (RF2): before match_ontology_term, which would take
         # SNOMED_CT:<conceptId> for a CURIE.
         if match_snomed_ct(url, config_file):
+            continue
+        # -a FOODON_TABLES: reference_table: block on the FOODON_REF entry.
+        if match_foodon_tables(url, config_file):
             continue
         try:
             with open(config_file) as _pf:

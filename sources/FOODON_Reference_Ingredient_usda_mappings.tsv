@@ -1,0 +1,265 @@
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	confidence	comment	reviewer_label
+usda_ff_food:1001	Butter, stick, salted	skos:exactMatch	FOODON:03302643	butter (salted)	semapv:LexicalMatching	medium	stick is the product's shape	Claude (LLM) review, 2026-12-29
+usda_ff_food:1009	Cheese, cheddar	skos:exactMatch	FOODON:03302458	cheddar cheese	semapv:LexicalMatching	high	label	
+usda_ff_food:1029	Cheese, mozzarella, low moisture, part-skim	skos:exactMatch	FOODON:03303579	mozzarella cheese (low-moisture, part-skim)	semapv:LexicalMatching	high	label	
+usda_ff_food:1032	Cheese, parmesan, grated	skos:exactMatch	FOODON:03302978	parmesan cheese (grated)	semapv:LexicalMatching	high	label	
+usda_ff_food:1040	Cheese, swiss	skos:exactMatch	FOODON:03303659	swiss cheese	semapv:LexicalMatching	high	label	
+usda_ff_food:1042	Cheese, pasteurized process, American, vitamin D fortified	skos:exactMatch	FOODON:03000483	pasteurized process american cheese (vitamin D fortified)	semapv:LexicalMatching	high	label	
+usda_ff_food:1095	Sweetened condensed milk	skos:exactMatch	FOODON:03304384	sweetened condensed milk	semapv:LexicalMatching	high	label	
+usda_ff_food:1137	Egg, yolk, dried	skos:exactMatch	FOODON:03305042	chicken egg yolk (dried)	semapv:LexicalMatching	medium	USDA egg is chicken egg	Claude (LLM) review, 2026-12-29
+usda_ff_food:1145	Butter, stick, unsalted	skos:exactMatch	FOODON:03301777	butter (unsalted)	semapv:LexicalMatching	medium	stick is the product's shape	Claude (LLM) review, 2026-12-29
+usda_ff_food:1173	Egg, white, dried	skos:exactMatch	FOODON:03305612	chicken egg white (dried)	semapv:LexicalMatching	medium	USDA egg is chicken egg	Claude (LLM) review, 2026-12-29
+usda_ff_food:2046	Mustard, prepared, yellow	skos:exactMatch	FOODON:03000286	yellow mustard (prepared)	semapv:LexicalMatching	high	label	
+usda_ff_food:4047	Oil, coconut	skos:exactMatch	FOODON:03310046	coconut oil	semapv:LexicalMatching	high	label	
+usda_ff_food:4582	Oil, canola	skos:exactMatch	FOODON:03302578	canola oil	semapv:LexicalMatching	high	label	
+usda_ff_food:7007	Bologna, beef	skos:exactMatch	FOODON:00005508	beef bologna	semapv:LexicalMatching	high	label	
+usda_ff_food:7022	Frankfurter, beef, unheated	skos:exactMatch	FOODON:03310577	beef frankfurter	semapv:LexicalMatching	medium	unheated: as sold	Claude (LLM) review, 2026-12-29
+usda_ff_food:9042	Blackberries, raw	skos:exactMatch	FOODON:03301236	blackberry (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:9050	Blueberries, raw	skos:exactMatch	FOODON:03302045	blueberry (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:9094	Figs, dried, uncooked	skos:exactMatch	FOODON:03305104	fig (dried)	semapv:LexicalMatching	medium	uncooked repeats dried	Claude (LLM) review, 2026-12-29
+usda_ff_food:9181	Melons, cantaloupe, raw	skos:exactMatch	FOODON:03302805	cantaloupe (raw)	semapv:LexicalMatching	medium	melons is the category	Claude (LLM) review, 2026-12-29
+usda_ff_food:9184	Melons, honeydew, raw	skos:exactMatch	FOODON:03307244	honeydew melon (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:9191	Nectarines, raw	skos:exactMatch	FOODON:03301107	nectarine (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:9297	Raisins, golden, seedless	skos:exactMatch	FOODON:00004264	seedless golden raisin (dried)	semapv:LexicalMatching	medium	raisins are dried	Claude (LLM) review, 2026-12-29
+usda_ff_food:9302	Raspberries, raw	skos:exactMatch	FOODON:03307119	raspberry (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:9316	Strawberries, raw	skos:exactMatch	FOODON:03301722	strawberry (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:11080	Beets, raw	skos:exactMatch	FOODON:03306696	beet (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:11090	Broccoli, raw	skos:exactMatch	FOODON:03301713	broccoli floret (raw)	semapv:LexicalMatching	medium	same term as SR Broccoli, raw (11090)	Claude (LLM) review, 2026-12-29
+usda_ff_food:11098	Brussels sprouts, raw	skos:exactMatch	FOODON:03301714	brussels sprout (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:11112	Cabbage, red, raw	skos:exactMatch	FOODON:03304685	red cabbage head (raw)	semapv:LexicalMatching	medium	cabbage is eaten as the head	Claude (LLM) review, 2026-12-29
+usda_ff_food:11130	Carrots, frozen, unprepared	skos:exactMatch	FOODON:03304759	carrot (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_ff_food:11135	Cauliflower, raw	skos:exactMatch	FOODON:03302732	cauliflower floret (raw)	semapv:LexicalMatching	medium	the edible part is the floret	Claude (LLM) review, 2026-12-29
+usda_ff_food:11143	Celery, raw	skos:exactMatch	FOODON:03301727	celery stalk (raw)	semapv:LexicalMatching	medium	the edible part is the stalk	Claude (LLM) review, 2026-12-29
+usda_ff_food:11161	Collards, raw	skos:exactMatch	FOODON:03304860	collard leaf (raw)	semapv:LexicalMatching	medium	the edible part is the leaf	Claude (LLM) review, 2026-12-29
+usda_ff_food:11209	Eggplant, raw	skos:exactMatch	FOODON:03309709	eggplant (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:11215	Garlic, raw	skos:exactMatch	FOODON:03305208	garlic bulb (raw)	semapv:LexicalMatching	medium	the edible part is the bulb	Claude (LLM) review, 2026-12-29
+usda_ff_food:11233	Kale, raw	skos:exactMatch	FOODON:03304859	kale leaf (raw)	semapv:LexicalMatching	medium	the edible part is the leaf	Claude (LLM) review, 2026-12-29
+usda_ff_food:11243	Mushroom, portabella	skos:exactMatch	FOODON:00004257	portobello mushroom (raw)	semapv:LexicalMatching	medium	synonym, raw form (no state named)	
+usda_ff_food:11260	Mushrooms, white button	skos:exactMatch	FOODON:00004259	white mushroom (raw)	semapv:LexicalMatching	medium	synonym, raw form (no state named)	
+usda_ff_food:11266	Mushroom, crimini	skos:exactMatch	FOODON:00004253	brown mushroom (raw)	semapv:LexicalMatching	medium	synonym, raw form (no state named)	
+usda_ff_food:11298	Parsnips, raw	skos:exactMatch	FOODON:03307242	parsnip (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:11333	Peppers, bell, green, raw	skos:exactMatch	FOODON:03306726	sweet green bell pepper (raw)	semapv:LexicalMatching	medium	bell peppers are sweet peppers	Claude (LLM) review, 2026-12-29
+usda_ff_food:11482	Squash, winter, acorn, raw	skos:exactMatch	FOODON:03315223	acorn squash (raw)	semapv:LexicalMatching	medium	winter is the category	Claude (LLM) review, 2026-12-29
+usda_ff_food:11485	Squash, winter, butternut, raw	skos:exactMatch	FOODON:00002981	butternut squash (raw)	semapv:LexicalMatching	medium	winter is the category	Claude (LLM) review, 2026-12-29
+usda_ff_food:11564	Turnips, raw	skos:exactMatch	FOODON:03307633	turnip (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:11952	Radicchio, raw	skos:exactMatch	FOODON:00004564	radicchio head (raw)	semapv:LexicalMatching	medium	radicchio is eaten as the head	Claude (LLM) review, 2026-12-29
+usda_ff_food:11960	Carrots, baby, raw	skos:exactMatch	FOODON:03309388	baby carrot root (raw)	semapv:LexicalMatching	medium	the edible part is the root	Claude (LLM) review, 2026-12-29
+usda_ff_food:11987	Mushroom, oyster	skos:exactMatch	FOODON:03306534	oyster mushroom (raw)	semapv:LexicalMatching	medium	label, raw form (no state named)	
+usda_ff_food:12014	Seeds, pumpkin seeds (pepitas), raw	skos:exactMatch	FOODON:00005613	pumpkin seed (raw)	semapv:LexicalMatching	medium	pepitas is a synonym	Claude (LLM) review, 2026-12-29
+usda_ff_food:12087	Nuts, cashew nuts, raw	skos:exactMatch	FOODON:03301357	cashew nut (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:12120	Nuts, hazelnuts or filberts, raw	skos:exactMatch	FOODON:03310015	filbert nut (raw)	semapv:LexicalMatching	medium	hazelnut is a synonym	Claude (LLM) review, 2026-12-29
+usda_ff_food:12131	Nuts, macadamia nuts, raw	skos:exactMatch	FOODON:03306521	macadamia nut (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:12142	Nuts, pecans, halves, raw	skos:exactMatch	FOODON:03315232	pecan nut (raw)	semapv:LexicalMatching	medium	halves is the cut	Claude (LLM) review, 2026-12-29
+usda_ff_food:12151	Nuts, pistachio nuts, raw	skos:exactMatch	FOODON:03301825	pistachio nut (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:15033	Fish, haddock, raw	skos:exactMatch	FOODON:03308024	haddock (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:15066	Fish, pollock, raw	skos:exactMatch	FOODON:03301079	pollock (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:15266	Alaska Pollock, raw	skos:exactMatch	FOODON:03309141	alaska pollock (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:16117	Flour, soy, defatted	skos:exactMatch	FOODON:03311459	soybean flour (defatted)	semapv:LexicalMatching	medium	synonym	
+usda_ff_food:16167	Peanut butter, Creamy	skos:exactMatch	FOODON:03306903	peanut butter (creamy)	semapv:LexicalMatching	high	label	
+usda_ff_food:17224	Lamb, ground, raw	skos:exactMatch	FOODON:02021206	lamb meat (ground, raw)	semapv:LexicalMatching	medium	ground lamb is lamb meat	Claude (LLM) review, 2026-12-29
+usda_ff_food:100261	Tomato, roma	skos:exactMatch	FOODON:00004951	Roma tomato (raw)	semapv:LexicalMatching	medium	label, raw form (no state named)	
+usda_ff_food:100264	Mushroom, beech	skos:exactMatch	FOODON:03413744	brown beech mushroom	semapv:LexicalMatching	medium	synonym	
+usda_ff_food:100268	Flour, 00	skos:exactMatch	FOODON:00004512	00 white wheat flour	semapv:LexicalMatching	medium	synonym	
+usda_ff_food:100294	Nuts, brazilnuts, raw	skos:exactMatch	FOODON:03301821	brazilnut (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:100299	Cheese, oaxaca, solid	skos:exactMatch	FOODON:00002543	oaxaca cheese	semapv:LexicalMatching	medium	solid: not shredded	Claude (LLM) review, 2026-12-29
+usda_ff_food:100301	Cheese, cotija, solid	skos:exactMatch	FOODON:00002542	cotija cheese	semapv:LexicalMatching	medium	solid: not shredded	Claude (LLM) review, 2026-12-29
+usda_ff_food:100304	Chicken, breast, boneless, skinless, raw	skos:exactMatch	FOODON:02020236	chicken breast (skinless, boneless, raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:100305	Chicken, thigh, boneless, skinless, raw	skos:exactMatch	FOODON:02020229	chicken thigh (skinless, boneless, raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:100332	Squash, summer, yellow, includes skin, raw	skos:exactMatch	FOODON:03309596	yellow summer squash (raw)	semapv:LexicalMatching	medium	includes skin: whole fruit	Claude (LLM) review, 2026-12-29
+usda_ff_food:100348	Avocado, Hass, peeled, raw	skos:exactMatch	FOODON:00005193	hass avocado (raw)	semapv:LexicalMatching	medium	peeled: edible portion	Claude (LLM) review, 2026-12-29
+usda_ff_food:100359	Mango, Tommy Atkins, peeled, raw	skos:exactMatch	FOODON:00004923	Tommy Atkins mango (raw)	semapv:LexicalMatching	medium	peeled: edible portion	Claude (LLM) review, 2026-12-29
+usda_ff_food:100376	Bison, ground, raw	skos:exactMatch	FOODON:02020857	bison meat (ground, raw)	semapv:LexicalMatching	medium	ground bison is bison meat	Claude (LLM) review, 2026-12-29
+usda_ff_food:100378	Beef, tenderloin steak, raw	skos:exactMatch	FOODON:02000144	beef tenderloin steak (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:100379	Beef, top sirloin steak, raw	skos:exactMatch	FOODON:02000150	beef top sirloin steak (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:100387	Rutabaga, peeled, raw	skos:exactMatch	FOODON:03309574	rutabaga (raw)	semapv:LexicalMatching	medium	peeled: edible portion	Claude (LLM) review, 2026-12-29
+usda_ff_food:100388	Tomatillos, dehusked, raw	skos:exactMatch	FOODON:03309584	tomatillo (raw)	semapv:LexicalMatching	medium	dehusked: edible portion	Claude (LLM) review, 2026-12-29
+usda_ff_food:100397	Peppers, jalapeno, seeded, raw	skos:exactMatch	FOODON:03000023	jalapeno pepper (raw)	semapv:LexicalMatching	medium	seeded: edible portion	Claude (LLM) review, 2026-12-29
+usda_ff_food:100399	Peppers, serrano, seeded, raw	skos:exactMatch	FOODON:03000129	serrano pepper (raw)	semapv:LexicalMatching	medium	seeded: edible portion	Claude (LLM) review, 2026-12-29
+usda_ff_food:100414	Rhubarb, stalk, raw	skos:exactMatch	FOODON:03309858	rhubarb stalk (raw)	semapv:LexicalMatching	high	label	
+usda_ff_food:100415	Grapefruit, raw	skos:exactMatch	FOODON:03301702	grapefruit (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:1003	Butter oil, anhydrous	skos:exactMatch	FOODON:03302508	butter oil	semapv:LexicalMatching	medium	butter oil is anhydrous	Claude (LLM) review, 2026-12-29
+usda_sr_food:1052	Cream, fluid, light whipping	skos:exactMatch	FOODON:03301796	light whipping cream	semapv:LexicalMatching	medium	fluid repeats cream	Claude (LLM) review, 2026-12-29
+usda_sr_food:1093	Milk, dry, nonfat, calcium reduced	skos:exactMatch	FOODON:03304397	nonfat dry milk (calcium-reduced)	semapv:LexicalMatching	high	label	
+usda_sr_food:1095	Milk, canned, condensed, sweetened	skos:exactMatch	FOODON:03304384	sweetened condensed milk	semapv:LexicalMatching	medium	canned is the package	Claude (LLM) review, 2026-12-29
+usda_sr_food:1112	Whey, acid, fluid	skos:exactMatch	FOODON:00005579	acid whey	semapv:LexicalMatching	medium	fluid: liquid whey	Claude (LLM) review, 2026-12-29
+usda_sr_food:1114	Whey, sweet, fluid	skos:exactMatch	FOODON:00005580	sweet whey	semapv:LexicalMatching	medium	fluid: liquid whey	Claude (LLM) review, 2026-12-29
+usda_sr_food:1137	Egg, yolk, dried	skos:exactMatch	FOODON:03305042	chicken egg yolk (dried)	semapv:LexicalMatching	medium	USDA egg is chicken egg	Claude (LLM) review, 2026-12-29
+usda_sr_food:1153	Milk, canned, evaporated, with added vitamin A	skos:exactMatch	FOODON:00005485	evaporated milk (with added vitamin A)	semapv:LexicalMatching	medium	canned is the package	Claude (LLM) review, 2026-12-29
+usda_sr_food:1173	Egg, white, dried	skos:exactMatch	FOODON:03305612	chicken egg white (dried)	semapv:LexicalMatching	medium	USDA egg is chicken egg	Claude (LLM) review, 2026-12-29
+usda_sr_food:1323	Butter, Clarified butter (ghee)	skos:exactMatch	FOODON:00005495	clarified butter	semapv:LexicalMatching	medium	ghee is a synonym	Claude (LLM) review, 2026-12-29
+usda_sr_food:2001	Spices, allspice, ground	skos:exactMatch	FOODON:03301554	allspice (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2002	Spices, anise seed	skos:exactMatch	FOODON:00003791	anise seed	semapv:LexicalMatching	high	label	
+usda_sr_food:2004	Spices, bay leaf	skos:exactMatch	FOODON:00003802	bay leaf	semapv:LexicalMatching	high	label	
+usda_sr_food:2009	Spices, chili powder	skos:exactMatch	FOODON:03302030	chili powder	semapv:LexicalMatching	high	label	
+usda_sr_food:2010	Spices, cinnamon, ground	skos:exactMatch	FOODON:03301556	cinnamon (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2011	Spices, cloves, ground	skos:exactMatch	FOODON:03311168	clove ground	semapv:LexicalMatching	high	label	
+usda_sr_food:2012	Spices, coriander leaf, dried	skos:exactMatch	FOODON:03000031	coriander leaf (dried)	semapv:LexicalMatching	high	label	
+usda_sr_food:2013	Spices, coriander seed	skos:exactMatch	FOODON:03000224	coriander seed (whole or pieces)	semapv:LexicalMatching	medium	synonym	
+usda_sr_food:2014	Spices, cumin seed	skos:exactMatch	FOODON:00003396	cumin seed	semapv:LexicalMatching	high	label	
+usda_sr_food:2015	Spices, curry powder	skos:exactMatch	FOODON:03301842	curry powder	semapv:LexicalMatching	high	label	
+usda_sr_food:2016	Spices, dill seed	skos:exactMatch	FOODON:00003794	dill seed	semapv:LexicalMatching	high	label	
+usda_sr_food:2018	Spices, fennel seed	skos:exactMatch	FOODON:00004266	fennel seed	semapv:LexicalMatching	high	label	
+usda_sr_food:2019	Spices, fenugreek seed	skos:exactMatch	FOODON:03000006	fenugreek seed	semapv:LexicalMatching	high	label	
+usda_sr_food:2020	Spices, garlic powder	skos:exactMatch	FOODON:03301844	garlic powder	semapv:LexicalMatching	high	label	
+usda_sr_food:2021	Spices, ginger, ground	skos:exactMatch	FOODON:03310490	ginger (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2022	Spices, mace, ground	skos:exactMatch	FOODON:03310746	mace (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2023	Spices, marjoram, dried	skos:exactMatch	FOODON:03301201	marjoram (dried)	semapv:LexicalMatching	high	label	
+usda_sr_food:2024	Spices, mustard seed, ground	skos:exactMatch	FOODON:03301225	mustard seed (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2026	Spices, onion powder	skos:exactMatch	FOODON:03301845	onion powder	semapv:LexicalMatching	high	label	
+usda_sr_food:2038	Spices, sage, ground	skos:exactMatch	FOODON:03301504	sage (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2041	Spices, tarragon, dried	skos:exactMatch	FOODON:03301214	tarragon (dried)	semapv:LexicalMatching	high	label	
+usda_sr_food:2042	Spices, thyme, dried	skos:exactMatch	FOODON:03301215	thyme (dried)	semapv:LexicalMatching	high	label	
+usda_sr_food:2043	Spices, turmeric, ground	skos:exactMatch	FOODON:03310841	turmeric (ground)	semapv:LexicalMatching	high	label	
+usda_sr_food:2054	Capers, canned	skos:exactMatch	FOODON:03303373	caper (canned)	semapv:LexicalMatching	high	label	
+usda_sr_food:2055	Horseradish, prepared	skos:exactMatch	FOODON:03305494	horseradish (prepared)	semapv:LexicalMatching	high	label	
+usda_sr_food:4001	Fat, beef tallow	skos:exactMatch	FOODON:00005487	beef tallow	semapv:LexicalMatching	medium	fat is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4513	Vegetable oil, palm kernel	skos:exactMatch	FOODON:03310486	palm kernel oil	semapv:LexicalMatching	medium	vegetable oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4516	Oil, teaseed	skos:exactMatch	FOODON:00002884	tea seed oil	semapv:LexicalMatching	medium	synonym	
+usda_sr_food:4517	Oil, grapeseed	skos:exactMatch	FOODON:03316687	grape seed oil (edible)	semapv:LexicalMatching	medium	synonym	
+usda_sr_food:4572	Oil, nutmeg butter	skos:exactMatch	FOODON:00003223	nutmeg butter	semapv:LexicalMatching	medium	oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4588	Oil, oat	skos:closeMatch	FOODON:03311725	oat bran oil	semapv:LexicalMatching	medium	oat oil is pressed from the whole kernel, not only the bran	Claude (LLM) review, 2026-12-29
+usda_sr_food:4589	Fish oil, cod liver	skos:exactMatch	FOODON:03000463	cod liver oil	semapv:LexicalMatching	medium	fish oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4590	Fish oil, herring	skos:exactMatch	FOODON:00005460	herring oil	semapv:LexicalMatching	medium	fish oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4591	Fish oil, menhaden	skos:exactMatch	FOODON:03000465	menhaden oil	semapv:LexicalMatching	medium	fish oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4593	Fish oil, salmon	skos:exactMatch	FOODON:03311599	salmon oil	semapv:LexicalMatching	medium	fish oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:4594	Fish oil, sardine	skos:exactMatch	FOODON:03000464	sardine oil	semapv:LexicalMatching	medium	fish oil is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:5143	Duck, domesticated, liver, raw	skos:exactMatch	FOODON:02020137	duck liver (raw)	semapv:LexicalMatching	medium	domesticated duck	Claude (LLM) review, 2026-12-29
+usda_sr_food:5643	Ostrich, fan, raw	skos:exactMatch	FOODON:02000382	ostrich fan fillet (raw)	semapv:LexicalMatching	medium	the fan is a fillet	Claude (LLM) review, 2026-12-29
+usda_sr_food:5655	Ostrich, tip trimmed, raw	skos:exactMatch	FOODON:02000394	ostrich tip (raw)	semapv:LexicalMatching	medium	trimmed is the cut	Claude (LLM) review, 2026-12-29
+usda_sr_food:9048	Blackberries, frozen, unsweetened	skos:exactMatch	FOODON:03305149	blackberry (frozen)	semapv:LexicalMatching	medium	unsweetened: plain frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:9054	Blueberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:03302120	blueberry (frozen)	semapv:LexicalMatching	medium	unsweetened: plain frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:9057	Boysenberries, frozen, unsweetened	skos:exactMatch	FOODON:03301856	boysenberry (unsweetened, frozen)	semapv:LexicalMatching	high	label	
+usda_sr_food:9063	Cherries, sour, red, raw	skos:exactMatch	FOODON:00004218	sour cherry (raw)	semapv:LexicalMatching	medium	sour cherries are red	Claude (LLM) review, 2026-12-29
+usda_sr_food:9085	Currants, zante, dried	skos:exactMatch	FOODON:03303395	zante currant	semapv:LexicalMatching	medium	zante currants are dried grapes	Claude (LLM) review, 2026-12-29
+usda_sr_food:9094	Figs, dried, uncooked	skos:exactMatch	FOODON:03305104	fig (dried)	semapv:LexicalMatching	medium	uncooked repeats dried	Claude (LLM) review, 2026-12-29
+usda_sr_food:9139	Guavas, common, raw	skos:exactMatch	FOODON:03305317	guava (raw)	semapv:LexicalMatching	medium	common guava	Claude (LLM) review, 2026-12-29
+usda_sr_food:9143	Guava sauce, cooked	skos:exactMatch	FOODON:00005513	guava sauce	semapv:LexicalMatching	medium	guava sauce is cooked	Claude (LLM) review, 2026-12-29
+usda_sr_food:9175	Mammy-apple, (mamey), raw	skos:exactMatch	FOODON:00004200	mamey apple (raw)	semapv:LexicalMatching	medium	mammy-apple is a spelling of mamey	Claude (LLM) review, 2026-12-29
+usda_sr_food:9181	Melons, cantaloupe, raw	skos:exactMatch	FOODON:03302805	cantaloupe (raw)	semapv:LexicalMatching	medium	melons is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:9214	Orange juice, frozen concentrate, unsweetened, undiluted	skos:exactMatch	FOODON:03301829	orange juice concentrate (frozen, unsweetened)	semapv:LexicalMatching	medium	undiluted: as sold	Claude (LLM) review, 2026-12-29
+usda_sr_food:9297	Raisins, golden, seedless	skos:exactMatch	FOODON:00004264	seedless golden raisin (dried)	semapv:LexicalMatching	medium	raisins are dried	Claude (LLM) review, 2026-12-29
+usda_sr_food:9309	Rhubarb, frozen, uncooked	skos:exactMatch	FOODON:03304643	rhubarb (frozen)	semapv:LexicalMatching	medium	uncooked repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:9311	Roselle, raw	skos:exactMatch	FOODON:00004244	roselle calyx (raw)	semapv:LexicalMatching	medium	the edible part is the calyx	Claude (LLM) review, 2026-12-29
+usda_sr_food:9413	Pears, raw, red anjou	skos:exactMatch	FOODON:00004232	red anjou pear (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:9415	Pears, raw, green anjou (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:00004233	green anjou pear (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:10004	Pork, fresh, backfat, raw	skos:exactMatch	FOODON:00005413	pork backfat (raw)	semapv:LexicalMatching	medium	fresh: not cured	Claude (LLM) review, 2026-12-29
+usda_sr_food:10005	Pork, fresh, belly, raw	skos:exactMatch	FOODON:02000282	pork belly (raw)	semapv:LexicalMatching	medium	fresh: not cured	Claude (LLM) review, 2026-12-29
+usda_sr_food:11018	Asparagus, frozen, unprepared	skos:exactMatch	FOODON:03301366	asparagus (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11031	Lima beans, immature seeds, raw	skos:exactMatch	FOODON:03000188	lima bean (raw, immature)	semapv:LexicalMatching	medium	immature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:11100	Brussels sprouts, frozen, unprepared	skos:exactMatch	FOODON:03301385	brussels sprout (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11130	Carrots, frozen, unprepared (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:03304759	carrot (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11137	Cauliflower, frozen, unprepared	skos:exactMatch	FOODON:03305392	cauliflower (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11149	Chayote, fruit, raw	skos:exactMatch	FOODON:03311502	chayote (raw)	semapv:LexicalMatching	medium	the chayote is the fruit	Claude (LLM) review, 2026-12-29
+usda_sr_food:11156	Chives, raw	skos:exactMatch	FOODON:03311167	chive leaf (raw)	semapv:LexicalMatching	medium	the edible part is the leaf	Claude (LLM) review, 2026-12-29
+usda_sr_food:11161	Collards, raw	skos:exactMatch	FOODON:03304860	collard leaf (raw)	semapv:LexicalMatching	medium	the edible part is the leaf	Claude (LLM) review, 2026-12-29
+usda_sr_food:11226	Jerusalem-artichokes, raw	skos:exactMatch	FOODON:03301370	jerusalem artichoke (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:11235	Kale, frozen, unprepared	skos:exactMatch	FOODON:03311034	kale (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11272	Mustard greens, frozen, unprepared	skos:exactMatch	FOODON:03310955	mustard greens (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11286	Onions, yellow, sauteed	skos:exactMatch	FOODON:03311124	yellow onion (sauteed)	semapv:LexicalMatching	high	label	
+usda_sr_food:11442	Seaweed, agar, raw	skos:exactMatch	FOODON:00005239	agar (raw)	semapv:LexicalMatching	medium	seaweed is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11445	Seaweed, kelp, raw	skos:exactMatch	FOODON:00004358	kelp (raw)	semapv:LexicalMatching	medium	seaweed is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11446	Seaweed, laver, raw	skos:exactMatch	FOODON:00005353	laver (raw)	semapv:LexicalMatching	medium	seaweed is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11482	Squash, winter, acorn, raw	skos:exactMatch	FOODON:03315223	acorn squash (raw)	semapv:LexicalMatching	medium	winter is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11485	Squash, winter, butternut, raw	skos:exactMatch	FOODON:00002981	butternut squash (raw)	semapv:LexicalMatching	medium	winter is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11489	Squash, winter, hubbard, raw	skos:exactMatch	FOODON:03000076	hubbard squash (raw)	semapv:LexicalMatching	medium	winter is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11492	Squash, winter, spaghetti, raw	skos:exactMatch	FOODON:03000078	spaghetti squash (raw)	semapv:LexicalMatching	medium	winter is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11507	Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:03301717	sweet potato (raw)	semapv:LexicalMatching	medium	unprepared repeats raw	Claude (LLM) review, 2026-12-29
+usda_sr_food:11568	Turnip greens, raw	skos:exactMatch	FOODON:03301552	turnip greens (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:11574	Turnip greens, frozen, unprepared	skos:exactMatch	FOODON:03310956	turnip greens (frozen)	semapv:LexicalMatching	medium	unprepared repeats frozen	Claude (LLM) review, 2026-12-29
+usda_sr_food:11595	Winged beans, immature seeds, raw	skos:exactMatch	FOODON:03000163	winged bean (raw, immature)	semapv:LexicalMatching	medium	immature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:11663	Seaweed, agar, dried	skos:exactMatch	FOODON:00005238	agar (dried)	semapv:LexicalMatching	medium	seaweed is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11667	Seaweed, spirulina, dried	skos:exactMatch	FOODON:00005240	spirulina (dried)	semapv:LexicalMatching	medium	seaweed is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:11978	Peppers, ancho, dried	skos:exactMatch	FOODON:00002994	ancho pepper	semapv:LexicalMatching	medium	anchos are dried	Claude (LLM) review, 2026-12-29
+usda_sr_food:11982	Peppers, pasilla, dried	skos:exactMatch	FOODON:00005363	pasilla pepper	semapv:LexicalMatching	medium	pasillas are dried	Claude (LLM) review, 2026-12-29
+usda_sr_food:12058	Nuts, acorns, raw	skos:exactMatch	FOODON:03301149	acorn (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:12061	Nuts, almonds	skos:exactMatch	FOODON:03301355	almond (raw)	semapv:LexicalMatching	medium	label, raw form (no state named)	
+usda_sr_food:12071	Nuts, almond paste	skos:exactMatch	FOODON:03305617	almond paste	semapv:LexicalMatching	high	label	
+usda_sr_food:12093	Nuts, chestnuts, chinese, raw	skos:exactMatch	FOODON:00004261	chinese chestnut (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:12120	Nuts, hazelnuts or filberts	skos:exactMatch	FOODON:03310015	filbert nut (raw)	semapv:LexicalMatching	medium	hazelnut is a synonym; raw form, no state named	Claude (LLM) review, 2026-12-29
+usda_sr_food:12142	Nuts, pecans	skos:exactMatch	FOODON:00003699	pecan	semapv:LexicalMatching	high	label	
+usda_sr_food:12155	Nuts, walnuts, english	skos:exactMatch	FOODON:00004148	english walnut	semapv:LexicalMatching	high	label	
+usda_sr_food:12169	Seeds, sesame butter, paste	skos:exactMatch	FOODON:03304154	sesame seed paste	semapv:LexicalMatching	medium	sesame butter is the paste	Claude (LLM) review, 2026-12-29
+usda_sr_food:12202	Nuts, chestnuts, japanese, raw	skos:exactMatch	FOODON:00003085	japanese chestnut (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:12220	Seeds, flaxseed	skos:exactMatch	FOODON:03309718	flaxseed (raw)	semapv:LexicalMatching	medium	label, raw form (no state named)	
+usda_sr_food:13348	Beef, cured, corned beef, canned	skos:exactMatch	FOODON:03305825	corned beef (canned)	semapv:LexicalMatching	medium	corned beef is cured	Claude (LLM) review, 2026-12-29
+usda_sr_food:15004	Fish, bass, striped, raw	skos:exactMatch	FOODON:03308527	striped bass (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15005	Fish, bluefish, raw	skos:exactMatch	FOODON:03306976	bluefish (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15006	Fish, burbot, raw	skos:exactMatch	FOODON:03309161	burbot (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15007	Fish, butterfish, raw	skos:exactMatch	FOODON:03309438	butterfish (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15008	Fish, carp, raw	skos:exactMatch	FOODON:03310154	carp (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15013	Fish, cisco, raw	skos:exactMatch	FOODON:03309313	cisco (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15015	Fish, cod, Atlantic, raw	skos:exactMatch	FOODON:03308023	atlantic cod (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15020	Fish, croaker, Atlantic, raw	skos:exactMatch	FOODON:03309166	atlantic croaker (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15022	Fish, cusk, raw	skos:exactMatch	FOODON:03308034	cusk (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15024	Fish, drum, freshwater, raw	skos:exactMatch	FOODON:03308888	freshwater drum (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15033	Fish, haddock, raw	skos:exactMatch	FOODON:03308024	haddock (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15039	Fish, herring, Atlantic, raw	skos:exactMatch	FOODON:03308102	atlantic herring (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15043	Fish, herring, Pacific, raw	skos:exactMatch	FOODON:03308090	pacific herring (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15044	Fish, ling, raw	skos:exactMatch	FOODON:03308649	ling (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15045	Fish, lingcod, raw	skos:exactMatch	FOODON:03309162	lingcod (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15046	Fish, mackerel, Atlantic, raw	skos:exactMatch	FOODON:03308256	atlantic mackerel (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15049	Fish, mackerel, king, raw	skos:exactMatch	FOODON:03309710	king mackerel (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15051	Fish, mackerel, spanish, raw	skos:exactMatch	FOODON:03309110	spanish mackerel (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15053	Fish, milkfish, raw	skos:exactMatch	FOODON:03309108	milkfish (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15055	Fish, mullet, striped, raw	skos:exactMatch	FOODON:03308427	striped mullet (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15059	Fish, pout, ocean, raw	skos:exactMatch	FOODON:03309148	ocean pout (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15062	Fish, pike, northern, raw	skos:exactMatch	FOODON:03309125	northern pike (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15065	Fish, pollock, Atlantic, raw	skos:exactMatch	FOODON:03309227	atlantic pollock (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15073	Fish, roughy, orange, raw	skos:exactMatch	FOODON:03309112	orange roughy (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15074	Fish, sablefish, raw	skos:exactMatch	FOODON:03309439	sablefish (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15078	Fish, salmon, chinook, raw	skos:exactMatch	FOODON:03308555	chinook salmon (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15079	Fish, salmon, chum, raw	skos:exactMatch	FOODON:03308222	chum salmon (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15083	Fish, salmon, pink, raw	skos:exactMatch	FOODON:03308556	pink salmon (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15085	Fish, salmon, sockeye, raw	skos:exactMatch	FOODON:03308212	sockeye salmon (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15097	Fish, sheepshead, raw	skos:exactMatch	FOODON:03308887	sheepshead (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15129	Fish, turbot, european, raw	skos:exactMatch	FOODON:03309197	european turbot (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15134	Fish, wolffish, Atlantic, raw	skos:exactMatch	FOODON:03309322	atlantic wolffish (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15139	Crustaceans, crab, blue, raw	skos:exactMatch	FOODON:03308366	blue crab (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15143	Crustaceans, crab, dungeness, raw	skos:exactMatch	FOODON:03308593	dungeness crab (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15144	Crustaceans, crab, queen, raw	skos:exactMatch	FOODON:03308617	queen crab (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15147	Crustaceans, lobster, northern, raw	skos:exactMatch	FOODON:03308365	northern lobster (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15164	Mollusks, mussel, blue, raw	skos:exactMatch	FOODON:03309194	Blue mussel (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15171	Mollusks, oyster, Pacific, raw	skos:exactMatch	FOODON:03308146	pacific oyster (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15261	Fish, tilapia, raw	skos:exactMatch	FOODON:03309216	tilapia (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15266	Fish, pollock, Alaska, raw	skos:exactMatch	FOODON:03309141	alaska pollock (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:15270	Crustaceans, shrimp, raw	skos:exactMatch	FOODON:03301837	shrimp (raw)	semapv:LexicalMatching	high	label	
+usda_sr_food:16001	Beans, adzuki, mature seeds, raw	skos:exactMatch	FOODON:00005276	adzuki bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16016	Beans, black turtle, mature seeds, raw	skos:exactMatch	FOODON:00005277	black turtle bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16024	Beans, great northern, mature seeds, raw (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:00005278	great northern bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16030	Beans, kidney, california red, mature seeds, raw	skos:exactMatch	FOODON:00005270	Red California kidney bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16032	Beans, kidney, red, mature seeds, raw	skos:exactMatch	FOODON:00005280	red kidney bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16037	Beans, navy, mature seeds, raw	skos:exactMatch	FOODON:03000191	navy bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16040	Beans, pink, mature seeds, raw	skos:exactMatch	FOODON:03000192	pink bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16042	Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:03000193	pinto bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16047	Beans, yellow, mature seeds, raw	skos:exactMatch	FOODON:03000195	yellow bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16049	Beans, white, mature seeds, raw	skos:exactMatch	FOODON:03000194	white bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16067	Hyacinth beans, mature seeds, raw	skos:exactMatch	FOODON:03000199	hyacinth bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16080	Mung beans, mature seeds, raw	skos:exactMatch	FOODON:03000197	mung bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16108	Soybeans, mature seeds, raw	skos:exactMatch	FOODON:03000207	soybean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16117	Soy flour, defatted	skos:exactMatch	FOODON:03311459	soybean flour (defatted)	semapv:LexicalMatching	medium	synonym	
+usda_sr_food:16135	Winged beans, mature seeds, raw	skos:exactMatch	FOODON:03000198	winged bean (raw, mature)	semapv:LexicalMatching	medium	mature seeds	Claude (LLM) review, 2026-12-29
+usda_sr_food:16144	Lentils, pink or red, raw	skos:exactMatch	FOODON:03000116	pink lentil (raw)	semapv:LexicalMatching	medium	pink and red lentil are one food	Claude (LLM) review, 2026-12-29
+usda_sr_food:17330	Game meat , bison, ground, raw	skos:exactMatch	FOODON:02020857	bison meat (ground, raw)	semapv:LexicalMatching	medium	game meat is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:17338	Game meat, elk, ground, raw	skos:exactMatch	FOODON:02021430	elk meat (ground, raw)	semapv:LexicalMatching	medium	game meat is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:17343	Game meat, deer, ground, raw	skos:exactMatch	FOODON:02022294	deer meat (ground, raw)	semapv:LexicalMatching	medium	game meat is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:19034	Snacks, popcorn, air-popped	skos:exactMatch	FOODON:00005504	popcorn (air-popped)	semapv:LexicalMatching	medium	snacks is the category	Claude (LLM) review, 2026-12-29
+usda_sr_food:19335	Sugars, granulated	skos:exactMatch	FOODON:03301073	sugar (granulated)	semapv:LexicalMatching	high	label	
+usda_sr_food:19351	Syrups, corn, high-fructose	skos:exactMatch	FOODON:03315149	corn syrup (high fructose)	semapv:LexicalMatching	high	label	
+usda_sr_food:20011	Buckwheat flour, whole-groat	skos:exactMatch	FOODON:03000279	whole groat buckwheat flour	semapv:LexicalMatching	high	label	
+usda_sr_food:20020	Cornmeal, whole-grain, yellow	skos:exactMatch	FOODON:00005557	whole grain yellow cornmeal	semapv:LexicalMatching	high	label	
+usda_sr_food:20027	Cornstarch	skos:exactMatch	FOODON:00005791	corn starch	semapv:LexicalMatching	medium	synonym	
+usda_sr_food:20037	Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:00004373	long-grain brown rice kernel (cooked)	semapv:LexicalMatching	medium	rice is the kernel	Claude (LLM) review, 2026-12-29
+usda_sr_food:20038	Oats (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:00003429	oat	semapv:LexicalMatching	high	label	
+usda_sr_food:20060	Rice bran, crude	skos:exactMatch	FOODON:03306185	rice bran	semapv:LexicalMatching	medium	crude: unprocessed bran	Claude (LLM) review, 2026-12-29
+usda_sr_food:20068	Tapioca, pearl, dry	skos:exactMatch	FOODON:00003146	tapioca pearls	semapv:LexicalMatching	medium	tapioca pearls are sold dry	Claude (LLM) review, 2026-12-29
+usda_sr_food:20071	Wheat, hard red spring	skos:exactMatch	FOODON:03309946	hard red spring wheat kernel	semapv:LexicalMatching	medium	wheat is the kernel	Claude (LLM) review, 2026-12-29
+usda_sr_food:20076	Wheat, durum	skos:exactMatch	FOODON:00003416	durum wheat kernel	semapv:LexicalMatching	medium	wheat is the kernel (not the plant)	Claude (LLM) review, 2026-12-29
+usda_sr_food:20077	Wheat bran, crude	skos:exactMatch	FOODON:03304608	wheat bran	semapv:LexicalMatching	medium	crude: unprocessed bran	Claude (LLM) review, 2026-12-29
+usda_sr_food:20078	Wheat germ, crude	skos:exactMatch	FOODON:03301595	wheat germ	semapv:LexicalMatching	medium	crude: unprocessed germ	Claude (LLM) review, 2026-12-29
+usda_sr_food:20080	Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)	skos:exactMatch	FOODON:03302340	whole wheat flour	semapv:LexicalMatching	medium	whole-grain wheat flour is whole wheat flour	Claude (LLM) review, 2026-12-29
+usda_sr_food:20089	Wild rice, cooked	skos:exactMatch	FOODON:00005623	wild rice kernel (cooked)	semapv:LexicalMatching	medium	rice is the kernel	Claude (LLM) review, 2026-12-29
+usda_sr_food:20316	Corn flour, whole-grain, white	skos:exactMatch	FOODON:00005529	whole grain white corn flour	semapv:LexicalMatching	high	label	
+usda_sr_food:20320	Cornmeal, whole-grain, white	skos:exactMatch	FOODON:00005530	whole grain white cornmeal	semapv:LexicalMatching	high	label	
+usda_sr_food:35063	Rhubarb, wild, leaves (Alaska Native)	skos:exactMatch	FOODON:03000183	alaska wild-rhubarb leaf	semapv:LexicalMatching	medium	Alaska Native is the data source	Claude (LLM) review, 2026-12-29
+usda_sr_food:48052	Vital wheat gluten	skos:exactMatch	FOODON:03310809	wheat gluten	semapv:LexicalMatching	medium	vital wheat gluten is wheat gluten	Claude (LLM) review, 2026-12-29
+usda_sr_food:90560	Mollusks, snail, raw	skos:exactMatch	FOODON:03304515	snail (raw)	semapv:LexicalMatching	high	label	

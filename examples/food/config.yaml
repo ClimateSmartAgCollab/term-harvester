@@ -195,6 +195,25 @@ sources:
       NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
       PO: http://purl.obolibrary.org/obo/PO_
       UBERON: http://purl.obolibrary.org/obo/UBERON_
+    reference_table:
+      Food_Table:
+        rows:
+          set: food
+        match:
+          - exact
+        combine: median
+        ranges: min_max
+        inherit: false
+        provenance: true
+      Non_Food_Table:
+        rows:
+          set: non_food
+        match:
+          - exact
+        combine: median
+        ranges: min_max
+        inherit: false
+        provenance: true
   GeoNames_ADM1_CA:
     title: GeoNames ADM1 for CA
     name: GeoNames_ADM1_CA
@@ -642,7 +661,7 @@ sources:
       - USDA_FDC_Derivation
       - USDA_Single_Taxon_Food
       - USDA_Multi_Component_Food
-      - Reference_Enumeration
+      - Reference_Variable
     branches:
       - macronutrient
       - micronutrient
@@ -652,11 +671,11 @@ sources:
     slots: all
     prefix_dict:
       CHEBI: http://purl.obolibrary.org/obo/CHEBI_
-      USDA_FDC_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
-      USDA_SR_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+      usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
+      usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
       CDNO: http://purl.obolibrary.org/obo/CDNO_
       FOODON: http://purl.obolibrary.org/obo/FOODON_
-      USDA_Food_Category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
+      usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
       ETB_BD: https://www.engineeringtoolbox.com/foods-materials-bulk-density-d_1819.html#
       ETB_SHC_Isobaric_Food: https://www.engineeringtoolbox.com/specific-heat-capacity-food-d_295.html#
       ETB_SHC_Isobaric_Liquid: https://www.engineeringtoolbox.com/specific-heat-fluids-d_151.html#
@@ -674,7 +693,7 @@ sources:
       CHEBI: http://purl.obolibrary.org/obo/CHEBI_
       FOODON: http://purl.obolibrary.org/obo/FOODON_
       NCIT: http://purl.obolibrary.org/obo/NCIT_
-      USDA_FDC_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
-      USDA_Food_Category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
-      USDA_SR_Nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+      usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
+      usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
+      usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
       ENVO: http://purl.obolibrary.org/obo/ENVO_

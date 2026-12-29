@@ -93,10 +93,38 @@ sheet as the USDA_FDC source reads it (`USDA_Single_Taxon_Food` and
 `USDA_Multi_Component_Food`, with the same re-judged match types and repairs).
 NDB numbers are reused across SR Legacy and Foundation Foods for different
 foods (9501 is golden delicious apples in SR Legacy and honeycrisp apples in
-Foundation Foods), so foods are named here by dataset: `USDA_SR_Food:9003`,
-`USDA_FF_Food:9501`.  The Foundation Foods rows that `USDA_Single_Taxon_Food`
+Foundation Foods), so foods are named here by dataset: `usda_sr_food:9003`,
+`usda_ff_food:9501`.  The Foundation Foods rows that `USDA_Single_Taxon_Food`
 leaves out because SR Legacy uses the same number for another food are kept
 here; they carry the sheet's match type, without that source's repair rules.
+
+**USDA foods with no exact FoodOn term in the sheet.**  The sheet leaves out
+many Foundation Foods rows and gives some foods only a close, broad or blank
+match where FoodOn has the exact term (Foundation Foods "Blueberries, raw",
+`usda_ff_food:9050`, has none; FoodOn has `blueberry (raw)`).  So `-c` also
+matches every food in the USDA source's nutrient tables that has no exact
+sheet term: the description's words, singular and in any order, must equal a
+FoodOn label (high) or synonym (medium), ignoring a leading category word
+("Spices", "Nuts", "Fish", "Crustaceans", ...) and the "(Includes foods for
+USDA's Food Distribution Program)" note; where the description names no state
+and the term has a raw form, the raw form is taken (medium), except for
+processed products.  Every such food, its candidate and the sheet's mappings
+are written to `sources/FOODON_Reference_Ingredient_usda_candidates.tsv` on
+every `-c`, for review.
+
+`sources/FOODON_Reference_Ingredient_usda_mappings.tsv` (`usda_mapping_file:`
+to point elsewhere) is the lookup table that remembers the accepted matches,
+in the same SSSOM columns as the ETB file plus `reviewer_label`.  When it does
+not exist, `-c` seeds it from the reviewed list in the module
+(`_USDA_FOODON_REVIEWED`: foods one word away from a FoodOn label, such as
+"Squash, winter, acorn, raw" or "Beans, pinto, mature seeds, raw", judged one
+at a time by Claude, an LLM, on 2026-12-29, and marked so in `reviewer_label`)
+and the unique high and medium matches; after that `-c` only reads it, and
+says how many new candidates are not in it yet.  A food's rows in the file
+replace the sheet's mapping of that food to the same FoodOn term and add the
+rest, so a reviewed `skos:closeMatch` row records a near miss that is not
+exact.  The file changes `FOODON_Reference_Food` only; `USDA_Single_Taxon_Food`
+and `FOODON_FDC_Map` stay as the sheet gives them.
 
 | Enum | Values | Key |
 |---|---|---|
@@ -119,7 +147,7 @@ note.
         meaning: FOODON:00004607
         is_a: FOODON_00003519
         narrow_mappings:
-          - USDA_FF_Food:9501
+          - usda_ff_food:9501
 ```
 
 **`FOODON_FDC_Map`** (title "FoodOn FDC Map") is `USDA_Single_Taxon_Food` and
@@ -133,8 +161,14 @@ list.  Blocked and repaired mappings follow `USDA_Single_Taxon_Food`;
 With `slots: all`, `-c` adds a menu slot per enum (`foodon_reference_food`,
 `foodon_fdc_map`) and a `FOODONReferenceIngredient` class (title "FoodOn
 Reference Ingredient"); `-b` gathers the slots into `SlotLibrary`.  `-c` adds
-the `FOODON`, `USDA_SR_Food`, `USDA_FF_Food`, ETB and other used prefixes to
+the `FOODON`, `usda_sr_food`, `usda_ff_food`, ETB and other used prefixes to
 the entry.
+
+**Reference tables.**  With a `reference_table:` block in its entry
+(`-a FOODON_TABLES` adds `Food_Table` and `Non_Food_Table`), `-c` then builds
+tables of USDA FDC and Engineering ToolBox values joined on FoodOn into
+`sources/FOODON_Reference_Ingredient_Tables.zip`; see
+[FoodOn reference tables](foodon_tables.md).
 
 ---
 

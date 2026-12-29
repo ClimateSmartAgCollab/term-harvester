@@ -26,7 +26,7 @@ USDA_FDC_Nutrient  (enum_uri CHEBI:33284 "nutrient")
 
     Each nutrient's key is its FDC nutrient id (e.g. ``1222``) and its title
     the FDC nutrient name ("Alanine"); ``exact_mappings`` gives the SR nutrient
-    number as a USDA_SR_Nutrient CURIE (USDA_SR_Nutrient:513), and
+    number as a USDA_SR_Nutrient CURIE (usda_sr_nutrient:513), and
     ``unit.ucum_code`` the FDC unit as UCUM (see _FDC_UCUM).  Groups and their children are sorted alphabetically (case-insensitive,
     natural number order).  The FDC table has no macro/micro flag, so a
     nutrient is placed by ``classify_nutrient`` (see its docstring for the
@@ -66,7 +66,7 @@ FoodOn mappings turned around (FoodOn term -> USDA foods) are built by the
 FOODON_Reference_Ingredient source (source_foodon_reference.py): its
 FOODON_FDC_Map and FOODON_Reference_Food enums read the foods built here.
 
-Reference_Enumeration  (hand-built)
+Reference_Variable  (hand-built)
     The physical variables reference values are given in: specific heat
     capacity at ambient room temperature, just below freezing and at boiling
     point, bulk density, pH, water content before and after drying, and the
@@ -115,7 +115,7 @@ USDA_SR_Nutrient  (enum_uri CHEBI:33284)
     One value per legacy SR (Standard Reference) nutrient number, the
     ``nutrient_nbr`` column of the same table: key = number (e.g. ``203``),
     title = FDC nutrient name, ``exact_mappings`` = the FDC nutrient id as a
-    USDA_FDC_Nutrient CURIE (USDA_FDC_Nutrient:1003), ``unit`` = UCUM
+    USDA_FDC_Nutrient CURIE (usda_fdc_nutrient:1003), ``unit`` = UCUM
     code, numeric order, flat.  FDC group-header rows
     and the newer FDC nutrients that have no SR number are skipped.
 
@@ -228,13 +228,15 @@ def _curie_prefixes(enums):
                     out.add(v.split(":", 1)[0])
     return out
 # USDA publishes no IRIs for FDC nutrient ids or SR nutrient numbers, so the
-# exact_mappings between USDA_FDC_Nutrient and USDA_SR_Nutrient (USDA_SR_Nutrient:513,
-# USDA_FDC_Nutrient:1222) expand under these term-harvester namespaces by default.
-# Override with prefix_dict: {USDA_FDC_Nutrient: ..., USDA_SR_Nutrient: ...}.
+# exact_mappings between USDA_FDC_Nutrient and USDA_SR_Nutrient (usda_sr_nutrient:513,
+# usda_fdc_nutrient:1222) expand under these term-harvester namespaces by default.
+# Override with prefix_dict: {usda_fdc_nutrient: ..., usda_sr_nutrient: ...}.
+# Prefixes are lower case, as ETB's are (Damion, 2026-12-29); enum names keep
+# their capitals.
 _FDC_PREFIXES = {
-    "USDA_FDC_Nutrient":
+    "usda_fdc_nutrient":
         "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/",
-    "USDA_SR_Nutrient":
+    "usda_sr_nutrient":
         "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/",
 }
 
@@ -690,7 +692,7 @@ def _build_usda_nutrient(key, source, zip_path):
             nbr = nbr[:-2]
         entry = add_permissible_value(pvs, pv_key, title=nm, is_a=group,
                                       status="obsolete" if obsolete else None,
-                                      exact_mappings=[f"USDA_SR_Nutrient:{nbr}"] if nbr else None)
+                                      exact_mappings=[f"usda_sr_nutrient:{nbr}"] if nbr else None)
         unit = _ucum_unit(row.get("unit_name"), source.get("ucum_codes"))
         if unit:
             entry["unit"] = unit
@@ -762,7 +764,7 @@ def _build_usda_sr_nutrient(key, source, zip_path):
         row = by_nbr[nbr]
         entry = add_permissible_value(
             pvs, nbr, title=row["name"],
-            exact_mappings=[f"USDA_FDC_Nutrient:{(row.get('id') or '').strip()}"],
+            exact_mappings=[f"usda_fdc_nutrient:{(row.get('id') or '').strip()}"],
             status="obsolete" if _DEPRECATED_RE.search(row["name"]) else None)
         unit = _ucum_unit(row.get("unit_name"), source.get("ucum_codes"))
         if unit:
@@ -1307,7 +1309,7 @@ def _build_cdno_nutrient(key, source, zip_path):
             slot = "exact_mappings" if kind == "exact" else close_slots.get(kind)
             if slot:
                 mapped = entry.setdefault(slot, [])
-                curie = f"USDA_FDC_Nutrient:{nid}"
+                curie = f"usda_fdc_nutrient:{nid}"
                 if curie not in mapped:
                     mapped.append(curie)
             else:
@@ -1378,7 +1380,7 @@ SINGLE_TAXON_URL = SINGLE_TAXON_SHEET + "/gviz/tq?tqx=out:csv&sheet=Complete%20M
 _FOODON_PREFIXES = {
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
     # USDA_Single_Taxon_Food's category values map to USDA_Food_Category values.
-    "USDA_Food_Category":
+    "usda_food_category":
         "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/",
 }
 
@@ -1806,7 +1808,7 @@ def _category_tree(foods, zip_path, food_pv, what):
         ctitle, is_fdc, members = groups[cid]
         cpv = {"title": ctitle}
         if is_fdc:
-            cpv["exact_mappings"] = [f"USDA_Food_Category:{cid}"]
+            cpv["exact_mappings"] = [f"usda_food_category:{cid}"]
         pvs[cid] = cpv
         for k in sorted(members, key=_natural_key):
             pvs[k] = food_pv(k, cid)
@@ -2123,7 +2125,7 @@ _ST_FOODS = {}
 # the other dataset (9501 is "Apples, raw, golden delicious" in SR Legacy and
 # "Apples, honeycrisp" in Foundation Foods), by source key and NDB number.
 # The enum keeps the first row; these keep their own FoodOn terms for
-# FOODON_Reference_Food, which names foods by dataset (USDA_FF_Food:9501).
+# FOODON_Reference_Food, which names foods by dataset (usda_ff_food:9501).
 _ST_OTHER_FOODS = {}
 
 # A USDA food's mapping list turned around for the FoodOn term: a FoodOn term
@@ -2151,10 +2153,13 @@ def _write_single_taxon_review(key, review):
 
 
 # ---------------------------------------------------------------------------
-# Reference_Enumeration: the physical variables a food's reference values are
+# Reference_Variable: the physical variables a food's reference values are
 # given in, each with its UCUM unit, and the combined reference table.
 # ---------------------------------------------------------------------------
 _REFERENCE_PREFIXES = {
+    # Reference_Variable values as CURIEs (ref_var:ph), as the FoodOn reference
+    # tables write their column ids (Damion, 2026-12-29).
+    "ref_var": "https://github.com/ClimateSmartAgCollab/term-harvester/Reference_Variable/",
     "AGROVOC": "http://aims.fao.org/aos/agrovoc/",
     "NCIT": "http://purl.obolibrary.org/obo/NCIT_",
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
@@ -2218,6 +2223,9 @@ _REFERENCE_VARIABLES = {
     "water_content_before_drying": {
         "title": "water content before drying",
         "is_a": "water_content", "ucum": "%",
+        # FDC's water (g per 100 g) is the same quantity (g/(100.g) = %), so a
+        # reference table column draws on both (source_foodon_tables.py).
+        "exact_mappings": ["usda_fdc_nutrient:1051"],
         "description": "Water content of the fresh food.",
         "etb": ("ETB_WATER", "water_before_drying_min_percent",
                 "water_before_drying_max_percent")},
@@ -2237,8 +2245,8 @@ _REFERENCE_VARIABLES = {
 }
 
 
-def _build_reference_enumeration(key, source, zip_path):
-    """Return (enum_key, enum_dict, None) for the Reference_Enumeration enum."""
+def _build_reference_variable(key, source, zip_path):
+    """Return (enum_key, enum_dict, None) for the Reference_Variable enum."""
     pvs = {}
     for k, v in _REFERENCE_VARIABLES.items():
         pv = {"title": v["title"]}
@@ -2247,15 +2255,17 @@ def _build_reference_enumeration(key, source, zip_path):
         if v.get("meaning"):
             pv["meaning"] = v["meaning"]
         pv["description"] = v["description"]
+        if v.get("exact_mappings"):
+            pv["exact_mappings"] = list(v["exact_mappings"])
         if v.get("ucum"):
             pv["unit"] = {"ucum_code": v["ucum"]}
         if v.get("etb"):
             pv["see_also"] = [ETB_TABLES[v["etb"][0]]["page"]]
         pvs[k] = pv
-    enum_key = "Reference_Enumeration"
+    enum_key = "Reference_Variable"
     enum = {
         "name": enum_key,
-        "title": "Reference Enumeration",
+        "title": "Reference Variable",
         "description": (
             "Physical variables that reference values for USDA foods are given in "
             "(specific heat capacity, bulk density, household measure density, pH, "
@@ -2400,13 +2410,13 @@ def _nutrient_columns(zip_path, enums, wanted_ids):
     for nid, pv in npvs.items():
         if nid in wanted_ids and pv.get("is_a") and "title" in pv:
             group = (npvs.get(pv["is_a"]) or {}).get("title") or pv["is_a"]
-            cols.append((group, pv["title"], pv.get("meaning") or f"USDA_FDC_Nutrient:{nid}", nid,
+            cols.append((group, pv["title"], pv.get("meaning") or f"usda_fdc_nutrient:{nid}", nid,
                          (pv.get("unit") or {}).get("ucum_code", "")))
             seen.add(nid)
     rest = sorted(set(wanted_ids) - seen, key=_natural_key)
     if rest:
         names = {r["id"]: r.get("name", "") for r in _read_fdc_table(zip_path, ("nutrient",))[1]}
-        cols += [("nutrient", names.get(n, n), f"USDA_FDC_Nutrient:{n}", n, "") for n in rest]
+        cols += [("nutrient", names.get(n, n), f"usda_fdc_nutrient:{n}", n, "") for n in rest]
     return cols
 
 
@@ -2856,7 +2866,7 @@ _ENUM_BUILDERS = {
     "USDA_FDC_Derivation": _build_usda_derivation,
     "USDA_Single_Taxon_Food": _build_usda_single_taxon,
     "USDA_Multi_Component_Food": _build_usda_multi_component,
-    "Reference_Enumeration": _build_reference_enumeration,
+    "Reference_Variable": _build_reference_variable,
 }
 
 
@@ -2924,19 +2934,19 @@ def process_usda_fdc_source(key, source, config_file=MENU_CONFIG, locales=None):
         description=source.get("description") or _SOURCE_DESCRIPTION,
         version=source.get("version") or "",
         prefixes={**_CHEBI_PREFIXES,
-                  **({"USDA_SR_Nutrient": _FDC_PREFIXES["USDA_SR_Nutrient"]}
+                  **({"usda_sr_nutrient": _FDC_PREFIXES["usda_sr_nutrient"]}
                      if "USDA_FDC_Nutrient" in enums else {}),
-                  **({"USDA_FDC_Nutrient": _FDC_PREFIXES["USDA_FDC_Nutrient"]}
+                  **({"usda_fdc_nutrient": _FDC_PREFIXES["usda_fdc_nutrient"]}
                      if "USDA_SR_Nutrient" in enums or "CDNO_Nutrient" in enums else {}),
                   **(_CDNO_PREFIXES if "CDNO_Nutrient" in enums else {}),
                   **(_FOODON_PREFIXES if ("USDA_Single_Taxon_Food" in enums
                                           or "USDA_Multi_Component_Food" in enums) else {}),
-                  **(_REFERENCE_PREFIXES if "Reference_Enumeration" in enums else {}),
-                  **{k: v for k, v in (source.get("prefix_dict") or {}).items()
-                     if k in _FDC_PREFIXES and (
-                         (k == "USDA_SR_Nutrient" and "USDA_FDC_Nutrient" in enums)
-                         or (k == "USDA_FDC_Nutrient" and ("USDA_SR_Nutrient" in enums
-                                                      or "CDNO_Nutrient" in enums)))}},
+                  **(_REFERENCE_PREFIXES if "Reference_Variable" in enums else {}),
+                  **{k.lower(): v for k, v in (source.get("prefix_dict") or {}).items()
+                     if k.lower() in _FDC_PREFIXES and (
+                         (k.lower() == "usda_sr_nutrient" and "USDA_FDC_Nutrient" in enums)
+                         or (k.lower() == "usda_fdc_nutrient" and ("USDA_SR_Nutrient" in enums
+                                                              or "CDNO_Nutrient" in enums)))}},
         enums=enums,
     )
     # Meanings and mappings can name OBO terms the prefix lists above leave
@@ -2961,7 +2971,7 @@ def process_usda_fdc_source(key, source, config_file=MENU_CONFIG, locales=None):
     print(f"  Written {len(enums)} enum(s) to {yaml_path}")
     # -b only syncs prefixes named in PV meanings or in the config entry's
     # prefixes: key, so record them there; mapping CURIEs such as
-    # USDA_SR_Nutrient:513 in exact_mappings then resolve in schema.yaml.
+    # usda_sr_nutrient:513 in exact_mappings then resolve in schema.yaml.
     update_source_config(key, {"prefixes": dict(schema["prefixes"])}, config_file)
 
 

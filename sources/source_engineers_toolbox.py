@@ -200,6 +200,9 @@ TABLES = {
 }
 
 PREFIXES = {k.lower(): t["page"] + "#" for k, t in TABLES.items()}
+# Prefix of the measured variables (etb:storage_temperature), as the FoodOn reference
+# tables name their ETB columns (Damion, 2026-12-29).
+VARIABLE_PREFIX = {"etb": "https://github.com/ClimateSmartAgCollab/term-harvester/ETB/"}
 
 _HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (term-harvester; +https://github.com/ClimateSmartAgCollab/term-harvester)",
@@ -1083,6 +1086,7 @@ def process_etb_source(key, source, config_file=MENU_CONFIG, locales=None):
     used = {m.split(":", 1)[0] for d in slots.values()
             for k in ("exact_mappings", "broad_mappings") for m in d.get(k) or []}
     prefixes.update({p: u for p, u in MAPPING_PREFIXES.items() if p in used})
+    prefixes.update(VARIABLE_PREFIX)
     # FoodOn terms on the ETB values (and any other OBO terms the file names).
     for p in sorted({m.split(":", 1)[0] for e in enums.values()
                      for pv in e["permissible_values"].values()
