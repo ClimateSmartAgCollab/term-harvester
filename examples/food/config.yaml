@@ -625,6 +625,54 @@ sources:
     see_also:
       - https://doi.org/10.1017/S1368980018003762
       - https://doi.org/10.1017/S1368980017000234
+  'OFF':
+    title: Open Food Facts taxonomies 2026-12-30 (271bfd2)
+    name: 'OFF'
+    version: 2026-12-30 (271bfd2)
+    content_type: 'OFF'
+    file_format: zip
+    reachable_from:
+      source_ontology: https://github.com/openfoodfacts/openfoodfacts-server/tree/main/taxonomies
+    download_date: '2026-12-30'
+    description: "The controlled vocabularies of Open Food Facts (categories, ingredients, additives, allergens, labels, NOVA groups, packaging, origins and more), one enum per taxonomy file of the openfoodfacts-server repository, with OFF's hierarchy, names, synonyms, translations and properties. Open Food Facts states that its database is available under the Open Database License (ODbL 1.0) and its individual contents under the Database Contents License; the taxonomy files themselves state no licence."
+    see_also: https://wiki.openfoodfacts.org/Global_taxonomies
+    flavor: food
+    slots: all
+    enums:
+      - OFF_Categories
+      - OFF_Ingredients
+      - OFF_Additives
+      - OFF_Additives_Classes
+      - OFF_Allergens
+      - OFF_Labels
+      - OFF_NOVA_Groups
+      - OFF_Food_Groups
+      - OFF_Ingredients_Analysis
+      - OFF_Ingredients_Processing
+      - OFF_Nutrients
+      - OFF_Nutrient_Levels
+      - OFF_Vitamins
+      - OFF_Minerals
+      - OFF_Amino_Acids
+      - OFF_Nucleotides
+      - OFF_Other_Nutritional_Substances
+      - OFF_Origins
+      - OFF_Origins_Adjectives
+      - OFF_Countries
+      - OFF_Languages
+      - OFF_Packaging_Materials
+      - OFF_Packaging_Shapes
+      - OFF_Packaging_Recycling
+      - OFF_Preservation
+      - OFF_Storage_Conditions
+      - OFF_Periods_After_Opening
+      - OFF_States
+      - OFF_Data_Quality
+      - OFF_Improvements
+      - OFF_Misc
+      - OFF_Brands
+      - OFF_Units
+      - OFF_Sizes
   POSTAL_CODE_CA:
     title: Canadian forward sortation areas
     name: POSTAL_CODE_CA

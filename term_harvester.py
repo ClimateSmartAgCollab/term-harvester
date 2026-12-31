@@ -397,6 +397,11 @@ from source_gs1 import (
     fetch_gs1_source,
     match_gs1,
 )
+from source_open_food_facts import (
+    process_open_food_facts_source,
+    fetch_open_food_facts_source,
+    match_open_food_facts,
+)
 from source_postal_code import (
     process_postal_code_source,
     fetch_postal_code_source,
@@ -1175,10 +1180,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's, USDA_WWEIA's and USDA_FNDDS's are value keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's, USDA_WWEIA's, USDA_FNDDS's and OFF's are value keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA", "USDA_FNDDS")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA", "USDA_FNDDS", "OFF")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1979,6 +1984,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_gs1(url, config_file):
             continue
+        if match_open_food_facts(url, config_file):
+            continue
         if match_postal_code(url, config_file):
             continue
         if match_nova(url, config_file):
@@ -2650,6 +2657,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
             process_gs1_source(key, source, config_file)
             continue
 
+        if content_type == "OFF":
+            if not _require_source_file(key, "zip"): continue
+            process_open_food_facts_source(key, source, config_file, locales=locales)
+            continue
+
         if content_type == "POSTAL_CODE":
             if not _require_source_file(key, "zip"): continue
             process_postal_code_source(key, source, config_file, locales=locales)
@@ -2748,9 +2760,10 @@ _REGEN_C_TYPES = {"OWL", "OntologyAPI", "TDWG_DWC_Simple"}
 # Content types whose source module writes its own slots and classes into
 # sources/{key}.yaml (ETB: a slot per table column and variable, a class per
 # table; GS1: a slot per GS1 Web Vocabulary food property, a class per GS1
-# class).  Auto-slots leaves their yaml alone, and -b copies their slots and
-# classes into schema.yaml as the source gives them.
-_OWN_SCHEMA_TYPES = {"ETB", "GS1"}
+# class; OFF: a slot per Open Food Facts product field, a class holding them).
+# Auto-slots leaves their yaml alone, and -b copies their slots and classes
+# into schema.yaml as the source gives them.
+_OWN_SCHEMA_TYPES = {"ETB", "GS1", "OFF"}
 
 
 def _key_to_class_name(key: str) -> str:
@@ -5030,6 +5043,10 @@ def main():
             # sources/{key}.zip; then rebuild YAML.
             if content_type == "GS1":
                 fetch_gs1_source(key, source, config_file)
+            # OFF: the Open Food Facts taxonomy files (openfoodfacts-server
+            # taxonomies/ at the branch's newest commit) into sources/{key}.zip.
+            if content_type == "OFF":
+                fetch_open_food_facts_source(key, source, config_file)
                 continue
             # POSTAL_CODE: GeoNames postal code file(s) and, for CA, Statistics
             # Canada's census FSA list into sources/{key}.zip; then rebuild YAML.

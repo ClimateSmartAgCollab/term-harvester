@@ -155,6 +155,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[NOVA food classification](docs/sources/nova.md)** (4 groups; Monteiro et al. 2019)  
   [`NOVA`](docs/sources/nova.md) — The four NOVA groups of foods by the extent and purpose of their industrial processing (unprocessed or minimally processed foods, processed culinary ingredients, processed foods, ultra-processed foods), keyed `nova:1` … `nova:4` (stub prefix), with descriptions and examples written from the authors' papers, Open Food Facts' `nova_groups` tags as exact mappings and its names in 33 languages as locale extensions. (`NOVA` shorthand, Open Food Facts' `taxonomies/nova_groups.txt` URL, or a saved copy)
 
+- **[Open Food Facts taxonomies](docs/sources/open_food_facts.md)** (34 taxonomies, 32,155 entries; openfoodfacts-server 2026-12-29)  
+  [`OFF`](docs/sources/open_food_facts.md) — the taxonomy files of the Open Food Facts server repository, one enum per file (`OFF_Categories`, `OFF_Ingredients`, `OFF_Additives`, `OFF_Allergens`, `OFF_Labels`, `OFF_NOVA_Groups`, `OFF_Food_Groups`, `OFF_Packaging_Materials`, ...); values keyed by OFF's canonical tag id as a CURIE (`off_categories:yogurts`, prefix the taxonomy's OFF facet page or a taxonomy API stub), English name as title, synonyms as `aliases`, other languages as locale extensions; `is_a` the first parent, other parents `mixins`, parents in other files `broad_mappings`; Wikidata, FoodEx2, GPC and USDA SR Legacy codes as mappings, references to other taxonomies as annotations of keys, other properties as annotations; a slot per OFF product field (combined fields with `any_of`) and an `OFFProduct` class. ODbL. (`OFF` shorthand, `OFF_BEAUTY` / `OFF_PETFOOD` / `OFF_PRODUCT`, the GitHub `taxonomies` folder URL, or a saved folder or zip)
+
 - **[FoodOn Reference Ingredients](docs/sources/foodon_reference.md)** (~3,900 FoodOn terms)  
   [`FOODON_REF`](docs/sources/foodon_reference.md) — FoodOn's edit file and imports as the hub for food reference sources: `FOODON_Reference_Food` (FoodOn terms that USDA FDC foods and ETB rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn/USDA mapping sheet keyed by FoodOn term); matches every ETB row, and every USDA food with no exact FoodOn term in the mapping sheet, to FoodOn and keeps the curated results in SSSOM lookup files. (URL or path ending `foodon-edit.ofn`; needs the USDA_FDC and ETB sources)
 
@@ -283,6 +286,9 @@ python term_harvester.py -a "GPC as of November 2026 v20261130 GB.json"
 
 # Shorthand: NOVA food processing groups (names in other languages from Open Food Facts)
 python term_harvester.py -a NOVA
+
+# Shorthand: Open Food Facts taxonomies (categories, ingredients, additives, labels, ...)
+python term_harvester.py -a OFF
 
 # Shorthand: Canadian postal codes (forward sortation areas), places linked
 # to census subdivisions through STATCAN_SGC (and Wikidata through
