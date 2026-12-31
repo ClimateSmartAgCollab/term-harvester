@@ -146,6 +146,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[GS1 food, beverage and tobacco vocabularies](docs/sources/gs1.md)** (GPC Food/Beverage and Tobacco/Cannabis bricks with their attributes; Web Vocabulary 1.16 food properties, nutrients and code lists)  
   [`GS1`](docs/sources/gs1.md) — GS1's Global Product Classification as `GS1_FBT` (segment > family > class > brick, keyed `gpc:<code>`, storage state from the brick name as an annotation) and `GS1_FBT_Attribute` (attribute types with their values); from the GS1 Web Vocabulary, `GS1_Nutrient`, `GS1_FBT_Relation` (the food properties under the class they apply to) and one enum per code list they take (`GS1_AllergenTypeCode`, ...), plus a LinkML slot per food property with its datatype, code-list enum or class as range, and a class per GS1 class; notes on GS1's limits as `comments`. (`GS1` shorthand or a saved `gs1Voc.jsonld`, and a GPC JSON downloaded from the GPC browser; pre-download)
 
+- **[NOVA food classification](docs/sources/nova.md)** (4 groups; Monteiro et al. 2019)  
+  [`NOVA`](docs/sources/nova.md) — The four NOVA groups of foods by the extent and purpose of their industrial processing (unprocessed or minimally processed foods, processed culinary ingredients, processed foods, ultra-processed foods), keyed `nova:1` … `nova:4` (stub prefix), with descriptions and examples written from the authors' papers, Open Food Facts' `nova_groups` tags as exact mappings and its names in 33 languages as locale extensions. (`NOVA` shorthand, Open Food Facts' `taxonomies/nova_groups.txt` URL, or a saved copy)
+
 - **[FoodOn Reference Ingredients](docs/sources/foodon_reference.md)** (~3,900 FoodOn terms)  
   [`FOODON_REF`](docs/sources/foodon_reference.md) — FoodOn's edit file and imports as the hub for food reference sources: `FOODON_Reference_Food` (FoodOn terms that USDA FDC foods and ETB rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn/USDA mapping sheet keyed by FoodOn term); matches every ETB row, and every USDA food with no exact FoodOn term in the mapping sheet, to FoodOn and keeps the curated results in SSSOM lookup files. (URL or path ending `foodon-edit.ofn`; needs the USDA_FDC and ETB sources)
 
@@ -265,6 +268,9 @@ python term_harvester.py -a INFOODS
 # Shorthand: GS1 Web Vocabulary food properties; then a GPC JSON saved from the GPC browser
 python term_harvester.py -a GS1
 python term_harvester.py -a "GPC as of November 2026 v20261130 GB.json"
+
+# Shorthand: NOVA food processing groups (names in other languages from Open Food Facts)
+python term_harvester.py -a NOVA
 
 # Shorthand: Canadian postal codes (forward sortation areas), places linked
 # to census subdivisions through STATCAN_SGC (and Wikidata through

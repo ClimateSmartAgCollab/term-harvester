@@ -612,6 +612,19 @@ sources:
       infoods_drvd: https://github.com/ClimateSmartAgCollab/term-harvester/INFOODS_Derived/
     uses:
       - USDA_FDC_Reference_Terms
+  NOVA:
+    title: NOVA food classification
+    name: NOVA
+    version: '2019'
+    content_type: NOVA
+    file_format: zip
+    reachable_from:
+      source_ontology: https://raw.githubusercontent.com/openfoodfacts/openfoodfacts-server/main/taxonomies/nova_groups.txt
+    download_date: '2026-12-30'
+    description: 'NOVA food classification: four groups of foods by the extent and purpose of the industrial processing they have been through, from unprocessed or minimally processed foods to ultra-processed foods (Monteiro et al., University of Sao Paulo).'
+    see_also:
+      - https://doi.org/10.1017/S1368980018003762
+      - https://doi.org/10.1017/S1368980017000234
   POSTAL_CODE_CA:
     title: Canadian forward sortation areas
     name: POSTAL_CODE_CA

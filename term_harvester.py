@@ -397,6 +397,11 @@ from source_infoods import (
     fetch_infoods_source,
     match_infoods,
 )
+from source_nova import (
+    process_nova_source,
+    fetch_nova_source,
+    match_nova,
+)
 from source_foodon_tables import match_foodon_tables
 from source_freetext import (
     match_freetext,
@@ -1961,6 +1966,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_postal_code(url, config_file):
             continue
+        if match_nova(url, config_file):
+            continue
         if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
@@ -2626,6 +2633,12 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "SNOMED_CT":
             if not _require_source_file(key, "zip"): continue
             process_snomed_ct_source(key, source, config_file, locales=locales)
+            continue
+
+        # NOVA: the four groups are written into the module; the zip (Open
+        # Food Facts' names in other languages) is optional.
+        if content_type == "NOVA":
+            process_nova_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "FreeText":
@@ -4992,6 +5005,11 @@ def main():
             # RF2 zips the user downloaded through MLDS, into sources/{key}.zip.
             if content_type == "SNOMED_CT":
                 fetch_snomed_ct_source(key, source, config_file)
+                continue
+            # NOVA: Open Food Facts' nova_groups.txt (the groups' names in
+            # other languages) into sources/{key}.zip; then rebuild YAML.
+            if content_type == "NOVA":
+                fetch_nova_source(key, source, config_file, locales=locales_cfg)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":
