@@ -79,9 +79,9 @@ sources:
     description: Food additive E numbers as recorded in Wikidata via property P628. Covers EU/UK approved additives and related international INS codes.
     prefix_dict:
       wd: http://www.wikidata.org/entity/
-  EFSA_FOODEX2_FOOD:
+  FOODEX2_FOOD:
     title: EFSA FoodEx2 food classification (MTX catalogue 17.2)
-    name: EFSA_FOODEX2_FOOD
+    name: FOODEX2_FOOD
     version: '17.2'
     content_type: EFSA_FOODEX2
     file_format: zip
@@ -92,36 +92,36 @@ sources:
     see_also: https://www.efsa.europa.eu/en/data/data-standardisation
     hierarchy: expo
     enums:
-      - EFSA_FOODEX2_FOOD
-      - EFSA_FOODEX2_F01_Source
-      - EFSA_FOODEX2_F02_Part_nature
-      - EFSA_FOODEX2_F03_Physical_state
-      - EFSA_FOODEX2_F04_Ingredient
-      - EFSA_FOODEX2_F06_Surrounding_medium
-      - EFSA_FOODEX2_F07_Fat_content
-      - EFSA_FOODEX2_F08_Sweetening_agent
-      - EFSA_FOODEX2_F09_Fortification_agent
-      - EFSA_FOODEX2_F10_Qualitative_info
-      - EFSA_FOODEX2_F11_Alcohol_content
-      - EFSA_FOODEX2_F12_Dough_Mass
-      - EFSA_FOODEX2_F17_Extent_of_cooking
-      - EFSA_FOODEX2_F18_Packaging_format
-      - EFSA_FOODEX2_F19_Packaging_material
-      - EFSA_FOODEX2_F20_Part_consumed_analysed
-      - EFSA_FOODEX2_F21_Production_method
-      - EFSA_FOODEX2_F22_Preparation_production_place
-      - EFSA_FOODEX2_F23_Target_consumer
-      - EFSA_FOODEX2_F24_Intended_use
-      - EFSA_FOODEX2_F25_Risky_Ingredient
-      - EFSA_FOODEX2_F26_Generic_term
-      - EFSA_FOODEX2_F27_Source_commodities
-      - EFSA_FOODEX2_F28_Process
-      - EFSA_FOODEX2_F29_Purpose_of_raising
-      - EFSA_FOODEX2_F30_Reproductive_level
-      - EFSA_FOODEX2_F31_Animal_age_class
-      - EFSA_FOODEX2_F32_Gender
-      - EFSA_FOODEX2_F33_Legislative_classes
-      - EFSA_FOODEX2_F34_Host_sampled
+      - FOODEX2_FOOD
+      - FOODEX2_F01_Source
+      - FOODEX2_F02_Part_nature
+      - FOODEX2_F03_Physical_state
+      - FOODEX2_F04_Ingredient
+      - FOODEX2_F06_Surrounding_medium
+      - FOODEX2_F07_Fat_content
+      - FOODEX2_F08_Sweetening_agent
+      - FOODEX2_F09_Fortification_agent
+      - FOODEX2_F10_Qualitative_info
+      - FOODEX2_F11_Alcohol_content
+      - FOODEX2_F12_Dough_Mass
+      - FOODEX2_F17_Extent_of_cooking
+      - FOODEX2_F18_Packaging_format
+      - FOODEX2_F19_Packaging_material
+      - FOODEX2_F20_Part_consumed_analysed
+      - FOODEX2_F21_Production_method
+      - FOODEX2_F22_Preparation_production_place
+      - FOODEX2_F23_Target_consumer
+      - FOODEX2_F24_Intended_use
+      - FOODEX2_F25_Risky_Ingredient
+      - FOODEX2_F26_Generic_term
+      - FOODEX2_F27_Source_commodities
+      - FOODEX2_F28_Process
+      - FOODEX2_F29_Purpose_of_raising
+      - FOODEX2_F30_Reproductive_level
+      - FOODEX2_F31_Animal_age_class
+      - FOODEX2_F32_Gender
+      - FOODEX2_F33_Legislative_classes
+      - FOODEX2_F34_Host_sampled
     prefixes:
       foodex2: https://foodex2.placeholder.invalid/
       asfis: https://www.fao.org/fishery/species/

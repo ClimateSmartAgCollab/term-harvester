@@ -18,10 +18,10 @@ python term_harvester.py -a MTX.ecf           # or a saved copy (MTX.ecf, a zip,
 python term_harvester.py -b
 ```
 
-The source key is `EFSA_FOODEX2_FOOD` (content type `EFSA_FOODEX2`),
+The source key is `FOODEX2_FOOD` (content type `EFSA_FOODEX2`),
 `version` the catalogue's version (`17.2`), `see_also` EFSA's data
 standardisation page.  `-a` and `-f` keep the catalogue as
-`sources/EFSA_FOODEX2_FOOD.zip`; `-f` downloads EFSA's current `MTX.ecf`
+`sources/FOODEX2_FOOD.zip`; `-f` downloads EFSA's current `MTX.ecf`
 again.
 
 ## The catalogue
@@ -47,15 +47,15 @@ more of the catalogue's hierarchies:
 
 | Enum | Hierarchy | Values (17.2) |
 |---|---|---|
-| `EFSA_FOODEX2_FOOD` | `expo` (Exposure) | 4,581 |
-| `EFSA_FOODEX2_F01_Source` | `source` | 21,318 |
-| `EFSA_FOODEX2_F02_Part_nature` | `part` | 535 |
-| `EFSA_FOODEX2_F03_Physical_state` | `state` | 26 |
-| `EFSA_FOODEX2_F04_Ingredient` | `ingred` | 4,536 |
-| `EFSA_FOODEX2_F27_Source_commodities` | `racsource` | 2,512 |
-| `EFSA_FOODEX2_F28_Process` | `process` | 201 |
-| `EFSA_FOODEX2_F33_Legislative_classes` | `legis` | 295 |
-| `EFSA_FOODEX2_F34_Host_sampled` | `hostsampled` | 2,036 |
+| `FOODEX2_FOOD` | `expo` (Exposure) | 4,581 |
+| `FOODEX2_F01_Source` | `source` | 21,318 |
+| `FOODEX2_F02_Part_nature` | `part` | 535 |
+| `FOODEX2_F03_Physical_state` | `state` | 26 |
+| `FOODEX2_F04_Ingredient` | `ingred` | 4,536 |
+| `FOODEX2_F27_Source_commodities` | `racsource` | 2,512 |
+| `FOODEX2_F28_Process` | `process` | 201 |
+| `FOODEX2_F33_Legislative_classes` | `legis` | 295 |
+| `FOODEX2_F34_Host_sampled` | `hostsampled` | 2,036 |
 | ... | | (29 facet enums in all) |
 
 The entry's `enums:` list (which `-a` writes with every enum) says which to
@@ -122,11 +122,11 @@ every enum built.  An enum left empty by `include.concepts` is not written.
 As for `ASFIS` and `US_CFR`, these are applied at `-c`, not at `-b`.
 
 ```yaml
-  EFSA_FOODEX2_FOOD:
+  FOODEX2_FOOD:
     content_type: EFSA_FOODEX2
     enums:
-      - EFSA_FOODEX2_FOOD
-      - F28                      # EFSA_FOODEX2_F28_Process
+      - FOODEX2_FOOD
+      - F28                      # FOODEX2_F28_Process
     minus:
       concepts:
         - foodex2:A0F0S          # Other ingredients

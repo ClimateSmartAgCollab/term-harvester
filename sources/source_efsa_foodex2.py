@@ -26,12 +26,12 @@ The catalogue's hierarchies:
 GitHub page), EFSA's data standardisation page, or a saved MTX.ecf, zip or
 MTX.xml.  -f downloads MTX.ecf again into sources/{key}.zip.
 
--c writes one source (key EFSA_FOODEX2_FOOD) with several enums:
+-c writes one source (key FOODEX2_FOOD) with several enums:
 
-  EFSA_FOODEX2_FOOD        the food list in the exposure hierarchy (expo;
+  FOODEX2_FOOD        the food list in the exposure hierarchy (expo;
                            config `hierarchy:` names another base hierarchy)
-  EFSA_FOODEX2_F01_Source  one enum per facet, its values in the facet's
-  EFSA_FOODEX2_F28_Process own hierarchy
+  FOODEX2_F01_Source  one enum per facet, its values in the facet's
+  FOODEX2_F28_Process own hierarchy
   ...
 
 Config `enums:` (written by -a with every enum) lists the enums to build, by
@@ -99,7 +99,7 @@ from source_utils import (
 )
 
 CONTENT_TYPE = "EFSA_FOODEX2"
-DEFAULT_KEY = "EFSA_FOODEX2_FOOD"
+DEFAULT_KEY = "FOODEX2_FOOD"
 DEFAULT_HIERARCHY = "expo"
 REPO_PAGE = "https://github.com/openefsa/efsa-catalogues"
 DEFAULT_URL = ("https://raw.githubusercontent.com/openefsa/efsa-catalogues/"
@@ -120,10 +120,10 @@ _URL_RE = re.compile(
     r"ecf_catalogues/MTX\.ecf(?:\?raw=true)?$", re.IGNORECASE)
 _PAGE_RE = re.compile(r"^https?://(?:www\.)?efsa\.europa\.eu/[a-z]{2,4}/data/data-standardisation/?$",
                       re.IGNORECASE)
-_WORDS = {"EFSA_FOODEX2", "FOODEX2", "EFSA_FOODEX2_FOOD"}
+_WORDS = {"EFSA_FOODEX2", "FOODEX2", "FOODEX2_FOOD"}
 
-# Enum names of the facets: EFSA_FOODEX2_<facet code>_<EFSA's facet name>.
-ENUM_PREFIX = "EFSA_FOODEX2_"
+# Enum names of the facets: FOODEX2_<facet code>_<EFSA's facet name>.
+ENUM_PREFIX = "FOODEX2_"
 
 TERM_TYPES = {
     "n": "natural source",
