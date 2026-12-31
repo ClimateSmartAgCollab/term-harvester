@@ -137,6 +137,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[FAO ASFIS List of Species for Fishery Statistics Purposes](docs/sources/asfis.md)** (13,965 species items; 2026.1)  
   [`ASFIS`](docs/sources/asfis.md) — FAO's aquatic species items (fishes, crustaceans, molluscs, aquatic mammals and plants) keyed by their 3-alpha code as a CURIE (`asfis:COD`, prefix FAO's species pages), scientific name as title, English common name in `aliases` and the other languages (fr, es, ar, zh, ru) as locale extensions for the languages the config lists; ASFIS's own hierarchy (functional group > order > family > genus > species, from its taxonomic code) by `is_a`, ISSCAAP groups as `mixins`; NCBITaxon terms as `meaning` (86% of species), with a FoodOn comparison in SSSOM. (`ASFIS` shorthand, the `fao.org/fishery/static/ASFIS/` folder or one of its `ASFIS_sp*.zip` URLs, or a saved copy; pre-download)
 
+- **[USDA What We Eat in America (WWEIA) food categories](docs/sources/usda_wweia.md)** (survey cycle 2021-2023; older cycles optional)  
+  [`USDA_WWEIA`](docs/sources/usda_wweia.md) — `USDA_WWEIA_Food_Category`: the WWEIA food categories that every food reported in WWEIA, NHANES (and every FNDDS food code) is sorted into, keyed by their 4-digit number as a CURIE (`wweia:1002`, a term-harvester stub prefix), names from FoodData Central's `wweia_food_category.csv`; group > subgroup > category by `is_a` from ARS's category table PDF (groups and subgroups keyed by name); categories only in older cycles' PDFs kept `status: obsolete`. (`WWEIA` shorthand, ARS's WWEIA Food Categories page, FDC's survey zip URL, or saved copies of the survey zip and the PDF; pre-download)
+
 - **[EFSA FoodEx2 food classification](docs/sources/efsa_foodex2.md)** (4,581 food list terms + 29 facets; MTX 17.2)  
   [`EFSA_FOODEX2`](docs/sources/efsa_foodex2.md) — EFSA's FoodEx2 (revision 2) MTX catalogue: `EFSA_FOODEX2_FOOD`, the food list in the exposure hierarchy, and one enum per facet (`EFSA_FOODEX2_F01_Source`, `EFSA_FOODEX2_F28_Process`, ...); values keyed by term code as a CURIE (`foodex2:A01DJ`, prefix a placeholder for now) `is_a` their parent, a different master-hierarchy parent as `mixins`; scope notes as descriptions, implicit facets and catalogue codes as annotations, FAO 3-alpha codes as `asfis:` exact mappings, deprecated terms `status: obsolete`. (`EFSA_FOODEX2` shorthand, EFSA's data standardisation page, the `openefsa/efsa-catalogues` `MTX.ecf` URL, or a saved `MTX.ecf` / `MTX.xml`; pre-download)
 
@@ -258,6 +261,9 @@ python term_harvester.py -a US_CFR
 
 # Shorthand: FAO ASFIS aquatic species list (fishes, crustaceans, molluscs, ...)
 python term_harvester.py -a ASFIS
+
+# Shorthand: USDA WWEIA food categories (FDC survey zip + ARS category table)
+python term_harvester.py -a WWEIA
 
 # Shorthand: EFSA FoodEx2 food classification (exposure hierarchy + facets)
 python term_harvester.py -a EFSA_FOODEX2

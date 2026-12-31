@@ -728,3 +728,18 @@ sources:
       usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
       usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
       usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+  USDA_WWEIA:
+    title: USDA What We Eat in America (WWEIA) Food Categories 2021-2023
+    name: USDA_WWEIA
+    version: 2021-2023
+    content_type: USDA_WWEIA
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.ars.usda.gov/Services/docs.htm?docid=23429
+    download_date: '2026-12-30'
+    description: "The What We Eat in America (WWEIA) food categories of the USDA Agricultural Research Service, Food Surveys Research Group: the groups, subgroups and numbered categories that every food and beverage reported in WWEIA, NHANES is sorted into, with FoodData Central's category names."
+    see_also: https://www.ars.usda.gov/Services/docs.htm?docid=23429
+    cycles:
+      - 2021-2023
+    enums:
+      - USDA_WWEIA_Food_Category

@@ -372,6 +372,11 @@ from source_asfis import (
     fetch_asfis_source,
     match_asfis,
 )
+from source_usda_wweia import (
+    process_usda_wweia_source,
+    fetch_usda_wweia_source,
+    match_usda_wweia,
+)
 from source_snomed_ct import (
     process_snomed_ct_source,
     fetch_snomed_ct_source,
@@ -1165,10 +1170,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's and SNOMED_CT's are value keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's and USDA_WWEIA's are value keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1958,6 +1963,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_asfis(url, config_file):
             continue
+        if match_usda_wweia(url, config_file):
+            continue
         if match_efsa_foodex2(url, config_file):
             continue
         if match_infoods(url, config_file):
@@ -2608,6 +2615,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "ASFIS":
             if not _require_source_file(key, "zip"): continue
             process_asfis_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "USDA_WWEIA":
+            if not _require_source_file(key, "zip"): continue
+            process_usda_wweia_source(key, source, config_file)
             continue
 
         if content_type == "EFSA_FOODEX2":
@@ -4978,6 +4990,12 @@ def main():
             # ncbitaxon: set, a rebuilt NCBITaxon mapping); then rebuild YAML.
             if content_type == "ASFIS":
                 fetch_asfis_source(key, source, config_file)
+                continue
+            # USDA_WWEIA: FDC's wweia_food_category.csv (from its survey zip)
+            # and ARS's category PDF per cycle into sources/{key}.zip; then
+            # rebuild YAML.
+            if content_type == "USDA_WWEIA":
+                fetch_usda_wweia_source(key, source, config_file)
                 continue
             # EFSA_FOODEX2: EFSA's MTX.ecf (FoodEx2 catalogue) into
             # sources/{key}.zip; then rebuild YAML.
