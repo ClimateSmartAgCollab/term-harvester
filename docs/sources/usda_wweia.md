@@ -67,9 +67,9 @@ USDA_WWEIA:
   categories sit under the group.
 - Hierarchy: group > subgroup > category by `is_a`, in the PDF's order.
 - Annotation `wweia_level`: `group` or `subgroup` (categories have no annotation).
-- No value has a `meaning`; the prefix is a term-harvester stub,
-  `wweia: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_WWEIA_Food_Category/`,
-  since USDA has no page per category.
+- No value has a `meaning`; the prefix is a stub pointing to the FDC download
+  page, `wweia: https://fdc.nal.usda.gov/download-datasets/`, since USDA has
+  no page per category.
 
 Older cycles: a category (or group or subgroup) that only an older cycle's
 PDF has is kept with `status: obsolete` and annotation `wweia_last_cycle`

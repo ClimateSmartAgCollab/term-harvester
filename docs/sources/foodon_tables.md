@@ -53,8 +53,9 @@ has been built.  The tables rebuild whenever the FoodOn source does (`-c` or
 **`food`** (default).  Key columns `FoodOn_id`, `ETB_id` and `NDB_id`, at least
 one present, then `label` (the FoodOn label, else the USDA description, else
 the ETB material), `USDA_description` and `parent` (the FoodOn term's `is_a`).
-USDA foods are written by dataset (`usda_sr_food:9501`, `usda_ff_food:9501`),
-since SR Legacy and Foundation Foods reuse NDB numbers for different foods.
+USDA foods are written by NDB number (`usda_ndb:9501`); a Foundation Foods food
+whose number SR Legacy uses for another food has FF added (`usda_ndb:9501FF`).
+A food in both datasets is one row, drawing on both datasets' tables.
 
 Rows are the union of FoodOn terms with exactly mapped members, every ETB food
 row and every USDA food with nutrient data, joined on exact links only:
@@ -106,7 +107,7 @@ Each column is one variable, written as:
 | `etb:<variable>` | `etb:storage_temperature` | every ETB table with a min/max column pair for that variable (`VARIABLES` in `source_engineers_toolbox.py`) |
 | `group: "<nutrient group>"` | `group: "nutrient: mineral"` | every USDA nutrient column of that group (`group: all` for every one) |
 
-Prefixes are lower case in the tables (`usda_fdc_nutrient:`, `usda_sr_food:`,
+Prefixes are lower case in the tables (`usda_fdc_nutrient:`, `usda_ndb:`,
 `ref_var:` for a `Reference_Variable` value, declared by the USDA source), as
 ETB's are; a config may write them in any case.
 

@@ -57,9 +57,9 @@ publishes no IRIs for nutrients, so no `meaning` is set on them.
 
 USDA publishes no IRIs for SR nutrient numbers either, so the `usda_sr_nutrient`
 prefix expands to
-`https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` by
+`https://fdc.nal.usda.gov/download-datasets/USDA_SR_Nutrient/` by
 default, and the `usda_fdc_nutrient` prefix used by the reverse mapping (below) to
-`https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/`; set
+`https://fdc.nal.usda.gov/download-datasets/USDA_FDC_Nutrient/`; set
 `prefix_dict: {usda_sr_nutrient: ..., usda_fdc_nutrient: ...}` in the config entry to
 use other namespaces.
 
@@ -238,7 +238,12 @@ not from the FDC zip.  `-a` and `-f` save that tab as
 `sources/USDA_FDC_Reference_Terms_single_taxon.csv`; set `single_taxon_url` to
 a local CSV or TSV export of the tab to use that instead.
 
-Each food's key is its `ndb_id` (the NDB number, e.g. `1138`) and its
+Each food's key is its `ndb_id` (the NDB number) as a `usda_ndb` CURIE,
+`usda_ndb:1138`.  Foundation Foods reuses SR Legacy's numbers, nearly always
+for the same food, which shares the CURIE; a Foundation Foods food whose
+number SR Legacy uses for a different food (`FF_NDB_CLASHES` in
+`source_usda_fdc.py`: 9501 honeycrisp apple, 11243 raw portabella, 20140
+spelt flour) is `usda_ndb:9501FF`.  Its
 `title` the curated `object_label` (which corrects some USDA names).  Foods are
 grouped with `is_a` under their USDA food category, the sheet's
 `object_category`.  Those names are the FDC food category names, matched
@@ -623,8 +628,8 @@ release of 2026-11-17.  Regenerating with newer releases can change them.
 | `CDNO_Nutrient` | 265 (254 chemicals + branches and groups) | ontology CURIE (`"CHEBI:16449"`) | `nutrient.csv` + CDNO `cdno.owl` |
 | `USDA_Food_Category` | 28 | FDC food category code (`0100`) | `food_category.csv` |
 | `USDA_FDC_Derivation` | 74 (64 derivations + 10 sources) | FDC derivation code (`NC`) | `food_nutrient_derivation.csv`, `food_nutrient_source.csv` (SR Legacy zip) |
-| `USDA_Single_Taxon_Food` | 4330 (4307 foods + 23 food categories) | NDB number (`1138`) | FoodOn / USDA mapping sheet, Complete Mappings tab |
-| `USDA_Multi_Component_Food` | 21 (13 foods + 8 food categories) | NDB number (`4025`) | the same sheet (single taxon 0) and the Engineering ToolBox tables |
+| `USDA_Single_Taxon_Food` | 4330 (4307 foods + 23 food categories) | NDB number (`usda_ndb:1138`) | FoodOn / USDA mapping sheet, Complete Mappings tab |
+| `USDA_Multi_Component_Food` | 21 (13 foods + 8 food categories) | NDB number (`usda_ndb:4025`) | the same sheet (single taxon 0) and the Engineering ToolBox tables |
 | `Reference_Variable` | 10 (8 variables + 2 groups) | variable name (`ph`) | built by hand |
 
 ### `USDA_Single_Taxon_Food` by food category
@@ -1016,19 +1021,18 @@ starch and the materials that are not food (coal, cork, earth, wood and others).
 | ETB prefixes (`etb_bd`, `etb_ph`, `etb_shc_isobaric_food`, `etb_water`, ...) | see [ETB source](etb.md#prefixes) |
 | `FOODON` | `http://purl.obolibrary.org/obo/FOODON_` |
 | `NCIT` | `http://purl.obolibrary.org/obo/NCIT_` |
-| `usda_fdc_nutrient` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/` |
-| `usda_food_category` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/` |
-| `usda_multi_component_food` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Multi_Component_Food/` |
-| `usda_single_taxon_food` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Single_Taxon_Food/` |
-| `usda_sr_nutrient` | `https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/` |
+| `usda_fdc_nutrient` | `https://fdc.nal.usda.gov/download-datasets/` |
+| `usda_food_category` | `https://fdc.nal.usda.gov/download-datasets/` |
+| `usda_ndb` | `https://fdc.nal.usda.gov/download-datasets/` |
+| `usda_sr_nutrient` | `https://fdc.nal.usda.gov/download-datasets/` |
 | `ENVO` | `http://purl.obolibrary.org/obo/ENVO_` |
 
-`FOODON`, `usda_food_category` and the four ETB prefixes (`etb_bd`, `etb_shc_isobaric_food`,
+`FOODON`, `usda_ndb`, `usda_food_category` and the four ETB prefixes (`etb_bd`, `etb_shc_isobaric_food`,
 `etb_ph`, `etb_water`) are added when `USDA_Single_Taxon_Food` or `USDA_Multi_Component_Food`
 is built, and `AGROVOC`, `NCIT` and `FOODON` when `Reference_Variable` is.  USDA publishes no IRIs for FDC nutrient
 ids, SR numbers or food category codes, so `usda_fdc_nutrient`, `usda_sr_nutrient` and
-`usda_food_category` expand under term-harvester namespaces by default; `prefix_dict` in
-the config entry overrides them.
+`usda_food_category` expand under the FDC download page base URL by default; `prefix_dict`
+in the config entry overrides them.
 
 ### Mappings
 

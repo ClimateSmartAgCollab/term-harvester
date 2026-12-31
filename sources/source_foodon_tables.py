@@ -116,7 +116,7 @@ LEFT_OUT = {"etb_shc_isobaric_liquid:water_fresh"}
 USDA_VALUE_TABLES = ("USDA_FF_Analytic_Nutrients", "USDA_SR_Analytic_Nutrients",
                      "USDA_FF_Derived_Nutrients", "USDA_SR_Derived_Nutrients")
 USDA_DENSITY_TABLES = ("USDA_FF_Household_Density", "USDA_SR_Household_Density")
-_DATASET = {"USDA_FF": "usda_ff_food", "USDA_SR": "usda_sr_food"}
+_FOUNDATION = {"USDA_FF": True, "USDA_SR": False}
 
 _MAPPING_SLOTS = ("exact_mappings", "narrow_mappings", "broad_mappings",
                   "close_mappings", "related_mappings")
@@ -218,7 +218,7 @@ def read_usda_value_table(zip_path, name):
     if not rows or len(rows) < 4:
         return None
     group, title, ids, units = rows[:4]
-    dataset = _DATASET[name[:7].upper()]
+    foundation = _FOUNDATION[name[:7].upper()]
     cols, order = {}, []
     ids = [normalise_variable(c) if c.upper().startswith("USDA_") else c for c in ids]
     for i, cid in enumerate(ids):
@@ -230,7 +230,7 @@ def read_usda_value_table(zip_path, name):
         ndb = usda._ndb_key(r[0] if r else "")
         if not ndb:
             continue
-        food = f"{dataset}:{ndb}"
+        food = usda.ndb_curie(ndb, foundation)
         labels[food] = r[2] if len(r) > 2 else ""
         vals = {}
         for cid, (_g, _t, _u, i) in cols.items():
@@ -254,7 +254,7 @@ def read_usda_density_table(zip_path, name):
     except ValueError:
         _warn(f"{name}.tsv has no household density columns; left out")
         return None
-    dataset = _DATASET[name[:7].upper()]
+    foundation = _FOUNDATION[name[:7].upper()]
     out, labels = {}, {}
     for r in rows[3:]:
         ndb = usda._ndb_key(r[0] if r else "")
@@ -262,8 +262,8 @@ def read_usda_density_table(zip_path, name):
             continue
         v = _value(_num(r[i_lo]), _num(r[i_hi]), _num(r[i_mid]))
         if v is not None:
-            out[f"{dataset}:{ndb}"] = v
-        labels[f"{dataset}:{ndb}"] = r[2] if len(r) > 2 else ""
+            out[usda.ndb_curie(ndb, foundation)] = v
+        labels[usda.ndb_curie(ndb, foundation)] = r[2] if len(r) > 2 else ""
     return {"values": out, "labels": labels}
 
 
@@ -821,8 +821,9 @@ _KEY_DEFINITIONS = {
                  "several USDA foods on one term.",
     "ETB_id": "Engineering ToolBox rows on this row, as etb_<table>:<material> "
               "CURIEs joined with |.",
-    "NDB_id": "USDA food of the row, as usda_sr_food:<NDB number> (SR Legacy) or "
-              "usda_ff_food:<NDB number> (Foundation Foods).",
+    "NDB_id": "USDA food of the row, as usda_ndb:<NDB number> (SR Legacy or "
+              "Foundation Foods; usda_ndb:<NDB number>FF for a Foundation Foods "
+              "number that SR Legacy uses for another food).",
     "label": "FoodOn label, else the USDA description, else the ETB material name.",
     "USDA_description": "USDA FoodData Central description of the row's food.",
     "parent": "FoodOn parent (is_a) of the row's FoodOn term.",

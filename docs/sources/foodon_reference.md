@@ -91,17 +91,19 @@ value's own mapping lists.
 **USDA foods to FoodOn.**  The USDA side is the FoodOn / USDA SR Legacy mapping
 sheet as the USDA_FDC source reads it (`USDA_Single_Taxon_Food` and
 `USDA_Multi_Component_Food`, with the same re-judged match types and repairs).
-NDB numbers are reused across SR Legacy and Foundation Foods for different
-foods (9501 is golden delicious apples in SR Legacy and honeycrisp apples in
-Foundation Foods), so foods are named here by dataset: `usda_sr_food:9003`,
-`usda_ff_food:9501`.  The Foundation Foods rows that `USDA_Single_Taxon_Food`
+Foods are named by NDB number, `usda_ndb:9003`, as the USDA_FDC source keys
+them.  Foundation Foods reuses SR Legacy's numbers, nearly always for the same
+food, which then shares the CURIE; where it reused one for a different food
+(9501 is golden delicious apples in SR Legacy and honeycrisp apples in
+Foundation Foods; `FF_NDB_CLASHES` in `source_usda_fdc.py`) its food is
+`usda_ndb:9501FF`.  The Foundation Foods rows that `USDA_Single_Taxon_Food`
 leaves out because SR Legacy uses the same number for another food are kept
 here; they carry the sheet's match type, without that source's repair rules.
 
 **USDA foods with no exact FoodOn term in the sheet.**  The sheet leaves out
 many Foundation Foods rows and gives some foods only a close, broad or blank
 match where FoodOn has the exact term (Foundation Foods "Blueberries, raw",
-`usda_ff_food:9050`, has none; FoodOn has `blueberry (raw)`).  So `-c` also
+`usda_ndb:9050`, has none; FoodOn has `blueberry (raw)`).  So `-c` also
 matches every food in the USDA source's nutrient tables that has no exact
 sheet term: the description's words, singular and in any order, must equal a
 FoodOn label (high) or synonym (medium), ignoring a leading category word
@@ -147,21 +149,20 @@ note.
         meaning: FOODON:00004607
         is_a: FOODON_00003519
         narrow_mappings:
-          - usda_ff_food:9501
+          - usda_ndb:9501FF
 ```
 
 **`FOODON_FDC_Map`** (title "FoodOn FDC Map") is `USDA_Single_Taxon_Food` and
 `USDA_Multi_Component_Food` turned around, flat and sorted by title: one value
 per FoodOn term the sheet maps a food to, `title` the sheet's FoodOn label
-(the most frequent one where it gives several), each food listed as a
-`USDA_Single_Taxon_Food` or `USDA_Multi_Component_Food` CURIE in the reverse
-list.  Blocked and repaired mappings follow `USDA_Single_Taxon_Food`;
+(the most frequent one where it gives several), each food listed by its
+`usda_ndb` key in those enums in the reverse list.  Blocked and repaired mappings follow `USDA_Single_Taxon_Food`;
 `foodon_fdc_map_uri` sets an `enum_uri`.
 
 With `slots: all`, `-c` adds a menu slot per enum (`foodon_reference_food`,
 `foodon_fdc_map`) and a `FOODONReferenceIngredient` class (title "FoodOn
 Reference Ingredient"); `-b` gathers the slots into `SlotLibrary`.  `-c` adds
-the `FOODON`, `usda_sr_food`, `usda_ff_food`, ETB and other used prefixes to
+the `FOODON`, `usda_ndb`, ETB and other used prefixes to
 the entry.
 
 **Reference tables.**  With a `reference_table:` block in its entry

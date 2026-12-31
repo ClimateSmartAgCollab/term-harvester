@@ -97,7 +97,7 @@ CONTENT_TYPE = "USDA_WWEIA"
 DEFAULT_KEY = "USDA_WWEIA"
 ENUM = "USDA_WWEIA_Food_Category"
 PREFIX = "wweia"
-PREFIX_URL = "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_WWEIA_Food_Category/"
+PREFIX_URL = "https://fdc.nal.usda.gov/download-datasets/"
 PREFIXES = {PREFIX: PREFIX_URL}
 
 CATEGORIES_PAGE = "https://www.ars.usda.gov/Services/docs.htm?docid=23429"

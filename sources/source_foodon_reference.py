@@ -73,11 +73,13 @@ USDA foods to FoodOn
 The USDA side comes from the FoodOn / USDA SR Legacy mapping sheet as the
 USDA_FDC source reads it (its USDA_Single_Taxon_Food and
 USDA_Multi_Component_Food foods, with the same re-judged match types and
-repairs); the source key is named in ``uses:``.  NDB numbers are reused
-across SR Legacy and Foundation Foods for different foods (9501 is
+repairs); the source key is named in ``uses:``.  Foods are named by NDB
+number, ``usda_ndb:9003`` (source_usda_fdc.ndb_curie).  Foundation Foods
+reuses SR Legacy's numbers, nearly always for the same food, which then
+shares the CURIE; where it reused one for a different food (9501 is
 "Apples, raw, golden delicious" in SR Legacy and "Apples, honeycrisp" in
-Foundation Foods), so foods are named here by dataset: ``usda_sr_food:9003``,
-``usda_ff_food:9501``.  The Foundation Foods rows that USDA_Single_Taxon_Food
+Foundation Foods, source_usda_fdc.FF_NDB_CLASHES) the Foundation Foods food
+is ``usda_ndb:9501FF``.  The Foundation Foods rows that USDA_Single_Taxon_Food
 leaves out because SR Legacy uses the same number for another food are kept
 here with their own FoodOn terms.
 
@@ -97,8 +99,7 @@ FOODON_Reference_Food
 FOODON_FDC_Map
     USDA_Single_Taxon_Food and USDA_Multi_Component_Food turned around, as
     the USDA_FDC source used to build it: one value per FoodOn term, the
-    foods listed as ``USDA_Single_Taxon_Food`` / ``USDA_Multi_Component_Food``
-    CURIEs, titled with the sheet's FoodOn label, flat.
+    foods listed by their ``usda_ndb`` keys in those enums, titled with the sheet's FoodOn label, flat.
 
 Config entry (see README.md):
 
@@ -162,13 +163,11 @@ _OBO = "http://purl.obolibrary.org/obo/"
 _TH = "https://github.com/ClimateSmartAgCollab/term-harvester/"
 PREFIXES = {
     "FOODON": _OBO + "FOODON_",
-    "usda_sr_food": _TH + "USDA_SR_Food/",
-    "usda_ff_food": _TH + "USDA_FF_Food/",
+    usda.NDB_PREFIX: usda.NDB_PREFIX_URL,
 }
 _FDC_MAP_PREFIXES = {
     "FOODON": _OBO + "FOODON_",
-    "usda_single_taxon_food": _TH + "USDA_Single_Taxon_Food/",
-    "usda_multi_component_food": _TH + "USDA_Multi_Component_Food/",
+    usda.NDB_PREFIX: usda.NDB_PREFIX_URL,
 }
 
 _ENUMS = ("FOODON_Reference_Food", "FOODON_FDC_Map")
@@ -636,261 +635,241 @@ _USDA_CANDIDATE_COLUMNS = ["subject_id", "subject_label", "object_id", "object_l
 # bottled, a region) or names a variety, ripeness or cut that FoodOn has no
 # term for: those foods stay narrower than the term and are left out here.
 _USDA_FOODON_REVIEWED = [
-    ('usda_ff_food:1001', 'skos:exactMatch', 'FOODON:03302643', 'butter (salted)',
+    ('usda_ndb:1001', 'skos:exactMatch', 'FOODON:03302643', 'butter (salted)',
      "stick is the product's shape"),
-    ('usda_ff_food:1137', 'skos:exactMatch', 'FOODON:03305042', 'chicken egg yolk (dried)',
+    ('usda_ndb:1137', 'skos:exactMatch', 'FOODON:03305042', 'chicken egg yolk (dried)',
      'USDA egg is chicken egg'),
-    ('usda_ff_food:1145', 'skos:exactMatch', 'FOODON:03301777', 'butter (unsalted)',
+    ('usda_ndb:1145', 'skos:exactMatch', 'FOODON:03301777', 'butter (unsalted)',
      "stick is the product's shape"),
-    ('usda_ff_food:1173', 'skos:exactMatch', 'FOODON:03305612', 'chicken egg white (dried)',
+    ('usda_ndb:1173', 'skos:exactMatch', 'FOODON:03305612', 'chicken egg white (dried)',
      'USDA egg is chicken egg'),
-    ('usda_ff_food:7022', 'skos:exactMatch', 'FOODON:03310577', 'beef frankfurter',
+    ('usda_ndb:7022', 'skos:exactMatch', 'FOODON:03310577', 'beef frankfurter',
      'unheated: as sold'),
-    ('usda_ff_food:9094', 'skos:exactMatch', 'FOODON:03305104', 'fig (dried)',
+    ('usda_ndb:9094', 'skos:exactMatch', 'FOODON:03305104', 'fig (dried)',
      'uncooked repeats dried'),
-    ('usda_ff_food:9181', 'skos:exactMatch', 'FOODON:03302805', 'cantaloupe (raw)',
+    ('usda_ndb:9181', 'skos:exactMatch', 'FOODON:03302805', 'cantaloupe (raw)',
      'melons is the category'),
-    ('usda_ff_food:9297', 'skos:exactMatch', 'FOODON:00004264', 'seedless golden raisin (dried)',
+    ('usda_ndb:9297', 'skos:exactMatch', 'FOODON:00004264', 'seedless golden raisin (dried)',
      'raisins are dried'),
-    ('usda_ff_food:11090', 'skos:exactMatch', 'FOODON:03301713', 'broccoli floret (raw)',
+    ('usda_ndb:11090', 'skos:exactMatch', 'FOODON:03301713', 'broccoli floret (raw)',
      'same term as SR Broccoli, raw (11090)'),
-    ('usda_ff_food:11112', 'skos:exactMatch', 'FOODON:03304685', 'red cabbage head (raw)',
+    ('usda_ndb:11112', 'skos:exactMatch', 'FOODON:03304685', 'red cabbage head (raw)',
      'cabbage is eaten as the head'),
-    ('usda_ff_food:11130', 'skos:exactMatch', 'FOODON:03304759', 'carrot (frozen)',
+    ('usda_ndb:11130', 'skos:exactMatch', 'FOODON:03304759', 'carrot (frozen)',
      'unprepared repeats frozen'),
-    ('usda_ff_food:11135', 'skos:exactMatch', 'FOODON:03302732', 'cauliflower floret (raw)',
+    ('usda_ndb:11135', 'skos:exactMatch', 'FOODON:03302732', 'cauliflower floret (raw)',
      'the edible part is the floret'),
-    ('usda_ff_food:11143', 'skos:exactMatch', 'FOODON:03301727', 'celery stalk (raw)',
+    ('usda_ndb:11143', 'skos:exactMatch', 'FOODON:03301727', 'celery stalk (raw)',
      'the edible part is the stalk'),
-    ('usda_ff_food:11161', 'skos:exactMatch', 'FOODON:03304860', 'collard leaf (raw)',
+    ('usda_ndb:11161', 'skos:exactMatch', 'FOODON:03304860', 'collard leaf (raw)',
      'the edible part is the leaf'),
-    ('usda_ff_food:11215', 'skos:exactMatch', 'FOODON:03305208', 'garlic bulb (raw)',
+    ('usda_ndb:11215', 'skos:exactMatch', 'FOODON:03305208', 'garlic bulb (raw)',
      'the edible part is the bulb'),
-    ('usda_ff_food:11233', 'skos:exactMatch', 'FOODON:03304859', 'kale leaf (raw)',
+    ('usda_ndb:11233', 'skos:exactMatch', 'FOODON:03304859', 'kale leaf (raw)',
      'the edible part is the leaf'),
-    ('usda_ff_food:11333', 'skos:exactMatch', 'FOODON:03306726', 'sweet green bell pepper (raw)',
+    ('usda_ndb:11333', 'skos:exactMatch', 'FOODON:03306726', 'sweet green bell pepper (raw)',
      'bell peppers are sweet peppers'),
-    ('usda_ff_food:11482', 'skos:exactMatch', 'FOODON:03315223', 'acorn squash (raw)',
+    ('usda_ndb:11482', 'skos:exactMatch', 'FOODON:03315223', 'acorn squash (raw)',
      'winter is the category'),
-    ('usda_ff_food:11485', 'skos:exactMatch', 'FOODON:00002981', 'butternut squash (raw)',
+    ('usda_ndb:11485', 'skos:exactMatch', 'FOODON:00002981', 'butternut squash (raw)',
      'winter is the category'),
-    ('usda_ff_food:11952', 'skos:exactMatch', 'FOODON:00004564', 'radicchio head (raw)',
+    ('usda_ndb:11952', 'skos:exactMatch', 'FOODON:00004564', 'radicchio head (raw)',
      'radicchio is eaten as the head'),
-    ('usda_ff_food:11960', 'skos:exactMatch', 'FOODON:03309388', 'baby carrot root (raw)',
+    ('usda_ndb:11960', 'skos:exactMatch', 'FOODON:03309388', 'baby carrot root (raw)',
      'the edible part is the root'),
-    ('usda_ff_food:12014', 'skos:exactMatch', 'FOODON:00005613', 'pumpkin seed (raw)',
+    ('usda_ndb:12014', 'skos:exactMatch', 'FOODON:00005613', 'pumpkin seed (raw)',
      'pepitas is a synonym'),
-    ('usda_ff_food:12120', 'skos:exactMatch', 'FOODON:03310015', 'filbert nut (raw)',
+    ('usda_ndb:12120', 'skos:exactMatch', 'FOODON:03310015', 'filbert nut (raw)',
      'hazelnut is a synonym'),
-    ('usda_ff_food:12142', 'skos:exactMatch', 'FOODON:03315232', 'pecan nut (raw)',
+    ('usda_ndb:12142', 'skos:exactMatch', 'FOODON:03315232', 'pecan nut (raw)',
      'halves is the cut'),
-    ('usda_ff_food:17224', 'skos:exactMatch', 'FOODON:02021206', 'lamb meat (ground, raw)',
+    ('usda_ndb:17224', 'skos:exactMatch', 'FOODON:02021206', 'lamb meat (ground, raw)',
      'ground lamb is lamb meat'),
-    ('usda_ff_food:100299', 'skos:exactMatch', 'FOODON:00002543', 'oaxaca cheese',
+    ('usda_ndb:100299', 'skos:exactMatch', 'FOODON:00002543', 'oaxaca cheese',
      'solid: not shredded'),
-    ('usda_ff_food:100301', 'skos:exactMatch', 'FOODON:00002542', 'cotija cheese',
+    ('usda_ndb:100301', 'skos:exactMatch', 'FOODON:00002542', 'cotija cheese',
      'solid: not shredded'),
-    ('usda_ff_food:100332', 'skos:exactMatch', 'FOODON:03309596', 'yellow summer squash (raw)',
+    ('usda_ndb:100332', 'skos:exactMatch', 'FOODON:03309596', 'yellow summer squash (raw)',
      'includes skin: whole fruit'),
-    ('usda_ff_food:100348', 'skos:exactMatch', 'FOODON:00005193', 'hass avocado (raw)',
+    ('usda_ndb:100348', 'skos:exactMatch', 'FOODON:00005193', 'hass avocado (raw)',
      'peeled: edible portion'),
-    ('usda_ff_food:100359', 'skos:exactMatch', 'FOODON:00004923', 'Tommy Atkins mango (raw)',
+    ('usda_ndb:100359', 'skos:exactMatch', 'FOODON:00004923', 'Tommy Atkins mango (raw)',
      'peeled: edible portion'),
-    ('usda_ff_food:100376', 'skos:exactMatch', 'FOODON:02020857', 'bison meat (ground, raw)',
+    ('usda_ndb:100376', 'skos:exactMatch', 'FOODON:02020857', 'bison meat (ground, raw)',
      'ground bison is bison meat'),
-    ('usda_ff_food:100387', 'skos:exactMatch', 'FOODON:03309574', 'rutabaga (raw)',
+    ('usda_ndb:100387', 'skos:exactMatch', 'FOODON:03309574', 'rutabaga (raw)',
      'peeled: edible portion'),
-    ('usda_ff_food:100388', 'skos:exactMatch', 'FOODON:03309584', 'tomatillo (raw)',
+    ('usda_ndb:100388', 'skos:exactMatch', 'FOODON:03309584', 'tomatillo (raw)',
      'dehusked: edible portion'),
-    ('usda_ff_food:100397', 'skos:exactMatch', 'FOODON:03000023', 'jalapeno pepper (raw)',
+    ('usda_ndb:100397', 'skos:exactMatch', 'FOODON:03000023', 'jalapeno pepper (raw)',
      'seeded: edible portion'),
-    ('usda_ff_food:100399', 'skos:exactMatch', 'FOODON:03000129', 'serrano pepper (raw)',
+    ('usda_ndb:100399', 'skos:exactMatch', 'FOODON:03000129', 'serrano pepper (raw)',
      'seeded: edible portion'),
-    ('usda_sr_food:1003', 'skos:exactMatch', 'FOODON:03302508', 'butter oil',
+    ('usda_ndb:1003', 'skos:exactMatch', 'FOODON:03302508', 'butter oil',
      'butter oil is anhydrous'),
-    ('usda_sr_food:1052', 'skos:exactMatch', 'FOODON:03301796', 'light whipping cream',
+    ('usda_ndb:1052', 'skos:exactMatch', 'FOODON:03301796', 'light whipping cream',
      'fluid repeats cream'),
-    ('usda_sr_food:1095', 'skos:exactMatch', 'FOODON:03304384', 'sweetened condensed milk',
+    ('usda_ndb:1095', 'skos:exactMatch', 'FOODON:03304384', 'sweetened condensed milk',
      'canned is the package'),
-    ('usda_sr_food:1112', 'skos:exactMatch', 'FOODON:00005579', 'acid whey',
+    ('usda_ndb:1112', 'skos:exactMatch', 'FOODON:00005579', 'acid whey',
      'fluid: liquid whey'),
-    ('usda_sr_food:1114', 'skos:exactMatch', 'FOODON:00005580', 'sweet whey',
+    ('usda_ndb:1114', 'skos:exactMatch', 'FOODON:00005580', 'sweet whey',
      'fluid: liquid whey'),
-    ('usda_sr_food:1137', 'skos:exactMatch', 'FOODON:03305042', 'chicken egg yolk (dried)',
-     'USDA egg is chicken egg'),
-    ('usda_sr_food:1153', 'skos:exactMatch', 'FOODON:00005485', 'evaporated milk (with added vitamin A)',
+    ('usda_ndb:1153', 'skos:exactMatch', 'FOODON:00005485', 'evaporated milk (with added vitamin A)',
      'canned is the package'),
-    ('usda_sr_food:1173', 'skos:exactMatch', 'FOODON:03305612', 'chicken egg white (dried)',
-     'USDA egg is chicken egg'),
-    ('usda_sr_food:1323', 'skos:exactMatch', 'FOODON:00005495', 'clarified butter',
+    ('usda_ndb:1323', 'skos:exactMatch', 'FOODON:00005495', 'clarified butter',
      'ghee is a synonym'),
-    ('usda_sr_food:4001', 'skos:exactMatch', 'FOODON:00005487', 'beef tallow',
+    ('usda_ndb:4001', 'skos:exactMatch', 'FOODON:00005487', 'beef tallow',
      'fat is the category'),
-    ('usda_sr_food:4513', 'skos:exactMatch', 'FOODON:03310486', 'palm kernel oil',
+    ('usda_ndb:4513', 'skos:exactMatch', 'FOODON:03310486', 'palm kernel oil',
      'vegetable oil is the category'),
-    ('usda_sr_food:4572', 'skos:exactMatch', 'FOODON:00003223', 'nutmeg butter',
+    ('usda_ndb:4572', 'skos:exactMatch', 'FOODON:00003223', 'nutmeg butter',
      'oil is the category'),
-    ('usda_sr_food:4588', 'skos:closeMatch', 'FOODON:03311725', 'oat bran oil',
+    ('usda_ndb:4588', 'skos:closeMatch', 'FOODON:03311725', 'oat bran oil',
      'oat oil is pressed from the whole kernel, not only the bran'),
-    ('usda_sr_food:4589', 'skos:exactMatch', 'FOODON:03000463', 'cod liver oil',
+    ('usda_ndb:4589', 'skos:exactMatch', 'FOODON:03000463', 'cod liver oil',
      'fish oil is the category'),
-    ('usda_sr_food:4590', 'skos:exactMatch', 'FOODON:00005460', 'herring oil',
+    ('usda_ndb:4590', 'skos:exactMatch', 'FOODON:00005460', 'herring oil',
      'fish oil is the category'),
-    ('usda_sr_food:4591', 'skos:exactMatch', 'FOODON:03000465', 'menhaden oil',
+    ('usda_ndb:4591', 'skos:exactMatch', 'FOODON:03000465', 'menhaden oil',
      'fish oil is the category'),
-    ('usda_sr_food:4593', 'skos:exactMatch', 'FOODON:03311599', 'salmon oil',
+    ('usda_ndb:4593', 'skos:exactMatch', 'FOODON:03311599', 'salmon oil',
      'fish oil is the category'),
-    ('usda_sr_food:4594', 'skos:exactMatch', 'FOODON:03000464', 'sardine oil',
+    ('usda_ndb:4594', 'skos:exactMatch', 'FOODON:03000464', 'sardine oil',
      'fish oil is the category'),
-    ('usda_sr_food:5143', 'skos:exactMatch', 'FOODON:02020137', 'duck liver (raw)',
+    ('usda_ndb:5143', 'skos:exactMatch', 'FOODON:02020137', 'duck liver (raw)',
      'domesticated duck'),
-    ('usda_sr_food:5643', 'skos:exactMatch', 'FOODON:02000382', 'ostrich fan fillet (raw)',
+    ('usda_ndb:5643', 'skos:exactMatch', 'FOODON:02000382', 'ostrich fan fillet (raw)',
      'the fan is a fillet'),
-    ('usda_sr_food:5655', 'skos:exactMatch', 'FOODON:02000394', 'ostrich tip (raw)',
+    ('usda_ndb:5655', 'skos:exactMatch', 'FOODON:02000394', 'ostrich tip (raw)',
      'trimmed is the cut'),
-    ('usda_sr_food:9048', 'skos:exactMatch', 'FOODON:03305149', 'blackberry (frozen)',
+    ('usda_ndb:9048', 'skos:exactMatch', 'FOODON:03305149', 'blackberry (frozen)',
      'unsweetened: plain frozen'),
-    ('usda_sr_food:9054', 'skos:exactMatch', 'FOODON:03302120', 'blueberry (frozen)',
+    ('usda_ndb:9054', 'skos:exactMatch', 'FOODON:03302120', 'blueberry (frozen)',
      'unsweetened: plain frozen'),
-    ('usda_sr_food:9063', 'skos:exactMatch', 'FOODON:00004218', 'sour cherry (raw)',
+    ('usda_ndb:9063', 'skos:exactMatch', 'FOODON:00004218', 'sour cherry (raw)',
      'sour cherries are red'),
-    ('usda_sr_food:9085', 'skos:exactMatch', 'FOODON:03303395', 'zante currant',
+    ('usda_ndb:9085', 'skos:exactMatch', 'FOODON:03303395', 'zante currant',
      'zante currants are dried grapes'),
-    ('usda_sr_food:9094', 'skos:exactMatch', 'FOODON:03305104', 'fig (dried)',
-     'uncooked repeats dried'),
-    ('usda_sr_food:9139', 'skos:exactMatch', 'FOODON:03305317', 'guava (raw)',
+    ('usda_ndb:9139', 'skos:exactMatch', 'FOODON:03305317', 'guava (raw)',
      'common guava'),
-    ('usda_sr_food:9143', 'skos:exactMatch', 'FOODON:00005513', 'guava sauce',
+    ('usda_ndb:9143', 'skos:exactMatch', 'FOODON:00005513', 'guava sauce',
      'guava sauce is cooked'),
-    ('usda_sr_food:9175', 'skos:exactMatch', 'FOODON:00004200', 'mamey apple (raw)',
+    ('usda_ndb:9175', 'skos:exactMatch', 'FOODON:00004200', 'mamey apple (raw)',
      'mammy-apple is a spelling of mamey'),
-    ('usda_sr_food:9181', 'skos:exactMatch', 'FOODON:03302805', 'cantaloupe (raw)',
-     'melons is the category'),
-    ('usda_sr_food:9214', 'skos:exactMatch', 'FOODON:03301829', 'orange juice concentrate (frozen, unsweetened)',
+    ('usda_ndb:9214', 'skos:exactMatch', 'FOODON:03301829', 'orange juice concentrate (frozen, unsweetened)',
      'undiluted: as sold'),
-    ('usda_sr_food:9297', 'skos:exactMatch', 'FOODON:00004264', 'seedless golden raisin (dried)',
-     'raisins are dried'),
-    ('usda_sr_food:9309', 'skos:exactMatch', 'FOODON:03304643', 'rhubarb (frozen)',
+    ('usda_ndb:9309', 'skos:exactMatch', 'FOODON:03304643', 'rhubarb (frozen)',
      'uncooked repeats frozen'),
-    ('usda_sr_food:9311', 'skos:exactMatch', 'FOODON:00004244', 'roselle calyx (raw)',
+    ('usda_ndb:9311', 'skos:exactMatch', 'FOODON:00004244', 'roselle calyx (raw)',
      'the edible part is the calyx'),
-    ('usda_sr_food:10004', 'skos:exactMatch', 'FOODON:00005413', 'pork backfat (raw)',
+    ('usda_ndb:10004', 'skos:exactMatch', 'FOODON:00005413', 'pork backfat (raw)',
      'fresh: not cured'),
-    ('usda_sr_food:10005', 'skos:exactMatch', 'FOODON:02000282', 'pork belly (raw)',
+    ('usda_ndb:10005', 'skos:exactMatch', 'FOODON:02000282', 'pork belly (raw)',
      'fresh: not cured'),
-    ('usda_sr_food:11018', 'skos:exactMatch', 'FOODON:03301366', 'asparagus (frozen)',
+    ('usda_ndb:11018', 'skos:exactMatch', 'FOODON:03301366', 'asparagus (frozen)',
      'unprepared repeats frozen'),
-    ('usda_sr_food:11031', 'skos:exactMatch', 'FOODON:03000188', 'lima bean (raw, immature)',
+    ('usda_ndb:11031', 'skos:exactMatch', 'FOODON:03000188', 'lima bean (raw, immature)',
      'immature seeds'),
-    ('usda_sr_food:11100', 'skos:exactMatch', 'FOODON:03301385', 'brussels sprout (frozen)',
+    ('usda_ndb:11100', 'skos:exactMatch', 'FOODON:03301385', 'brussels sprout (frozen)',
      'unprepared repeats frozen'),
-    ('usda_sr_food:11130', 'skos:exactMatch', 'FOODON:03304759', 'carrot (frozen)',
+    ('usda_ndb:11137', 'skos:exactMatch', 'FOODON:03305392', 'cauliflower (frozen)',
      'unprepared repeats frozen'),
-    ('usda_sr_food:11137', 'skos:exactMatch', 'FOODON:03305392', 'cauliflower (frozen)',
-     'unprepared repeats frozen'),
-    ('usda_sr_food:11149', 'skos:exactMatch', 'FOODON:03311502', 'chayote (raw)',
+    ('usda_ndb:11149', 'skos:exactMatch', 'FOODON:03311502', 'chayote (raw)',
      'the chayote is the fruit'),
-    ('usda_sr_food:11156', 'skos:exactMatch', 'FOODON:03311167', 'chive leaf (raw)',
+    ('usda_ndb:11156', 'skos:exactMatch', 'FOODON:03311167', 'chive leaf (raw)',
      'the edible part is the leaf'),
-    ('usda_sr_food:11161', 'skos:exactMatch', 'FOODON:03304860', 'collard leaf (raw)',
-     'the edible part is the leaf'),
-    ('usda_sr_food:11235', 'skos:exactMatch', 'FOODON:03311034', 'kale (frozen)',
+    ('usda_ndb:11235', 'skos:exactMatch', 'FOODON:03311034', 'kale (frozen)',
      'unprepared repeats frozen'),
-    ('usda_sr_food:11272', 'skos:exactMatch', 'FOODON:03310955', 'mustard greens (frozen)',
+    ('usda_ndb:11272', 'skos:exactMatch', 'FOODON:03310955', 'mustard greens (frozen)',
      'unprepared repeats frozen'),
-    ('usda_sr_food:11442', 'skos:exactMatch', 'FOODON:00005239', 'agar (raw)',
+    ('usda_ndb:11442', 'skos:exactMatch', 'FOODON:00005239', 'agar (raw)',
      'seaweed is the category'),
-    ('usda_sr_food:11445', 'skos:exactMatch', 'FOODON:00004358', 'kelp (raw)',
+    ('usda_ndb:11445', 'skos:exactMatch', 'FOODON:00004358', 'kelp (raw)',
      'seaweed is the category'),
-    ('usda_sr_food:11446', 'skos:exactMatch', 'FOODON:00005353', 'laver (raw)',
+    ('usda_ndb:11446', 'skos:exactMatch', 'FOODON:00005353', 'laver (raw)',
      'seaweed is the category'),
-    ('usda_sr_food:11482', 'skos:exactMatch', 'FOODON:03315223', 'acorn squash (raw)',
+    ('usda_ndb:11489', 'skos:exactMatch', 'FOODON:03000076', 'hubbard squash (raw)',
      'winter is the category'),
-    ('usda_sr_food:11485', 'skos:exactMatch', 'FOODON:00002981', 'butternut squash (raw)',
+    ('usda_ndb:11492', 'skos:exactMatch', 'FOODON:03000078', 'spaghetti squash (raw)',
      'winter is the category'),
-    ('usda_sr_food:11489', 'skos:exactMatch', 'FOODON:03000076', 'hubbard squash (raw)',
-     'winter is the category'),
-    ('usda_sr_food:11492', 'skos:exactMatch', 'FOODON:03000078', 'spaghetti squash (raw)',
-     'winter is the category'),
-    ('usda_sr_food:11507', 'skos:exactMatch', 'FOODON:03301717', 'sweet potato (raw)',
+    ('usda_ndb:11507', 'skos:exactMatch', 'FOODON:03301717', 'sweet potato (raw)',
      'unprepared repeats raw'),
-    ('usda_sr_food:11574', 'skos:exactMatch', 'FOODON:03310956', 'turnip greens (frozen)',
+    ('usda_ndb:11574', 'skos:exactMatch', 'FOODON:03310956', 'turnip greens (frozen)',
      'unprepared repeats frozen'),
-    ('usda_sr_food:11595', 'skos:exactMatch', 'FOODON:03000163', 'winged bean (raw, immature)',
+    ('usda_ndb:11595', 'skos:exactMatch', 'FOODON:03000163', 'winged bean (raw, immature)',
      'immature seeds'),
-    ('usda_sr_food:11663', 'skos:exactMatch', 'FOODON:00005238', 'agar (dried)',
+    ('usda_ndb:11663', 'skos:exactMatch', 'FOODON:00005238', 'agar (dried)',
      'seaweed is the category'),
-    ('usda_sr_food:11667', 'skos:exactMatch', 'FOODON:00005240', 'spirulina (dried)',
+    ('usda_ndb:11667', 'skos:exactMatch', 'FOODON:00005240', 'spirulina (dried)',
      'seaweed is the category'),
-    ('usda_sr_food:11978', 'skos:exactMatch', 'FOODON:00002994', 'ancho pepper',
+    ('usda_ndb:11978', 'skos:exactMatch', 'FOODON:00002994', 'ancho pepper',
      'anchos are dried'),
-    ('usda_sr_food:11982', 'skos:exactMatch', 'FOODON:00005363', 'pasilla pepper',
+    ('usda_ndb:11982', 'skos:exactMatch', 'FOODON:00005363', 'pasilla pepper',
      'pasillas are dried'),
-    ('usda_sr_food:12120', 'skos:exactMatch', 'FOODON:03310015', 'filbert nut (raw)',
-     'hazelnut is a synonym; raw form, no state named'),
-    ('usda_sr_food:12169', 'skos:exactMatch', 'FOODON:03304154', 'sesame seed paste',
+    ('usda_ndb:12169', 'skos:exactMatch', 'FOODON:03304154', 'sesame seed paste',
      'sesame butter is the paste'),
-    ('usda_sr_food:13348', 'skos:exactMatch', 'FOODON:03305825', 'corned beef (canned)',
+    ('usda_ndb:13348', 'skos:exactMatch', 'FOODON:03305825', 'corned beef (canned)',
      'corned beef is cured'),
-    ('usda_sr_food:16001', 'skos:exactMatch', 'FOODON:00005276', 'adzuki bean (raw, mature)',
+    ('usda_ndb:16001', 'skos:exactMatch', 'FOODON:00005276', 'adzuki bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16016', 'skos:exactMatch', 'FOODON:00005277', 'black turtle bean (raw, mature)',
+    ('usda_ndb:16016', 'skos:exactMatch', 'FOODON:00005277', 'black turtle bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16024', 'skos:exactMatch', 'FOODON:00005278', 'great northern bean (raw, mature)',
+    ('usda_ndb:16024', 'skos:exactMatch', 'FOODON:00005278', 'great northern bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16030', 'skos:exactMatch', 'FOODON:00005270', 'Red California kidney bean (raw, mature)',
+    ('usda_ndb:16030', 'skos:exactMatch', 'FOODON:00005270', 'Red California kidney bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16032', 'skos:exactMatch', 'FOODON:00005280', 'red kidney bean (raw, mature)',
+    ('usda_ndb:16032', 'skos:exactMatch', 'FOODON:00005280', 'red kidney bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16037', 'skos:exactMatch', 'FOODON:03000191', 'navy bean (raw, mature)',
+    ('usda_ndb:16037', 'skos:exactMatch', 'FOODON:03000191', 'navy bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16040', 'skos:exactMatch', 'FOODON:03000192', 'pink bean (raw, mature)',
+    ('usda_ndb:16040', 'skos:exactMatch', 'FOODON:03000192', 'pink bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16042', 'skos:exactMatch', 'FOODON:03000193', 'pinto bean (raw, mature)',
+    ('usda_ndb:16042', 'skos:exactMatch', 'FOODON:03000193', 'pinto bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16047', 'skos:exactMatch', 'FOODON:03000195', 'yellow bean (raw, mature)',
+    ('usda_ndb:16047', 'skos:exactMatch', 'FOODON:03000195', 'yellow bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16049', 'skos:exactMatch', 'FOODON:03000194', 'white bean (raw, mature)',
+    ('usda_ndb:16049', 'skos:exactMatch', 'FOODON:03000194', 'white bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16067', 'skos:exactMatch', 'FOODON:03000199', 'hyacinth bean (raw, mature)',
+    ('usda_ndb:16067', 'skos:exactMatch', 'FOODON:03000199', 'hyacinth bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16080', 'skos:exactMatch', 'FOODON:03000197', 'mung bean (raw, mature)',
+    ('usda_ndb:16080', 'skos:exactMatch', 'FOODON:03000197', 'mung bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16108', 'skos:exactMatch', 'FOODON:03000207', 'soybean (raw, mature)',
+    ('usda_ndb:16108', 'skos:exactMatch', 'FOODON:03000207', 'soybean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16135', 'skos:exactMatch', 'FOODON:03000198', 'winged bean (raw, mature)',
+    ('usda_ndb:16135', 'skos:exactMatch', 'FOODON:03000198', 'winged bean (raw, mature)',
      'mature seeds'),
-    ('usda_sr_food:16144', 'skos:exactMatch', 'FOODON:03000116', 'pink lentil (raw)',
+    ('usda_ndb:16144', 'skos:exactMatch', 'FOODON:03000116', 'pink lentil (raw)',
      'pink and red lentil are one food'),
-    ('usda_sr_food:17330', 'skos:exactMatch', 'FOODON:02020857', 'bison meat (ground, raw)',
+    ('usda_ndb:17330', 'skos:exactMatch', 'FOODON:02020857', 'bison meat (ground, raw)',
      'game meat is the category'),
-    ('usda_sr_food:17338', 'skos:exactMatch', 'FOODON:02021430', 'elk meat (ground, raw)',
+    ('usda_ndb:17338', 'skos:exactMatch', 'FOODON:02021430', 'elk meat (ground, raw)',
      'game meat is the category'),
-    ('usda_sr_food:17343', 'skos:exactMatch', 'FOODON:02022294', 'deer meat (ground, raw)',
+    ('usda_ndb:17343', 'skos:exactMatch', 'FOODON:02022294', 'deer meat (ground, raw)',
      'game meat is the category'),
-    ('usda_sr_food:19034', 'skos:exactMatch', 'FOODON:00005504', 'popcorn (air-popped)',
+    ('usda_ndb:19034', 'skos:exactMatch', 'FOODON:00005504', 'popcorn (air-popped)',
      'snacks is the category'),
-    ('usda_sr_food:20037', 'skos:exactMatch', 'FOODON:00004373', 'long-grain brown rice kernel (cooked)',
+    ('usda_ndb:20037', 'skos:exactMatch', 'FOODON:00004373', 'long-grain brown rice kernel (cooked)',
      'rice is the kernel'),
-    ('usda_sr_food:20060', 'skos:exactMatch', 'FOODON:03306185', 'rice bran',
+    ('usda_ndb:20060', 'skos:exactMatch', 'FOODON:03306185', 'rice bran',
      'crude: unprocessed bran'),
-    ('usda_sr_food:20068', 'skos:exactMatch', 'FOODON:00003146', 'tapioca pearls',
+    ('usda_ndb:20068', 'skos:exactMatch', 'FOODON:00003146', 'tapioca pearls',
      'tapioca pearls are sold dry'),
-    ('usda_sr_food:20071', 'skos:exactMatch', 'FOODON:03309946', 'hard red spring wheat kernel',
+    ('usda_ndb:20071', 'skos:exactMatch', 'FOODON:03309946', 'hard red spring wheat kernel',
      'wheat is the kernel'),
-    ('usda_sr_food:20076', 'skos:exactMatch', 'FOODON:00003416', 'durum wheat kernel',
+    ('usda_ndb:20076', 'skos:exactMatch', 'FOODON:00003416', 'durum wheat kernel',
      'wheat is the kernel (not the plant)'),
-    ('usda_sr_food:20077', 'skos:exactMatch', 'FOODON:03304608', 'wheat bran',
+    ('usda_ndb:20077', 'skos:exactMatch', 'FOODON:03304608', 'wheat bran',
      'crude: unprocessed bran'),
-    ('usda_sr_food:20078', 'skos:exactMatch', 'FOODON:03301595', 'wheat germ',
+    ('usda_ndb:20078', 'skos:exactMatch', 'FOODON:03301595', 'wheat germ',
      'crude: unprocessed germ'),
-    ('usda_sr_food:20080', 'skos:exactMatch', 'FOODON:03302340', 'whole wheat flour',
+    ('usda_ndb:20080', 'skos:exactMatch', 'FOODON:03302340', 'whole wheat flour',
      'whole-grain wheat flour is whole wheat flour'),
-    ('usda_sr_food:20089', 'skos:exactMatch', 'FOODON:00005623', 'wild rice kernel (cooked)',
+    ('usda_ndb:20089', 'skos:exactMatch', 'FOODON:00005623', 'wild rice kernel (cooked)',
      'rice is the kernel'),
-    ('usda_sr_food:35063', 'skos:exactMatch', 'FOODON:03000183', 'alaska wild-rhubarb leaf',
+    ('usda_ndb:35063', 'skos:exactMatch', 'FOODON:03000183', 'alaska wild-rhubarb leaf',
      'Alaska Native is the data source'),
-    ('usda_sr_food:48052', 'skos:exactMatch', 'FOODON:03310809', 'wheat gluten',
+    ('usda_ndb:48052', 'skos:exactMatch', 'FOODON:03310809', 'wheat gluten',
      'vital wheat gluten is wheat gluten'),
 ]
 
@@ -1500,7 +1479,7 @@ def _usda_foods(ukey, usrc):
 
 
 def _usda_curie(nkey, food):
-    return f"usda_{'ff' if food.get('db') == 'Foundation Foods' else 'sr'}_food:{nkey}"
+    return usda.ndb_curie(nkey, food.get("db") == "Foundation Foods")
 
 
 def _via_usda(foods, mc_foods):
@@ -1652,7 +1631,7 @@ def _bag(text):
 
 
 def usda_table_foods(zip_path):
-    """{usda_sr_food / usda_ff_food CURIE: description} of the foods in the USDA
+    """{usda_ndb CURIE: description} of the foods in the USDA
     source's nutrient tables (4 header rows; NDB number and description columns).
     Table members are matched in any case (usda_ff_analytic_nutrients.tsv)."""
     out = {}
@@ -1664,13 +1643,13 @@ def usda_table_foods(zip_path):
             member = names.get(f"{t}.tsv".lower())
             if not member:
                 continue
-            dataset = "usda_ff_food" if t.startswith("USDA_FF") else "usda_sr_food"
+            foundation = t.upper().startswith("USDA_FF")
             rows = list(csv.reader(io.StringIO(z.read(member).decode("utf-8")),
                                    delimiter="\t"))
             for r in rows[4:]:
                 ndb = usda._ndb_key(r[0] if r else "")
                 if ndb and len(r) > 2:
-                    out.setdefault(f"{dataset}:{ndb}", r[2])
+                    out.setdefault(usda.ndb_curie(ndb, foundation), r[2])
     return out
 
 
@@ -1915,8 +1894,9 @@ def _build_reference_food(key, fo, allowed, roots, food_material, mappings,
         "name": "FOODON_Reference_Food",
         "title": "FoodOn reference food",
         "description": (
-            "FoodOn terms that USDA FoodData Central foods (SR Legacy as usda_sr_food, "
-            "Foundation Foods as usda_ff_food, by NDB number) and Engineering ToolBox "
+            "FoodOn terms that USDA FoodData Central foods (SR Legacy and Foundation "
+            "Foods by NDB number as usda_ndb, a Foundation Foods number that SR Legacy "
+            "uses for another food with FF added) and Engineering ToolBox "
             "table rows map to, under their FoodOn parents (is_a; further parents in "
             "mixins) up to food material and organism material. Mappings are seen from "
             "the FoodOn term: a food or row whose FoodOn term is broader is in "
@@ -1945,7 +1925,7 @@ def _build_foodon_fdc_map(source, foods, mc_foods):
             if label:
                 t["labels"][label] = t["labels"].get(label, 0) + 1
             slot = usda._FDC_MAP_REVERSE[m["slot"]]
-            curie = f"usda_single_taxon_food:{nkey}"
+            curie = _usda_curie(nkey, foods[nkey])
             if curie not in t["maps"].setdefault(slot, []):
                 t["maps"][slot].append(curie)
     for nkey in sorted(mc_foods or {}, key=usda._natural_key):
@@ -1959,7 +1939,7 @@ def _build_foodon_fdc_map(source, foods, mc_foods):
                 if label:
                     t["labels"][label] = t["labels"].get(label, 0) + 1
                 slot = usda._FDC_MAP_REVERSE[fslot]
-                curie = f"usda_multi_component_food:{nkey}"
+                curie = _usda_curie(nkey, food)
                 if curie not in t["maps"].setdefault(slot, []):
                     t["maps"][slot].append(curie)
 

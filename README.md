@@ -125,6 +125,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[USDA FoodData Central](docs/sources/usda_fdc.md)** (~470 nutrients, ~4,330 foods, 8 enums)  
   [`USDA_FDC`](docs/sources/usda_fdc.md) — Foundation Foods CSV release; enumerations: `USDA_FDC_Nutrient` (all FDC nutrients grouped under macronutrient / micronutrient / other food component), `USDA_SR_Nutrient` (the same by legacy SR number), `CDNO_Nutrient` (ChEBI/CDNO view), `USDA_Food_Category` (FDC food categories), `USDA_FDC_Derivation` (derivation codes), `USDA_Single_Taxon_Food` (single-organism foods with FoodOn mappings and ETB table mappings), `USDA_Multi_Component_Food` (multi-component foods named in ETB tables), and `Reference_Variable` (physical variables with UCUM units); also writes Foundation Foods and SR Legacy nutrient, derivation, portion, and household density TSVs into its zip. (URL `fdc.nal.usda.gov/download-datasets`, an `fdc-datasets/FoodData_Central_foundation_food_csv_*.zip` URL, or a local copy; pre-download)
 
+- **[USDA Food and Nutrient Database for Dietary Studies (FNDDS)](docs/sources/usda_fndds.md)** (5,432 foods, 65 nutrients; 2021-2023)  
+  [`USDA_FNDDS`](docs/sources/usda_fndds.md) — FNDDS as FoodData Central's survey CSV release: `USDA_FNDDS_Food` (the WWEIA food category menu of the `USDA_WWEIA` source with each FNDDS food, `fndds_food:11111000`, under its category; a one-ingredient food's SR Legacy or Foundation Foods ingredient as an exact mapping; FoodOn terms as exact and broad mappings from a shipped SSSOM file (2,562 foods, 568 exact); codes only in older cycles `status: obsolete`) and `USDA_FNDDS_Portion`; also writes nutrient, portion (with household density) and recipe ingredient TSVs into its zip. Public domain. (`USDA_FNDDS` / `FNDDS` shorthand, an `fdc-datasets/FoodData_Central_survey_food_csv_*.zip` URL, or a saved copy, which also adds `USDA_WWEIA` when missing; pre-download)
+
 - **[Codex Alimentarius General Standard for Food Additives](docs/sources/codex.md)** (~640 terms)  
   [`CODEX`](docs/sources/codex.md) — FAO/WHO listing of all internationally permitted additives by food category. (URL from `fao.org/gsfaonline/docs/` or `fao.org/input/download/standards/4/CXS_192`, pre-download)
 
@@ -270,6 +273,9 @@ python term_harvester.py -a EFSA_FOODEX2
 
 # Shorthand: FAO/INFOODS food component identifiers (tagnames)
 python term_harvester.py -a INFOODS
+
+# Shorthand: USDA FNDDS survey foods (newest FDC survey release; or a saved zip)
+python term_harvester.py -a USDA_FNDDS
 
 # Shorthand: GS1 Web Vocabulary food properties; then a GPC JSON saved from the GPC browser
 python term_harvester.py -a GS1

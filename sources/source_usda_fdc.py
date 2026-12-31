@@ -44,7 +44,8 @@ USDA_Single_Taxon_Food  (FoodOn mappings; not from the zip)
     Single-organism SR Legacy and Foundation Foods items from the Complete
     Mappings tab of the FoodOn / USDA mapping sheet (SINGLE_TAXON_SHEET),
     saved by -a / -f as ``sources/{key}_single_taxon.csv`` or read from the
-    config's ``single_taxon_url``.  Key = ``ndb_id``, title = the curated
+    config's ``single_taxon_url``.  Key = ``usda_ndb:<ndb_id>`` (``ndb_curie``;
+    ``usda_ndb:9501FF`` for a Foundation Foods number in FF_NDB_CLASHES), title = the curated
     ``object_label``, ``is_a`` = its USDA food category (the sheet's
     ``object_category``, matched to food_category.csv without regard to case;
     category values are keyed by FDC category code (0100) and map exactly to
@@ -234,10 +235,8 @@ def _curie_prefixes(enums):
 # Prefixes are lower case, as ETB's are (Damion, 2026-12-29); enum names keep
 # their capitals.
 _FDC_PREFIXES = {
-    "usda_fdc_nutrient":
-        "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/",
-    "usda_sr_nutrient":
-        "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/",
+    "usda_fdc_nutrient": "https://fdc.nal.usda.gov/download-datasets/",
+    "usda_sr_nutrient":  "https://fdc.nal.usda.gov/download-datasets/",
 }
 
 _HTTP_HEADERS = {
@@ -1466,11 +1465,45 @@ SINGLE_TAXON_SHEET = (
 )
 SINGLE_TAXON_URL = SINGLE_TAXON_SHEET + "/gviz/tq?tqx=out:csv&sheet=Complete%20Mappings"
 
+# USDA food keys: the NDB number, SR Legacy's food number, as usda_ndb:9003.
+# Foundation Foods reuses NDB numbers, nearly always for the same food under a
+# reworded name (1001 butter, salted, in both), so its foods take the same
+# CURIE.  Where it reused a number for a different food, the Foundation Foods
+# food gets "FF" after the number (usda_ndb:9501FF).  Those clashes were read
+# from the 212 numbers in both the Foundation Foods (2024-10-31) and SR Legacy
+# (2018-04) CSV downloads; add any new one here.  USDA publishes no page per
+# NDB number, so usda_ndb is a term-harvester stub prefix.
+NDB_PREFIX = "usda_ndb"
+NDB_PREFIX_URL = "https://fdc.nal.usda.gov/download-datasets/"
+FF_NDB_CLASHES = {
+    "9501": "Apples, honeycrisp, with skin, raw (SR Legacy: golden delicious)",
+    "11243": "Mushroom, portabella (SR Legacy: grilled)",
+    "20140": "Flour, spelt, whole grain (SR Legacy: spelt grain, uncooked)",
+}
+
+
+def ndb_curie(ndb, foundation=False):
+    """usda_ndb:<NDB number>, with "FF" after a Foundation Foods number that
+    SR Legacy uses for a different food (FF_NDB_CLASHES)."""
+    ndb = _ndb_key(str(ndb)) or str(ndb).strip()
+    return f"{NDB_PREFIX}:{ndb}" + ("FF" if foundation and ndb in FF_NDB_CLASHES else "")
+
+
+def ndb_number(curie):
+    """The NDB number of a usda_ndb CURIE (or a bare number), "" for others."""
+    pfx, sep, local = str(curie).partition(":")
+    if sep and pfx.lower() != NDB_PREFIX:
+        return ""
+    local = local if sep else pfx
+    local = local[:-2] if local.upper().endswith("FF") else local
+    return local if local.isdigit() else ""
+
+
 _FOODON_PREFIXES = {
+    NDB_PREFIX: NDB_PREFIX_URL,
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
     # USDA_Single_Taxon_Food's category values map to USDA_Food_Category values.
-    "usda_food_category":
-        "https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/",
+    "usda_food_category": "https://fdc.nal.usda.gov/download-datasets/",
 }
 
 # Enums built from the FoodOn / USDA mapping sheet (fetched by -a / -f).
@@ -1900,9 +1933,9 @@ def _category_tree(foods, zip_path, food_pv, what):
             cpv["exact_mappings"] = [f"usda_food_category:{cid}"]
         pvs[cid] = cpv
         for k in sorted(members, key=_natural_key):
-            pvs[k] = food_pv(k, cid)
+            pvs[ndb_curie(k, foods[k].get("db") == "Foundation Foods")] = food_pv(k, cid)
     for k in sorted(no_cat, key=_natural_key):
-        pvs[k] = food_pv(k, None)
+        pvs[ndb_curie(k, foods[k].get("db") == "Foundation Foods")] = food_pv(k, None)
     for name, n in sorted(case_only.items()):
         print(f"  Note: object_category '{name}' ({n} foods) read as FDC category "
               f"'{cats[name.lower()][1]}'")
@@ -2214,7 +2247,7 @@ _ST_FOODS = {}
 # the other dataset (9501 is "Apples, raw, golden delicious" in SR Legacy and
 # "Apples, honeycrisp" in Foundation Foods), by source key and NDB number.
 # The enum keeps the first row; these keep their own FoodOn terms for
-# FOODON_Reference_Food, which names foods by dataset (usda_ff_food:9501).
+# FOODON_Reference_Food, which names such a food usda_ndb:9501FF (ndb_curie).
 _ST_OTHER_FOODS = {}
 
 # A USDA food's mapping list turned around for the FoodOn term: a FoodOn term
@@ -2536,8 +2569,9 @@ def _foodon_ndbs(enums):
         return None
     slots = ("exact_mappings", "close_mappings", "broad_mappings", "narrow_mappings",
              "related_mappings")
-    return {k for k, pv in pvs.items()
-            if any(str(m).startswith("FOODON:") for s in slots for m in pv.get(s) or [])}
+    return {ndb_number(k) for k, pv in pvs.items()
+            if str(k).startswith(NDB_PREFIX + ":") and not str(k).upper().endswith("FF")
+            and any(str(m).startswith("FOODON:") for s in slots for m in pv.get(s) or [])}
 
 
 def _nutrient_tables(db, data, zip_path, enums, info, analytic, keep=None):

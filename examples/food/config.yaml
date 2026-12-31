@@ -660,6 +660,40 @@ sources:
     place_names: true
     download_date: '2026-12-17'
     file_format: zip
+  US_CFR_21_2026_12_22:
+    title: 'US CFR Title 21: Food and Drugs (2026-12-22)'
+    name: US_CFR_21_2026_12_22
+    version: '2026-12-22'
+    content_type: US_CFR
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.ecfr.gov/api/versioner/v1/structure/2026-12-22/title-21.json
+    download_date: '2026-12-30'
+    description: US Code of Federal Regulations Title 21 (Food and Drugs) from the eCFR structure of 2026-12-22.
+    include:
+      concepts:
+        - CFR:21/part-102/subpart-B
+        - CFR:21/part-131/subpart-B
+        - CFR:21/part-133/subpart-B
+        - CFR:21/part-135/subpart-B
+        - CFR:21/part-136/subpart-B
+        - CFR:21/part-137/subpart-B
+        - CFR:21/part-139/subpart-B
+        - CFR:21/part-145/subpart-B
+        - CFR:21/part-146/subpart-B
+        - CFR:21/part-150/subpart-B
+        - CFR:21/part-155/subpart-B
+        - CFR:21/part-156/subpart-B
+        - CFR:21/part-158/subpart-B
+        - CFR:21/part-160/subpart-B
+        - CFR:21/part-161/subpart-B
+        - CFR:21/part-163/subpart-B
+        - CFR:21/part-164/subpart-B
+        - CFR:21/part-165/subpart-B
+        - CFR:21/part-166/subpart-B
+        - CFR:21/part-168/subpart-B
+        - CFR:21/part-169/subpart-B
+        - CFR:21/section-131.25
   USCENSUS_GEO:
     title: US Census Bureau geographic areas (2025)
     name: USCENSUS_GEO
@@ -687,7 +721,7 @@ sources:
     file_format: zip
     reachable_from:
       source_ontology: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip
-    download_date: '2026-12-29'
+    download_date: '2026-12-30'
     description: Reference term vocabularies drawn from the tables of the USDA FoodData Central (FDC) Foundation Foods CSV release, published by the USDA Agricultural Research Service. Foundation Foods provides nutrient and food component values for commodity and minimally processed foods, with extensive analytical metadata.
     see_also: https://fdc.nal.usda.gov/download-datasets
     enums:
@@ -726,8 +760,26 @@ sources:
       OM: http://www.ontology-of-units-of-measure.org/resource/om-2/
       ref_var: https://github.com/ClimateSmartAgCollab/term-harvester/Reference_Variable/
       usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
-      usda_food_category: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_Food_Category/
+      usda_food_category: https://fdc.nal.usda.gov/download-datasets/
+      usda_ndb: https://fdc.nal.usda.gov/download-datasets/
       usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+  USDA_FNDDS:
+    title: USDA FNDDS 2021-2023 (Food and Nutrient Database for Dietary Studies)
+    name: USDA_FNDDS
+    version: 2021-2023
+    content_type: USDA_FNDDS
+    file_format: zip
+    reachable_from:
+      source_ontology: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_csv_2024-10-31.zip
+    download_date: '2026-12-30'
+    description: "USDA's Food and Nutrient Database for Dietary Studies (FNDDS): the foods and beverages reported in What We Eat in America, NHANES, by 8-digit food code, with their nutrient values, household portions and recipes, as FoodData Central publishes it."
+    see_also: https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/food-surveys-research-group/docs/fndds/
+    enums:
+      - USDA_FNDDS_Food
+      - USDA_FNDDS_Portion
+    uses:
+      - FOODON_Reference_Ingredient
+      - USDA_WWEIA
   USDA_WWEIA:
     title: USDA What We Eat in America (WWEIA) Food Categories 2021-2023
     name: USDA_WWEIA

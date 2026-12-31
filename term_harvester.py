@@ -387,6 +387,11 @@ from source_efsa_foodex2 import (
     fetch_efsa_foodex2_source,
     match_efsa_foodex2,
 )
+from source_usda_fndds import (
+    process_usda_fndds_source,
+    fetch_usda_fndds_source,
+    match_usda_fndds,
+)
 from source_gs1 import (
     process_gs1_source,
     fetch_gs1_source,
@@ -1170,10 +1175,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's and USDA_WWEIA's are value keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's, USDA_WWEIA's and USDA_FNDDS's are value keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA", "USDA_FNDDS")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1943,6 +1948,9 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_enumber(url, config_file):
             continue
+        # FNDDS before USDA_FDC, whose matcher takes any fdc-datasets zip URL.
+        if match_usda_fndds(url, config_file):
+            continue
         if match_usda_fdc(url, config_file):
             continue
         if match_etb(url, config_file):
@@ -2573,6 +2581,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "USDA_FDC":
             if not _require_source_file(key, "zip"): continue
             process_usda_fdc_source(key, source, config_file, locales=locales)
+            continue
+
+        if content_type == "USDA_FNDDS":
+            if not _require_source_file(key, "zip"): continue
+            process_usda_fndds_source(key, source, config_file)
             continue
 
         if content_type == "ETB":
@@ -4886,6 +4899,11 @@ def main():
             if content_type == "USDA_FDC":
                 fetch_usda_fdc_source(key, source, config_file)
                 process_usda_fdc_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # USDA_FNDDS: adds the newest FDC survey (FNDDS) release to
+            # sources/{key}.zip, keeping older ones; then rebuilds YAML.
+            if content_type == "USDA_FNDDS":
+                fetch_usda_fndds_source(key, source, config_file)
                 continue
             # ETB: download the entry's Engineering ToolBox table pages into
             # sources/ETB.zip as TSVs; then rebuild YAML.
