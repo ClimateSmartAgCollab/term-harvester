@@ -1,0 +1,290 @@
+# INFOODS tagnames to USDA SR and FDC nutrients
+# curie_map:
+#   infoods: https://github.com/ClimateSmartAgCollab/term-harvester/INFOODS/
+#   infoods_drvd: https://github.com/ClimateSmartAgCollab/term-harvester/INFOODS_Derived/
+#   usda_fdc_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_FDC_Nutrient/
+#   usda_sr_nutrient: https://github.com/ClimateSmartAgCollab/term-harvester/USDA_SR_Nutrient/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+# comment: Built from USDA SR28 NUTR_DEF (public domain) Tagname column; USDA tagnames that add a unit (_KCAL, _KJ, _IU, _G) map to the INFOODS tag.
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+infoods:ALA	alanine	skos:exactMatch	usda_fdc_nutrient:1222	Alanine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ALA_G (INFOODS tag ALA with the unit g)
+infoods:ALA	alanine	skos:exactMatch	usda_sr_nutrient:513	Alanine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ALA_G (INFOODS tag ALA with the unit g)
+infoods:ALC	alcohol	skos:exactMatch	usda_fdc_nutrient:1018	Alcohol, ethyl	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ALC
+infoods:ALC	alcohol	skos:exactMatch	usda_sr_nutrient:221	Alcohol, ethyl	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ALC
+infoods:ARG	arginine	skos:exactMatch	usda_fdc_nutrient:1220	Arginine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ARG_G (INFOODS tag ARG with the unit g)
+infoods:ARG	arginine	skos:exactMatch	usda_sr_nutrient:511	Arginine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ARG_G (INFOODS tag ARG with the unit g)
+infoods:ASH	ash	skos:exactMatch	usda_fdc_nutrient:1007	Ash	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ASH
+infoods:ASH	ash	skos:exactMatch	usda_sr_nutrient:207	Ash	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ASH
+infoods:ASP	aspartic acid	skos:exactMatch	usda_fdc_nutrient:1223	Aspartic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ASP_G (INFOODS tag ASP with the unit g)
+infoods:ASP	aspartic acid	skos:exactMatch	usda_sr_nutrient:514	Aspartic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ASP_G (INFOODS tag ASP with the unit g)
+infoods:BETN	Betaine	skos:exactMatch	usda_fdc_nutrient:1198	Betaine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname BETN
+infoods:BETN	Betaine	skos:exactMatch	usda_sr_nutrient:454	Betaine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname BETN
+infoods:CA	calcium	skos:exactMatch	usda_fdc_nutrient:1087	Calcium, Ca	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CA
+infoods:CA	calcium	skos:exactMatch	usda_sr_nutrient:301	Calcium, Ca	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CA
+infoods:CAFFN	caffeine	skos:exactMatch	usda_fdc_nutrient:1057	Caffeine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CAFFN
+infoods:CAFFN	caffeine	skos:exactMatch	usda_sr_nutrient:262	Caffeine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CAFFN
+infoods:CAMD5	delta 5-campesterol	skos:exactMatch	usda_fdc_nutrient:1286	Campesterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CAMD5
+infoods:CAMD5	delta 5-campesterol	skos:exactMatch	usda_sr_nutrient:639	Campesterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CAMD5
+infoods:CARTA	alpha-carotene	skos:exactMatch	usda_fdc_nutrient:1108	Carotene, alpha	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CARTA
+infoods:CARTA	alpha-carotene	skos:exactMatch	usda_sr_nutrient:322	Carotene, alpha	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CARTA
+infoods:CARTB	beta-carotene	skos:exactMatch	usda_fdc_nutrient:1107	Carotene, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CARTB
+infoods:CARTB	beta-carotene	skos:exactMatch	usda_sr_nutrient:321	Carotene, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CARTB
+infoods:CHOCAL	cholecalciferol	skos:exactMatch	usda_fdc_nutrient:1112	Vitamin D3 (cholecalciferol)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOCAL
+infoods:CHOCAL	cholecalciferol	skos:exactMatch	usda_sr_nutrient:326	Vitamin D3 (cholecalciferol)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOCAL
+infoods:CHOCDF	carbohydrate, total; calculated by difference	skos:exactMatch	usda_fdc_nutrient:1005	Carbohydrate, by difference	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOCDF
+infoods:CHOCDF	carbohydrate, total; calculated by difference	skos:exactMatch	usda_sr_nutrient:205	Carbohydrate, by difference	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOCDF
+infoods:CHOLE	cholesterol; determined by enzymatic or chromatographic method	skos:exactMatch	usda_fdc_nutrient:1253	Cholesterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOLE
+infoods:CHOLE	cholesterol; determined by enzymatic or chromatographic method	skos:exactMatch	usda_sr_nutrient:601	Cholesterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOLE
+infoods:CHOLN	choline, total	skos:exactMatch	usda_fdc_nutrient:1180	Choline, total	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOLN
+infoods:CHOLN	choline, total	skos:exactMatch	usda_sr_nutrient:421	Choline, total	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CHOLN
+infoods:CRYPX	cryptoxanthin	skos:exactMatch	usda_fdc_nutrient:1120	Cryptoxanthin, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CRYPX
+infoods:CRYPX	cryptoxanthin	skos:exactMatch	usda_sr_nutrient:334	Cryptoxanthin, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CRYPX
+infoods:CU	copper	skos:exactMatch	usda_fdc_nutrient:1098	Copper, Cu	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CU
+infoods:CU	copper	skos:exactMatch	usda_sr_nutrient:312	Copper, Cu	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CU
+infoods:CYS	cystine	skos:exactMatch	usda_fdc_nutrient:1216	Cystine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CYS_G (INFOODS tag CYS with the unit g)
+infoods:CYS	cystine	skos:exactMatch	usda_sr_nutrient:507	Cystine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname CYS_G (INFOODS tag CYS with the unit g)
+infoods:ENERC	energy, total metabolizable; calculated from the energy-producing food components	skos:exactMatch	usda_fdc_nutrient:1008	Energy	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ENERC_KCAL (INFOODS tag ENERC with the unit kcal)
+infoods:ENERC	energy, total metabolizable; calculated from the energy-producing food components	skos:exactMatch	usda_fdc_nutrient:1062	Energy	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ENERC_KJ (INFOODS tag ENERC with the unit kJ)
+infoods:ENERC	energy, total metabolizable; calculated from the energy-producing food components	skos:exactMatch	usda_sr_nutrient:208	Energy	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ENERC_KCAL (INFOODS tag ENERC with the unit kcal)
+infoods:ENERC	energy, total metabolizable; calculated from the energy-producing food components	skos:exactMatch	usda_sr_nutrient:268	Energy	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ENERC_KJ (INFOODS tag ENERC with the unit kJ)
+infoods:ERGCAL	ergocalciferol	skos:exactMatch	usda_fdc_nutrient:1111	Vitamin D2 (ergocalciferol)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ERGCAL
+infoods:ERGCAL	ergocalciferol	skos:exactMatch	usda_sr_nutrient:325	Vitamin D2 (ergocalciferol)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ERGCAL
+infoods:F4D0	fatty acid 4:0	skos:exactMatch	usda_fdc_nutrient:1259	SFA 4:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F4D0
+infoods:F4D0	fatty acid 4:0	skos:exactMatch	usda_sr_nutrient:607	4:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F4D0
+infoods:F6D0	fatty acid 6:0	skos:exactMatch	usda_fdc_nutrient:1260	SFA 6:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F6D0
+infoods:F6D0	fatty acid 6:0	skos:exactMatch	usda_sr_nutrient:608	6:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F6D0
+infoods:F8D0	fatty acid 8:0	skos:exactMatch	usda_fdc_nutrient:1261	SFA 8:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F8D0
+infoods:F8D0	fatty acid 8:0	skos:exactMatch	usda_sr_nutrient:609	8:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F8D0
+infoods:F10D0	fatty acid 10:0	skos:exactMatch	usda_fdc_nutrient:1262	SFA 10:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F10D0
+infoods:F10D0	fatty acid 10:0	skos:exactMatch	usda_sr_nutrient:610	10:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F10D0
+infoods:F12D0	fatty acid 12:0	skos:exactMatch	usda_fdc_nutrient:1263	SFA 12:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F12D0
+infoods:F12D0	fatty acid 12:0	skos:exactMatch	usda_sr_nutrient:611	12:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F12D0
+infoods:F13D0	fatty acid 13:0	skos:exactMatch	usda_fdc_nutrient:1332	SFA 13:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F13D0
+infoods:F13D0	fatty acid 13:0	skos:exactMatch	usda_sr_nutrient:696	13:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F13D0
+infoods:F14D0	fatty acid 14:0	skos:exactMatch	usda_fdc_nutrient:1264	SFA 14:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F14D0
+infoods:F14D0	fatty acid 14:0	skos:exactMatch	usda_sr_nutrient:612	14:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F14D0
+infoods:F14D1	fatty acid 14:1	skos:exactMatch	usda_fdc_nutrient:1274	MUFA 14:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F14D1
+infoods:F14D1	fatty acid 14:1	skos:exactMatch	usda_sr_nutrient:625	14:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F14D1
+infoods:F15D0	fatty acid 15:0	skos:exactMatch	usda_fdc_nutrient:1299	SFA 15:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F15D0
+infoods:F15D0	fatty acid 15:0	skos:exactMatch	usda_sr_nutrient:652	15:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F15D0
+infoods:F15D1	fatty acid 15:1	skos:exactMatch	usda_fdc_nutrient:1333	MUFA 15:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F15D1
+infoods:F15D1	fatty acid 15:1	skos:exactMatch	usda_sr_nutrient:697	15:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F15D1
+infoods:F16D0	fatty acid 16:0	skos:exactMatch	usda_fdc_nutrient:1265	SFA 16:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D0
+infoods:F16D0	fatty acid 16:0	skos:exactMatch	usda_sr_nutrient:613	16:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D0
+infoods:F16D1	fatty acid 16:1	skos:exactMatch	usda_fdc_nutrient:1275	MUFA 16:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D1
+infoods:F16D1	fatty acid 16:1	skos:exactMatch	usda_sr_nutrient:626	16:1 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D1
+infoods:F16D1C	fatty acid cis 16:1	skos:exactMatch	usda_fdc_nutrient:1314	MUFA 16:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D1C
+infoods:F16D1C	fatty acid cis 16:1	skos:exactMatch	usda_sr_nutrient:673	16:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D1C
+infoods:F16D1T	fatty acid trans 16:1	skos:exactMatch	usda_fdc_nutrient:1303	TFA 16:1 t	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D1T
+infoods:F16D1T	fatty acid trans 16:1	skos:exactMatch	usda_sr_nutrient:662	16:1 t	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F16D1T
+infoods:F17D0	fatty acid 17:0	skos:exactMatch	usda_fdc_nutrient:1300	SFA 17:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F17D0
+infoods:F17D0	fatty acid 17:0	skos:exactMatch	usda_sr_nutrient:653	17:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F17D0
+infoods:F17D1	fatty acid 17:1	skos:exactMatch	usda_fdc_nutrient:1323	MUFA 17:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F17D1
+infoods:F17D1	fatty acid 17:1	skos:exactMatch	usda_sr_nutrient:687	17:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F17D1
+infoods:F18D0	fatty acid 18:0	skos:exactMatch	usda_fdc_nutrient:1266	SFA 18:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D0
+infoods:F18D0	fatty acid 18:0	skos:exactMatch	usda_sr_nutrient:614	18:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D0
+infoods:F18D1	fatty acid 18:1	skos:exactMatch	usda_fdc_nutrient:1268	MUFA 18:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1
+infoods:F18D1	fatty acid 18:1	skos:exactMatch	usda_sr_nutrient:617	18:1 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1
+infoods:F18D1C	fatty acid cis 18:1	skos:exactMatch	usda_fdc_nutrient:1315	MUFA 18:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1C
+infoods:F18D1C	fatty acid cis 18:1	skos:exactMatch	usda_sr_nutrient:674	18:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1C
+infoods:F18D1T	fatty acid trans 18:1	skos:exactMatch	usda_fdc_nutrient:1304	TFA 18:1 t	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1T
+infoods:F18D1T	fatty acid trans 18:1	skos:exactMatch	usda_sr_nutrient:663	18:1 t	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1T
+infoods:F18D1TN7	fatty acid 18:1 trans n-7	skos:exactMatch	usda_fdc_nutrient:1412	MUFA 18:1-11 t (18:1t n-7)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1TN7
+infoods:F18D1TN7	fatty acid 18:1 trans n-7	skos:exactMatch	usda_sr_nutrient:859	18:1-11 t (18:1t n-7)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D1TN7
+infoods:F18D2	fatty acid 18:2	skos:exactMatch	usda_fdc_nutrient:1269	PUFA 18:2	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D2
+infoods:F18D2	fatty acid 18:2	skos:exactMatch	usda_sr_nutrient:618	18:2 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D2
+infoods:F18D2CN6	fatty acid cis,cis 18:2 n-6	skos:exactMatch	usda_fdc_nutrient:1316	PUFA 18:2 n-6 c,c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D2CN6
+infoods:F18D2CN6	fatty acid cis,cis 18:2 n-6	skos:exactMatch	usda_sr_nutrient:675	18:2 n-6 c,c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D2CN6
+infoods:F18D3	fatty acid 18:3	skos:exactMatch	usda_fdc_nutrient:1270	PUFA 18:3	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D3
+infoods:F18D3	fatty acid 18:3	skos:exactMatch	usda_sr_nutrient:619	18:3 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D3
+infoods:F18D3CN3	fatty acid cis, cis, cis 18:3 n-3	skos:exactMatch	usda_fdc_nutrient:1404	PUFA 18:3 n-3 c,c,c (ALA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D3CN3
+infoods:F18D3CN3	fatty acid cis, cis, cis 18:3 n-3	skos:exactMatch	usda_sr_nutrient:851	18:3 n-3 c,c,c (ALA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D3CN3
+infoods:F18D3CN6	fatty acid 18:3 cis n-6	skos:exactMatch	usda_fdc_nutrient:1321	PUFA 18:3 n-6 c,c,c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D3CN6
+infoods:F18D3CN6	fatty acid 18:3 cis n-6	skos:exactMatch	usda_sr_nutrient:685	18:3 n-6 c,c,c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D3CN6
+infoods:F18D4	fatty acid 18:4	skos:exactMatch	usda_fdc_nutrient:1276	PUFA 18:4	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D4
+infoods:F18D4	fatty acid 18:4	skos:exactMatch	usda_sr_nutrient:627	18:4	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F18D4
+infoods:F20D0	fatty acid 20:0	skos:exactMatch	usda_fdc_nutrient:1267	SFA 20:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D0
+infoods:F20D0	fatty acid 20:0	skos:exactMatch	usda_sr_nutrient:615	20:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D0
+infoods:F20D1	fatty acid 20:1	skos:exactMatch	usda_fdc_nutrient:1277	MUFA 20:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D1
+infoods:F20D1	fatty acid 20:1	skos:exactMatch	usda_sr_nutrient:628	20:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D1
+infoods:F20D2CN6	fatty acid cis, cis 20:2 n-6	skos:exactMatch	usda_fdc_nutrient:1313	PUFA 20:2 n-6 c,c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D2CN6
+infoods:F20D2CN6	fatty acid cis, cis 20:2 n-6	skos:exactMatch	usda_sr_nutrient:672	20:2 n-6 c,c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D2CN6
+infoods:F20D3	fatty acid 20:3	skos:exactMatch	usda_fdc_nutrient:1325	PUFA 20:3	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D3
+infoods:F20D3	fatty acid 20:3	skos:exactMatch	usda_sr_nutrient:689	20:3 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D3
+infoods:F20D3N3	fatty acid 20:3 n-3	skos:exactMatch	usda_fdc_nutrient:1405	PUFA 20:3 n-3	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D3N3
+infoods:F20D3N3	fatty acid 20:3 n-3	skos:exactMatch	usda_sr_nutrient:852	20:3 n-3	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D3N3
+infoods:F20D3N6	fatty acid 20:3 n-6	skos:exactMatch	usda_fdc_nutrient:1406	PUFA 20:3 n-6	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D3N6
+infoods:F20D3N6	fatty acid 20:3 n-6	skos:exactMatch	usda_sr_nutrient:853	20:3 n-6	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D3N6
+infoods:F20D4	fatty acid 20:4	skos:exactMatch	usda_fdc_nutrient:1271	PUFA 20:4	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D4
+infoods:F20D4	fatty acid 20:4	skos:exactMatch	usda_sr_nutrient:620	20:4 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D4
+infoods:F20D4N6	fatty acid 20:4 n-6	skos:exactMatch	usda_fdc_nutrient:1408	PUFA 20:4 n-6	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D4N6
+infoods:F20D4N6	fatty acid 20:4 n-6	skos:exactMatch	usda_sr_nutrient:855	20:4 n-6	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D4N6
+infoods:F20D5	fatty acid 20:5	skos:exactMatch	usda_fdc_nutrient:1278	PUFA 20:5 n-3 (EPA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D5
+infoods:F20D5	fatty acid 20:5	skos:exactMatch	usda_sr_nutrient:629	20:5 n-3 (EPA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F20D5
+infoods:F22D0	fatty acid 22:0	skos:exactMatch	usda_fdc_nutrient:1273	SFA 22:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D0
+infoods:F22D0	fatty acid 22:0	skos:exactMatch	usda_sr_nutrient:624	22:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D0
+infoods:F22D1	fatty acid 22:1	skos:exactMatch	usda_fdc_nutrient:1279	MUFA 22:1	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D1
+infoods:F22D1	fatty acid 22:1	skos:exactMatch	usda_sr_nutrient:630	22:1 undifferentiated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D1
+infoods:F22D1C	fatty acid 22:1 cis	skos:exactMatch	usda_fdc_nutrient:1317	MUFA 22:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D1C
+infoods:F22D1C	fatty acid 22:1 cis	skos:exactMatch	usda_sr_nutrient:676	22:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D1C
+infoods:F22D1T	fatty acid 22:1 trans	skos:exactMatch	usda_fdc_nutrient:1305	TFA 22:1 t	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D1T
+infoods:F22D1T	fatty acid 22:1 trans	skos:exactMatch	usda_sr_nutrient:664	22:1 t	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D1T
+infoods:F22D4	fatty acid 22:4	skos:exactMatch	usda_fdc_nutrient:1411	PUFA 22:4	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D4
+infoods:F22D4	fatty acid 22:4	skos:exactMatch	usda_sr_nutrient:858	22:4	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D4
+infoods:F22D5	fatty acid 22:5	skos:exactMatch	usda_fdc_nutrient:1280	PUFA 22:5 n-3 (DPA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D5
+infoods:F22D5	fatty acid 22:5	skos:exactMatch	usda_sr_nutrient:631	22:5 n-3 (DPA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D5
+infoods:F22D6	fatty acid 22:6	skos:exactMatch	usda_fdc_nutrient:1272	PUFA 22:6 n-3 (DHA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D6
+infoods:F22D6	fatty acid 22:6	skos:exactMatch	usda_sr_nutrient:621	22:6 n-3 (DHA)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F22D6
+infoods:F24D0	fatty acid 24:0	skos:exactMatch	usda_fdc_nutrient:1301	SFA 24:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F24D0
+infoods:F24D0	fatty acid 24:0	skos:exactMatch	usda_sr_nutrient:654	24:0	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F24D0
+infoods:F24D1C	fatty acid cis 24:1	skos:exactMatch	usda_fdc_nutrient:1312	MUFA 24:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F24D1C
+infoods:F24D1C	fatty acid cis 24:1	skos:exactMatch	usda_sr_nutrient:671	24:1 c	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname F24D1C
+infoods:FAMS	fatty acids, total monounsaturated	skos:exactMatch	usda_fdc_nutrient:1292	Fatty acids, total monounsaturated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FAMS
+infoods:FAMS	fatty acids, total monounsaturated	skos:exactMatch	usda_sr_nutrient:645	Fatty acids, total monounsaturated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FAMS
+infoods:FAPU	fatty acids, total polyunsaturated	skos:exactMatch	usda_fdc_nutrient:1293	Fatty acids, total polyunsaturated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FAPU
+infoods:FAPU	fatty acids, total polyunsaturated	skos:exactMatch	usda_sr_nutrient:646	Fatty acids, total polyunsaturated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FAPU
+infoods:FASAT	fatty acids, total saturated	skos:exactMatch	usda_fdc_nutrient:1258	Fatty acids, total saturated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FASAT
+infoods:FASAT	fatty acids, total saturated	skos:exactMatch	usda_sr_nutrient:606	Fatty acids, total saturated	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FASAT
+infoods:FAT	fat, total	skos:exactMatch	usda_fdc_nutrient:1004	Total lipid (fat)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FAT
+infoods:FAT	fat, total	skos:exactMatch	usda_sr_nutrient:204	Total lipid (fat)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FAT
+infoods:FATRN	fatty acids, total trans	skos:exactMatch	usda_fdc_nutrient:1257	Fatty acids, total trans	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FATRN
+infoods:FATRN	fatty acids, total trans	skos:exactMatch	usda_sr_nutrient:605	Fatty acids, total trans	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FATRN
+infoods:FATRNM	fatty acids, total trans-monoenoic	skos:exactMatch	usda_fdc_nutrient:1329	Fatty acids, total trans-monoenoic	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FATRNM
+infoods:FATRNM	fatty acids, total trans-monoenoic	skos:exactMatch	usda_sr_nutrient:693	Fatty acids, total trans-monoenoic	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FATRNM
+infoods:FATRNP	fatty acids, total trans-polyenoic	skos:exactMatch	usda_fdc_nutrient:1331	Fatty acids, total trans-polyenoic	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FATRNP
+infoods:FATRNP	fatty acids, total trans-polyenoic	skos:exactMatch	usda_sr_nutrient:695	Fatty acids, total trans-polyenoic	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FATRNP
+infoods:FD	fluoride	skos:exactMatch	usda_fdc_nutrient:1099	Fluoride, F	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FLD; USDA's tagname FLD for fluoride; INFOODS's is FD
+infoods:FD	fluoride	skos:exactMatch	usda_sr_nutrient:313	Fluoride, F	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FLD; USDA's tagname FLD for fluoride; INFOODS's is FD
+infoods:FE	iron, total	skos:exactMatch	usda_fdc_nutrient:1089	Iron, Fe	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FE
+infoods:FE	iron, total	skos:exactMatch	usda_sr_nutrient:303	Iron, Fe	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FE
+infoods:FIBTG	fibre, total dietary; determined gravimetrically by the AOAC total dietary fibre method	skos:exactMatch	usda_fdc_nutrient:1079	Fiber, total dietary	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FIBTG
+infoods:FIBTG	fibre, total dietary; determined gravimetrically by the AOAC total dietary fibre method	skos:exactMatch	usda_sr_nutrient:291	Fiber, total dietary	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FIBTG
+infoods:FOL	folate, total	skos:exactMatch	usda_fdc_nutrient:1177	Folate, total	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOL
+infoods:FOL	folate, total	skos:exactMatch	usda_sr_nutrient:417	Folate, total	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOL
+infoods:FOLAC	folic acid, synthetic folic acid	skos:exactMatch	usda_fdc_nutrient:1186	Folic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOLAC
+infoods:FOLAC	folic acid, synthetic folic acid	skos:exactMatch	usda_sr_nutrient:431	Folic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOLAC
+infoods:FOLDFE	folate, dietary folate equivalents	skos:exactMatch	usda_fdc_nutrient:1190	Folate, DFE	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOLDFE
+infoods:FOLDFE	folate, dietary folate equivalents	skos:exactMatch	usda_sr_nutrient:435	Folate, DFE	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOLDFE
+infoods:FOLFD	folate food, naturally occuring food folates	skos:exactMatch	usda_fdc_nutrient:1187	Folate, food	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOLFD
+infoods:FOLFD	folate food, naturally occuring food folates	skos:exactMatch	usda_sr_nutrient:432	Folate, food	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FOLFD
+infoods:FRUS	fructose	skos:exactMatch	usda_fdc_nutrient:1012	Fructose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FRUS
+infoods:FRUS	fructose	skos:exactMatch	usda_sr_nutrient:212	Fructose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname FRUS
+infoods:GALS	galactose	skos:exactMatch	usda_fdc_nutrient:1075	Galactose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GALS
+infoods:GALS	galactose	skos:exactMatch	usda_sr_nutrient:287	Galactose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GALS
+infoods:GLU	glutamic acid	skos:exactMatch	usda_fdc_nutrient:1224	Glutamic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GLU_G (INFOODS tag GLU with the unit g)
+infoods:GLU	glutamic acid	skos:exactMatch	usda_sr_nutrient:515	Glutamic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GLU_G (INFOODS tag GLU with the unit g)
+infoods:GLUS	glucose	skos:exactMatch	usda_fdc_nutrient:1011	Glucose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GLUS
+infoods:GLUS	glucose	skos:exactMatch	usda_sr_nutrient:211	Glucose (dextrose)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GLUS
+infoods:GLY	glycine	skos:exactMatch	usda_fdc_nutrient:1225	Glycine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GLY_G (INFOODS tag GLY with the unit g)
+infoods:GLY	glycine	skos:exactMatch	usda_sr_nutrient:516	Glycine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname GLY_G (INFOODS tag GLY with the unit g)
+infoods:HISTN	histamine	skos:exactMatch	usda_fdc_nutrient:1221	Histidine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname HISTN_G (INFOODS tag HISTN with the unit g)
+infoods:HISTN	histamine	skos:exactMatch	usda_sr_nutrient:512	Histidine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname HISTN_G (INFOODS tag HISTN with the unit g)
+infoods:HYP	hydroxyproline	skos:exactMatch	usda_fdc_nutrient:1228	Hydroxyproline	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname HYP
+infoods:HYP	hydroxyproline	skos:exactMatch	usda_sr_nutrient:521	Hydroxyproline	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname HYP
+infoods:ILE	isoleucine	skos:exactMatch	usda_fdc_nutrient:1212	Isoleucine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ILE_G (INFOODS tag ILE with the unit g)
+infoods:ILE	isoleucine	skos:exactMatch	usda_sr_nutrient:503	Isoleucine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ILE_G (INFOODS tag ILE with the unit g)
+infoods:K	potassium	skos:exactMatch	usda_fdc_nutrient:1092	Potassium, K	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname K
+infoods:K	potassium	skos:exactMatch	usda_sr_nutrient:306	Potassium, K	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname K
+infoods:LACS	lactose	skos:exactMatch	usda_fdc_nutrient:1013	Lactose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LACS
+infoods:LACS	lactose	skos:exactMatch	usda_sr_nutrient:213	Lactose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LACS
+infoods:LEU	leucine	skos:exactMatch	usda_fdc_nutrient:1213	Leucine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LEU_G (INFOODS tag LEU with the unit g)
+infoods:LEU	leucine	skos:exactMatch	usda_sr_nutrient:504	Leucine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LEU_G (INFOODS tag LEU with the unit g)
+infoods:LYCPN	lycopene	skos:exactMatch	usda_fdc_nutrient:1122	Lycopene	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LYCPN
+infoods:LYCPN	lycopene	skos:exactMatch	usda_sr_nutrient:337	Lycopene	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LYCPN
+infoods:LYS	lysine	skos:exactMatch	usda_fdc_nutrient:1214	Lysine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LYS_G (INFOODS tag LYS with the unit g)
+infoods:LYS	lysine	skos:exactMatch	usda_sr_nutrient:505	Lysine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname LYS_G (INFOODS tag LYS with the unit g)
+infoods:MALS	maltose	skos:exactMatch	usda_fdc_nutrient:1014	Maltose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MALS
+infoods:MALS	maltose	skos:exactMatch	usda_sr_nutrient:214	Maltose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MALS
+infoods:MET	methionine	skos:exactMatch	usda_fdc_nutrient:1215	Methionine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MET_G (INFOODS tag MET with the unit g)
+infoods:MET	methionine	skos:exactMatch	usda_sr_nutrient:506	Methionine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MET_G (INFOODS tag MET with the unit g)
+infoods:MG	magnesium	skos:exactMatch	usda_fdc_nutrient:1090	Magnesium, Mg	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MG
+infoods:MG	magnesium	skos:exactMatch	usda_sr_nutrient:304	Magnesium, Mg	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MG
+infoods:MK4	Menaquinone-4	skos:exactMatch	usda_fdc_nutrient:1183	Vitamin K (Menaquinone-4)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MK4
+infoods:MK4	Menaquinone-4	skos:exactMatch	usda_sr_nutrient:428	Menaquinone-4	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MK4
+infoods:MN	manganese	skos:exactMatch	usda_fdc_nutrient:1101	Manganese, Mn	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MN
+infoods:MN	manganese	skos:exactMatch	usda_sr_nutrient:315	Manganese, Mn	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname MN
+infoods:NA	sodium	skos:exactMatch	usda_fdc_nutrient:1093	Sodium, Na	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname NA
+infoods:NA	sodium	skos:exactMatch	usda_sr_nutrient:307	Sodium, Na	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname NA
+infoods:NIA	niacin, preformed	skos:exactMatch	usda_fdc_nutrient:1167	Niacin	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname NIA
+infoods:NIA	niacin, preformed	skos:exactMatch	usda_sr_nutrient:406	Niacin	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname NIA
+infoods:P	phosphorus	skos:exactMatch	usda_fdc_nutrient:1091	Phosphorus, P	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname P
+infoods:P	phosphorus	skos:exactMatch	usda_sr_nutrient:305	Phosphorus, P	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname P
+infoods:PANTAC	pantothenic acid	skos:exactMatch	usda_fdc_nutrient:1170	Pantothenic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PANTAC
+infoods:PANTAC	pantothenic acid	skos:exactMatch	usda_sr_nutrient:410	Pantothenic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PANTAC
+infoods:PHE	phenylalanine	skos:exactMatch	usda_fdc_nutrient:1217	Phenylalanine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PHE_G (INFOODS tag PHE with the unit g)
+infoods:PHE	phenylalanine	skos:exactMatch	usda_sr_nutrient:508	Phenylalanine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PHE_G (INFOODS tag PHE with the unit g)
+infoods:PHYSTR	phytosterols, total	skos:exactMatch	usda_fdc_nutrient:1283	Phytosterols	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PHYSTR
+infoods:PHYSTR	phytosterols, total	skos:exactMatch	usda_sr_nutrient:636	Phytosterols	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PHYSTR
+infoods:PRO	proline	skos:exactMatch	usda_fdc_nutrient:1226	Proline	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PRO_G (INFOODS tag PRO with the unit g)
+infoods:PRO	proline	skos:exactMatch	usda_sr_nutrient:517	Proline	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PRO_G (INFOODS tag PRO with the unit g)
+infoods:PROCNT	protein, total; calculated from total nitrogen	skos:exactMatch	usda_fdc_nutrient:1003	Protein	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PROCNT
+infoods:PROCNT	protein, total; calculated from total nitrogen	skos:exactMatch	usda_sr_nutrient:203	Protein	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname PROCNT
+infoods:RETOL	retinol	skos:exactMatch	usda_fdc_nutrient:1105	Retinol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname RETOL
+infoods:RETOL	retinol	skos:exactMatch	usda_sr_nutrient:319	Retinol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname RETOL
+infoods:RIBF	riboflavin	skos:exactMatch	usda_fdc_nutrient:1166	Riboflavin	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname RIBF
+infoods:RIBF	riboflavin	skos:exactMatch	usda_sr_nutrient:405	Riboflavin	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname RIBF
+infoods:SE	selenium, total	skos:exactMatch	usda_fdc_nutrient:1103	Selenium, Se	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SE
+infoods:SE	selenium, total	skos:exactMatch	usda_sr_nutrient:317	Selenium, Se	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SE
+infoods:SER	serine	skos:exactMatch	usda_fdc_nutrient:1227	Serine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SER_G (INFOODS tag SER with the unit g)
+infoods:SER	serine	skos:exactMatch	usda_sr_nutrient:518	Serine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SER_G (INFOODS tag SER with the unit g)
+infoods:SITSTR	sitosterol	skos:exactMatch	usda_fdc_nutrient:1288	Beta-sitosterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SITSTR
+infoods:SITSTR	sitosterol	skos:exactMatch	usda_sr_nutrient:641	Beta-sitosterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SITSTR
+infoods:STARCH	starch, total	skos:exactMatch	usda_fdc_nutrient:1009	Starch	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname STARCH
+infoods:STARCH	starch, total	skos:exactMatch	usda_sr_nutrient:209	Starch	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname STARCH
+infoods:STID7	delta 7-stigmasterol	skos:exactMatch	usda_fdc_nutrient:1285	Stigmasterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname STID7
+infoods:STID7	delta 7-stigmasterol	skos:exactMatch	usda_sr_nutrient:638	Stigmasterol	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname STID7
+infoods:SUCS	sucrose	skos:exactMatch	usda_fdc_nutrient:1010	Sucrose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SUCS
+infoods:SUCS	sucrose	skos:exactMatch	usda_sr_nutrient:210	Sucrose	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SUCS
+infoods:SUGAR	sugars, total	skos:exactMatch	usda_fdc_nutrient:2000	Total Sugars	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SUGAR
+infoods:SUGAR	sugars, total	skos:exactMatch	usda_sr_nutrient:269	Sugars, total	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname SUGAR
+infoods:THEBRN	theobromine	skos:exactMatch	usda_fdc_nutrient:1058	Theobromine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname THEBRN
+infoods:THEBRN	theobromine	skos:exactMatch	usda_sr_nutrient:263	Theobromine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname THEBRN
+infoods:THIA	thiamin	skos:exactMatch	usda_fdc_nutrient:1165	Thiamin	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname THIA
+infoods:THIA	thiamin	skos:exactMatch	usda_sr_nutrient:404	Thiamin	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname THIA
+infoods:THR	threonine	skos:exactMatch	usda_fdc_nutrient:1211	Threonine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname THR_G (INFOODS tag THR with the unit g)
+infoods:THR	threonine	skos:exactMatch	usda_sr_nutrient:502	Threonine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname THR_G (INFOODS tag THR with the unit g)
+infoods:TOCPHA	alpha-tocopherol	skos:exactMatch	usda_fdc_nutrient:1109	Vitamin E (alpha-tocopherol)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHA
+infoods:TOCPHA	alpha-tocopherol	skos:exactMatch	usda_sr_nutrient:323	Vitamin E (alpha-tocopherol)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHA
+infoods:TOCPHB	beta-tocopherol	skos:exactMatch	usda_fdc_nutrient:1125	Tocopherol, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHB
+infoods:TOCPHB	beta-tocopherol	skos:exactMatch	usda_sr_nutrient:341	Tocopherol, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHB
+infoods:TOCPHD	delta-tocopherol	skos:exactMatch	usda_fdc_nutrient:1127	Tocopherol, delta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHD
+infoods:TOCPHD	delta-tocopherol	skos:exactMatch	usda_sr_nutrient:343	Tocopherol, delta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHD
+infoods:TOCPHG	gamma-tocopherol	skos:exactMatch	usda_fdc_nutrient:1126	Tocopherol, gamma	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHG
+infoods:TOCPHG	gamma-tocopherol	skos:exactMatch	usda_sr_nutrient:342	Tocopherol, gamma	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCPHG
+infoods:TOCTRA	alpha-tocotrienol	skos:exactMatch	usda_fdc_nutrient:1128	Tocotrienol, alpha	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRA
+infoods:TOCTRA	alpha-tocotrienol	skos:exactMatch	usda_sr_nutrient:344	Tocotrienol, alpha	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRA
+infoods:TOCTRB	beta-tocotrienol	skos:exactMatch	usda_fdc_nutrient:1129	Tocotrienol, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRB
+infoods:TOCTRB	beta-tocotrienol	skos:exactMatch	usda_sr_nutrient:345	Tocotrienol, beta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRB
+infoods:TOCTRD	delta-tocotrienol	skos:exactMatch	usda_fdc_nutrient:1131	Tocotrienol, delta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRD
+infoods:TOCTRD	delta-tocotrienol	skos:exactMatch	usda_sr_nutrient:347	Tocotrienol, delta	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRD
+infoods:TOCTRG	gamma-tocotrienol	skos:exactMatch	usda_fdc_nutrient:1130	Tocotrienol, gamma	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRG
+infoods:TOCTRG	gamma-tocotrienol	skos:exactMatch	usda_sr_nutrient:346	Tocotrienol, gamma	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TOCTRG
+infoods:TRP	tryptophan	skos:exactMatch	usda_fdc_nutrient:1210	Tryptophan	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TRP_G (INFOODS tag TRP with the unit g)
+infoods:TRP	tryptophan	skos:exactMatch	usda_sr_nutrient:501	Tryptophan	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TRP_G (INFOODS tag TRP with the unit g)
+infoods:TYR	tyrosine	skos:exactMatch	usda_fdc_nutrient:1218	Tyrosine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TYR_G (INFOODS tag TYR with the unit g)
+infoods:TYR	tyrosine	skos:exactMatch	usda_sr_nutrient:509	Tyrosine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname TYR_G (INFOODS tag TYR with the unit g)
+infoods:VAL	valine	skos:exactMatch	usda_fdc_nutrient:1219	Valine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VAL_G (INFOODS tag VAL with the unit g)
+infoods:VAL	valine	skos:exactMatch	usda_sr_nutrient:510	Valine	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VAL_G (INFOODS tag VAL with the unit g)
+infoods:VITA	vitamin A; calculated by summation of the vitamin A activities of retinol and the active carotenoids	skos:exactMatch	usda_fdc_nutrient:1104	Vitamin A, IU	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITA_IU (INFOODS tag VITA with the unit IU)
+infoods:VITA	vitamin A; calculated by summation of the vitamin A activities of retinol and the active carotenoids	skos:exactMatch	usda_sr_nutrient:318	Vitamin A, IU	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITA_IU (INFOODS tag VITA with the unit IU)
+infoods:VITA_RAE	vitamin A retinol activity equivalent (RAE); calculated by summation of the vitamin A activities of retinol and the active carotenoids	skos:exactMatch	usda_fdc_nutrient:1106	Vitamin A, RAE	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITA_RAE
+infoods:VITA_RAE	vitamin A retinol activity equivalent (RAE); calculated by summation of the vitamin A activities of retinol and the active carotenoids	skos:exactMatch	usda_sr_nutrient:320	Vitamin A, RAE	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITA_RAE
+infoods:VITB6A	vitamin B-6, total; determined by analysis	skos:exactMatch	usda_fdc_nutrient:1175	Vitamin B-6	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITB6A
+infoods:VITB6A	vitamin B-6, total; determined by analysis	skos:exactMatch	usda_sr_nutrient:415	Vitamin B-6	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITB6A
+infoods:VITB12	vitamin B-12	skos:exactMatch	usda_fdc_nutrient:1178	Vitamin B-12	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITB12
+infoods:VITB12	vitamin B-12	skos:exactMatch	usda_sr_nutrient:418	Vitamin B-12	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITB12
+infoods:VITC	vitamin C	skos:exactMatch	usda_fdc_nutrient:1162	Vitamin C, total ascorbic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITC
+infoods:VITC	vitamin C	skos:exactMatch	usda_sr_nutrient:401	Vitamin C, total ascorbic acid	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITC
+infoods:VITD	vitamin D; calculated by summation of ergocalciferol and cholecalciferol	skos:exactMatch	usda_fdc_nutrient:1110	Vitamin D (D2 + D3), International Units	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITD
+infoods:VITD	vitamin D; calculated by summation of ergocalciferol and cholecalciferol	skos:exactMatch	usda_fdc_nutrient:1114	Vitamin D (D2 + D3)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITD
+infoods:VITD	vitamin D; calculated by summation of ergocalciferol and cholecalciferol	skos:exactMatch	usda_sr_nutrient:324	Vitamin D	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITD
+infoods:VITD	vitamin D; calculated by summation of ergocalciferol and cholecalciferol	skos:exactMatch	usda_sr_nutrient:328	Vitamin D (D2 + D3)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITD
+infoods:VITK1	vitamin K-1	skos:exactMatch	usda_fdc_nutrient:1185	Vitamin K (phylloquinone)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITK1
+infoods:VITK1	vitamin K-1	skos:exactMatch	usda_sr_nutrient:430	Vitamin K (phylloquinone)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITK1
+infoods:VITK1D	dihydro-vitamin K-1	skos:exactMatch	usda_fdc_nutrient:1184	Vitamin K (Dihydrophylloquinone)	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITK1D
+infoods:VITK1D	dihydro-vitamin K-1	skos:exactMatch	usda_sr_nutrient:429	Dihydrophylloquinone	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname VITK1D
+infoods:WATER	water	skos:exactMatch	usda_fdc_nutrient:1051	Water	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname WATER
+infoods:WATER	water	skos:exactMatch	usda_sr_nutrient:255	Water	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname WATER
+infoods:ZN	zinc	skos:exactMatch	usda_fdc_nutrient:1095	Zinc, Zn	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ZN
+infoods:ZN	zinc	skos:exactMatch	usda_sr_nutrient:309	Zinc, Zn	semapv:ManualMappingCuration	USDA SR28 NUTR_DEF Tagname ZN

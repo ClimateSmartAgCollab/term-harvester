@@ -1,0 +1,545 @@
+# FAO/INFOODS Food Composition Database for Biodiversity, version 4.0 (BioFoodComp4.0, FAO 2017), sheet Components, as written (FAO copyright; non-commercial reuse with acknowledgement of FAO).
+group	tag_column	component_name	unit	comment
+General description of food	EDIBLE	edible portion coefficient		The ‘edible portion’ is defined as (100 – refuse), where refuse is the inedible weight as a percent taken away from the “as purchased” or “as acquired” food before analysing the 100g edible part
+General description of food	PH	pH	none	hydrogen ion concentration
+Energy	ENERC(kJ) (original)	energy, total metabolizable; calculated from the energy-producing food components (original as from source)	kJ	as in source
+Energy	ENERC(kcal) (original)	energy, total metabolizable; calculated from the energy-producing food components (original as from source)	kcal	as in source
+Energy	ENERA(kJ)	energy, gross; determined by direct analysis using bomb calorimetry	g	
+Energy	ENERA(kcal)	energy, gross; determined by direct analysis using bomb calorimetry	kcal	
+Alcohol	ALC(g)	alcohol; assumed to be ethyl alcohol	g	
+Individual amino acids and aggregations	AAE8(mg)	amino acids, total essential (8)	mg	Includes the eight basic essential amino acids: isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, and valine. These eight amino acids are included in all definitions of the essential amino acids for man.
+Individual amino acids and aggregations	AAE-(mg)	amino acids, total essential; unknown or variable which AS are included in total	mg	
+Individual amino acids and aggregations	AANE(mg)	amino acids, total non-essential	mg	sum of 11 non-essential amino acids: alanine, asparagine, aspartic acid, cysteine, glutamic acid, glycine, hydroxyproline and hydroxylysine, proline, serine, tyrosine
+Individual amino acids and aggregations	AAA(mg)	amino acids, total aromatic		The total value is the sum of phenylalanine plus tyrosine only, in spite of the fact that tryptophan is also chemically aromatic.
+Individual amino acids and aggregations	AAS(mg)	amino acids, total sulphur-containing		The sum of cystine plus methionine
+Individual amino acids and aggregations	AAT-(mg)	amino acids, total; precise definition not specified	mg	
+Individual amino acids and aggregations	AAT19(mg)	sum of 19 amino acids (excluding tryptophan)	mg	Sum of 19 amino acids (excluding tryptophan): alanine, arginine, asparagine, aspartic acid, cysteine, glutamic acid, glutamine, glycine, histidine, isoleucine, leucine, lysine, methionine, phenylalanine, proline, serine, threonine, tyrosine and valine.
+Individual amino acids and aggregations	AAT24(mg)	amino acids, total	mg	Sum of all 24 amino acids: alanine, arginine, asparagine, aspartic acid, cysteine, glutamic acid, glutamine, glycine, histidine, hydroxylysine, hydroxyproline, isoleucine, leucine, lysine, methionine, ornithine, phenylalanine, proline, serine, taurine, threonine, tryptophan, tyrosine and valine
+Individual amino acids and aggregations	ALA(mg)	alanine	mg	Includes only L-alanine
+Individual amino acids and aggregations	ARG(mg)	arginine	mg	Includes only L-arginine
+Individual amino acids and aggregations	ASN(mg)	asparagine	mg	Includes only L-asparagine
+Individual amino acids and aggregations	ASP(mg)	aspartic acid	mg	Includes only L-aspartic acid
+Individual amino acids and aggregations	CYS(mg)	cystine	mg	Cysteine is often the natural form, which is converted to cystine during chromatography; includes only the L-amino acid
+Individual amino acids and aggregations	CYSTE(mg)	cysteine	mg	includes only for L-cysteine
+Individual amino acids and aggregations	GLN(mg)	glutamine	mg	Includes only L-glutamine
+Individual amino acids and aggregations	GLU(mg)	glutamic acid	mg	Includes only L-glutamic acid
+Individual amino acids and aggregations	GLY(mg)	glycine	mg	Includes only L-glycine
+Individual amino acids and aggregations	HIS(mg)	histidine	mg	Includes only L-histidine
+Individual amino acids and aggregations	HYP(mg)	hydroxyproline	mg	Includes only L-hydroxyproline
+Individual amino acids and aggregations	ILE(mg)	isoleucine	mg	Includes only L-isoleucine
+Individual amino acids and aggregations	LEU(mg)	leucine	mg	Includes only L-leucine
+Individual amino acids and aggregations	LYS(mg)	lysine	mg	Includes only L-lysine
+Individual amino acids and aggregations	MET(mg)	methionine	mg	Includes only L-methionine
+Individual amino acids and aggregations	ORN(mg)	ornithine	mg	
+Individual amino acids and aggregations	PHE(mg)	phenylalanine	mg	Includes only L-phenylalanine
+Individual amino acids and aggregations	PRO(mg)	proline	mg	Includes only L-proline
+Individual amino acids and aggregations	SER(mg)	serine	mg	Includes only L-serine
+Individual amino acids and aggregations	TAU(mg)	taurine	mg	Non-protein amino acid with sulfonic acid group
+Individual amino acids and aggregations	THR(mg)	threonine	mg	Includes only L-threonine
+Individual amino acids and aggregations	TRP(mg)	tryptophan	mg	Includes only L-tryptophan
+Individual amino acids and aggregations	TYR(mg)	tyrosine	mg	Includes only L-tyrosine
+Individual amino acids and aggregations	VAL(mg)	valine	mg	Includes only L-valine
+Individual amino acids and aggregations	GLU_A_HIS(mg)	glutamine + histidine	mg	
+Individual amino acids and aggregations	ALA_A_ARG(mg)	alanine + arginine	mg	
+Individual amino acids and aggregations	PHE_A_TYR(mg)	phenylalanine + tyrosine	mg	
+Individual amino acids and aggregations	CYS_A_MET(mg)	cysteine + methionine	mg	
+Individual amino acids and aggregations	GLY_A_SER(mg)	glycine + serine	mg	
+Nitrogen and protein expressions, conversion factors	NPRO(g)	nitrogen, protein	g	
+Nitrogen and protein expressions, conversion factors	NNP(mg)	nitrogen, non-protein	mg	
+Nitrogen and protein expressions, conversion factors	NWHEY(g)	nitrogen, whey protein	g	
+Nitrogen and protein expressions, conversion factors	NNC(g)	nitrogen, non-casein	g	
+Nitrogen and protein expressions, conversion factors	NT(g)	nitrogen, total	g	Determined by Kjeldahl and similar methods
+Nitrogen and protein expressions, conversion factors	NFIBAD(g)	acid detergent fibre nitrogen	g	
+Nitrogen and protein expressions, conversion factors	PROTCNT(g)	protein, total; calculated from total nitrogen	g	
+Nitrogen and protein expressions, conversion factors	PROTCNA(g)	protein, total; calculated from amino nitrogen	g	Calculated by multiplying the amino nitrogen value (NAM) by the nitrogen conversion factor (XN)
+Nitrogen and protein expressions, conversion factors	PROTCNP(g)	protein, total; calculated from protein nitrogen	g	Calculated by multiplying the protein nitrogen value (NPRO) by the nitrogen conversion factor (XN)
+Nitrogen and protein expressions, conversion factors	PROTA(g)	protein, total; determined by direct analysis	g	
+Nitrogen and protein expressions, conversion factors	PROT-(g)	protein, total; method of determination unknown or variable	g	
+Nitrogen and protein expressions, conversion factors	XN	conversion factor to calculate total protein from nitrogen		Generic factor equals 6.25
+Protein components	ALBU(mg)	albumin	mg	
+Protein components	CASN(mg)	casein	mg	
+Protein components	LACFE(mg)	lactoferrin	mg	
+Protein components	GLOB(mg)	globulin	mg	
+Other nitrogen-containing components	AMMON(mg)	ammonia	mg	
+Other nitrogen-containing components	CYAN(mcg)	cyanide	mcg	
+Fat, fatty acids, fatty acid conversion factor	FAT(g)	fat, total	g	Sum of triglycerides, phospholipids, sterols and related compounds; the analytical method is a mixed solvent extraction
+Fat, fatty acids, fatty acid conversion factor	FATCE(g)	fat, total; derived by analysis using continuous extraction	g	The Soxhlet method has often been used to analyze for total fat using continuous extraction. This method tends to underestimate the total fat value of a food
+Fat, fatty acids, fatty acid conversion factor	FAT-(g)	fat; method of determination unknown or mixed methods	g	
+Fat, fatty acids, fatty acid conversion factor	TGLY(g)	triglycerides, total	g	
+Fat, fatty acids, fatty acid conversion factor	XFA (internal use)	fatty acid conversion factor for internal use		
+Fatty acids	F4D0(g)	fatty acid 4:0	g	Tetranoic acid. Saturated fatty acid with 4 carbons.
+Fatty acids	F6D0(g)	fatty acid 6:0	g	Hexanoic acid. Saturated fatty acid with 6 carbons.
+Fatty acids	F8D0(g)	fatty acid 8:0	g	Octanoic acid. Saturated fatty acid with 8 carbons.
+Fatty acids	F10D0(g)	fatty acid 10:0	g	Decanoic acid. Saturated fatty acid with 10 carbons
+Fatty acids	F11D0(g)	fatty acid 11:0	g	Saturated fatty acid with 11 carbons
+Fatty acids	F12D0(g)	fatty acid 12:0	g	Dodecanoic acid. Saturated fatty acid with 12 carbons. Lauric Acid
+Fatty acids	F13D0(g)	fatty acid 13:0	g	Tridecanoic Acid. Saturated fatty acid with 13 carbons
+Fatty acids	F13D0i(g)	fatty acid 13:0 iso	g	Iso-tridecanoic Acid. Saturated fatty acid with 13 carbons in iso isomer
+Fatty acids	F14D0(g)	fatty acid 14:0	g	Tetradecanoic acid. A saturated fatty acids with 14 carbons
+Fatty acids	F14D0I(g)	fatty acid 14:0 iso	g	
+Fatty acids	F15D0(g)	fatty acid 15:0	g	Pentadecanoic Acid. Saturated fatty acid with 15 carbons
+Fatty acids	F15D0I(g)	fatty acid 15:0 iso	g	
+Fatty acids	F15D0AI(g)	fatty acid 15:0 anteiso	g	
+Fatty acids	F16D0(g)	fatty acid 16:0	g	Hexadecanoic acid. Saturated fatty acid with 16 carbons
+Fatty acids	F16D0I(g)	fatty acid 16:0 iso	g	
+Fatty acids	F16D0AI(g)	fatty acid 16:0 anteiso	g	
+Fatty acids	F17D0(g)	fatty acid 17:0	g	Heptadecanoic Acid. Saturated fatty acid with 17 carbons
+Fatty acids	F17D0I(g)	fatty acid 17:0 iso	g	
+Fatty acids	F17D0AI(g)	fatty acid 17:0 anteiso	g	
+Fatty acids	F18D0(g)	fatty acid 18:0	g	Octadecanoic Acid. Saturated fatty acid with 18 carbons
+Fatty acids	F18D0I(g)	fatty acid 18:0 iso	g	
+Fatty acids	F18D0AI(g)	fatty acid 18:0 anteiso	g	
+Fatty acids	F19D0(g)	fatty acid 19:0	g	Nonadecanoic Acid. Saturated fatty acid with 19 carbons
+Fatty acids	F20D0(g)	fatty acid 20:0	g	Icosanoic acid. Saturated fatty acid with 20 carbons
+Fatty acids	F21D0(g)	fatty acid 21:0	g	
+Fatty acids	F22D0(g)	fatty acid 22:0	g	Docosanoic acid
+Fatty acids	F23D0(g)	fatty acid 23:0	g	Tricosanoic acid
+Fatty acids	F24D0(g)	fatty acid 24:0	g	Tetracosanoic acid. Saturated fatty acid with 24 carbons
+Fatty acids	F26D0(g)	fatty acid 26:0	g	
+Fatty acids	F30D0(g)	fatty acid 30:0	g	
+Fatty acids	F10D1(g)	fatty acid 10:1	g	Decenoic Acid. A monounsaturated fatty acids with 10 carbons
+Fatty acids	F12D1(g)	fatty acid 12:1	g	Dodecenoic Acid. A monounsaturated fatty acids with 12 carbons
+Fatty acids	F14D1N9(g)	fatty acid 14:1 n-9	g	5-Tetradecenoic Acid. Monounsaturated fatty acid with 14 carbons and 1 double bond at the 9th carbon from the methyl end
+Fatty acids	F14D1N7(g)	fatty acid 14:1 n-7	g	7-Tetradecenoic Acid. Monounsaturated fatty acid with 14 carbons and 1 double bond at the 7th carbon from the methyl end
+Fatty acids	F14D1C(g)	fatty acid 14:1 cis	g	
+Fatty acids	F14D1CN5(g)	fatty acid 14:1 cis n-5	g	cis-9-Tetradecenoic Acid. Monounsaturated fatty acid with 14 carbons and 1 cis double bond at the 5th carbon from the methyl end
+Fatty acids	F14D1N5(g)	fatty acid 14:1 n-5	g	9-Tetradecenoic Acid. Monounsaturated fatty acid with 14 carbons and 1 double bond at the 5th carbon from the methyl end
+Fatty acids	F14D1T(g)	fatty acid 14:1 trans	g	trans-Tetradecenoic Acid.  A monounsaturated fatty acids with 14 carbons in trans
+Fatty acids	F14D1(g)	fatty acid 14:1	g	Tetradecenoic Acid.  A monounsaturated fatty acids with 14 carbons
+Fatty acids	F15D1C(g)	fatty acid 15:1 cis	g	
+Fatty acids	F15D1N10(g)	fatty acid 15:1 n-10	g	
+Fatty acids	F15D1N9(g)	fatty acid 15:1 n-9	g	Pentadecenoic Acid n-9. Monounsaturated fatty acid with 15 carbons and the double bond at the 9th carbon from the methyl end
+Fatty acids	F15D1N8(g)	fatty acid 15:1 n-8	g	
+Fatty acids	F15D1N7(g)	fatty acid 15:1 n-7	g	
+Fatty acids	F15D1N6(g)	fatty acid 15:1 n-6	g	cis-Pentadecenoic Acid n-6. A monounsaturated fatty acids with 15 carbons in cis at the 9th carbon from the methyl end
+Fatty acids	F15D1(g)	fatty acid 15:1	g	Pentadecenoic Acid. A monounsaturated fatty acids with 15 carbons
+Fatty acids	F16D1N11(g)	fatty acid 16:1 n-11	g	
+Fatty acids	F16D1CN9(g)	fatty acid 16:1 cis n-9	g	cis-7-hexadecenoic acid. Monounsaturated fatty acid with 16 carbons and the double bond in the cis formation at the 9th carbon from the methyl end
+Fatty acids	F16D1N9(g)	fatty acid 16:1 n-9	g	7-cis-Hexadecenoic Acid. Monounsaturated fatty acid with 16 carbons and the double bond at the 9th carbon from the methyl end
+Fatty acids	F16D1N8(g)	fatty acid 16:1 n-8	g	
+Fatty acids	F16D1CN7(g)	fatty acid 16:1 cis n-7	g	cis-9-hexadecenoic acid. Monounsaturated fatty acid with 16 carbons and the double bond in the cis formation at the 7th carbon from the methyl end
+Fatty acids	F16D1TN7(g)	fatty acid 16:1 trans n-7	g	trans-9-hexadecenoic acid. Monounsaturated fatty acid with 16 carbons and a trans double bond at the 7th carbon from the methyl end
+Fatty acids	F17D1C(g)	fatty acid 17:1 cis	g	
+Fatty acids	F16D1N7(g)	fatty acid 16:1 n-7	g	9-Hexadecenoic Acid. Monounsaturated fatty acid with 16 carbons and the double bond at the 7th carbon from the methyl end
+Fatty acids	F16D1N5(g)	fatty acid 16:1 n-5	g	
+Fatty acids	F16D1C(g)	fatty acid 16:1 cis	g	cis-Hexadecenoic acid. A monounsaturated fatty acids with 16 carbons and the double bond in the cis formation
+Fatty acids	F16D1T(g)	fatty acid 16:1 trans	g	Hexadecenoic Acid trans. A monounsaturated fatty acids with 16 carbons and the double bond in the trans formation
+Fatty acids	F16D1(g)	fatty acid 16: 1	g	Hexadecenoic Acid. A monounsaturated fatty acids with 16 carbons with unknown isomer
+Fatty acids	F17D1N10(g)	fatty acid 17:1 n-10	g	
+Fatty acids	F17D1N9(g)	fatty acid 17:1 n-9	g	
+Fatty acids	F17D1CN8(g)	fatty acid 17:1 cis n-8	g	cis-9-Heptadecenoic acid
+Fatty acids	F17D1N8(g)	fatty acid 17:1 n-8	g	
+Fatty acids	F17D1CN7(g)	fatty acid 17:1 cis n-7	g	
+Fatty acids	F17D1N7(g)	fatty acid 17:1 n-7	g	
+Fatty acids	F17D1N5(g)	fatty acid 17:1 n-5	g	
+Fatty acids	F17D1(g)	fatty acid 17:1	g	Heptadecenoic Acid. A class of monounsaturated fatty acids with 17 carbons
+Fatty acids	F18D1CN11(g)	fatty acid 18:1 cis n-11	g	
+Fatty acids	F18D1TN11(g)	fatty acid 18:1 trans n-11	g	trans-7-Octadecenoic acid
+Fatty acids	F18D1N11(g)	fatty acid 18:1 n-11	g	
+Fatty acids	F18D1CN9(g)	fatty acid 18:1 cis n-9	g	cis-9-Octadecenoic acid. Monounsaturated fatty acid with 18 carbons and cis double bond at the 9th carbon from the methyl end
+Fatty acids	F18D1TN9(g)	fatty acid 18:1 trans n-9	g	trans-9-Octadecenoic acid. Monounsaturated fatty acid with 18 carbons and the double bond in the trans formation at the 9th carbon from the methyl end
+Fatty acids	F18D1N9(g)	fatty acid 18:1 n-9	g	Monounsaturated fatty acid with 18 carbons and double bond at the 9th carbon from the methyl end
+Fatty acids	F18D1TN8(g)	fatty acid 18:1 trans n-8	g	trans-12-Octadecenoic acid. Monounsaturated fatty acid with 18 carbons and the double bond in the trans formation at the 8th carbon from the methyl end
+Fatty acids	F18D1CN7(g)	fatty acid 18:1 cis n-7	g	
+Fatty acids	F18D1TN7(g)	fatty acid 18:1 trans n-7	g	trans-11-Octadecenoic acid. Monounsaturated fatty acid with 18 carbons and the double bond in the trans formation at the 7th carbon from the methyl end
+Fatty acids	F18D1N7(g)	fatty acid 18:1 n-7	g	
+Fatty acids	F18D1CN6(g)	fatty acid 18:1 cis n-6	g	
+Fatty acids	F18D1TN6(g)	fatty acid 18:1 trans n-6	g	trans-12-Octadecenoic acid
+Fatty acids	F18D1CN5(g)	fatty acid 18:1 cis n-5	g	
+Fatty acids	F18D1N5(g)	fatty acid 18:1 n-5	g	
+Fatty acids	F18D1CN4(g)	fatty acid 18:1 cis n-4	g	
+Fatty acids	F18D1CN3(g)	fatty acid 18:1 cis n-3	g	
+Fatty acids	F18D1TN3(g)	fatty acid 18:1 trans n-3	g	
+Fatty acids	F18D1TN2(g)	fatty acid 18:1 trans n-2	g	trans-16-Octadecenoic acid
+Fatty acids	F18D1C(g)	fatty acid 18:1 cis	g	
+Fatty acids	F18D1T(g)	fatty acid 18:1 trans	g	trans-Octadecenoic acid. Monounsaturated fatty acid with 18 carbons and the double bond in the trans formation
+Fatty acids	F18D1(g)	fatty acid 18:1	g	Octadecenoic Acid. A class of monounsaturated fatty acids with 18 carbons
+Fatty acids	F19D1N11(g)	fatty acid 19:1 n-11	g	
+Fatty acids	F19D1N10(g)	fatty acid 19:1 n-10	g	
+Fatty acids	F20D1N12(g)	fatty acid 20:1 n-12	g	
+Fatty acids	F20D1CN11(g)	fatty acid 20:1 n-11	g	
+Fatty acids	F20D1N11(g)	fatty acid 20:1 n-11	g	(9Z)-icos-9-enoic acid or icosenoic Acid n-11. Monounsaturated fatty acid with 20 carbons and the double bond at the 11th carbon from the methyl end
+Fatty acids	F20D1CN9(g)	fatty acid 20:1 cis n-9	g	
+Fatty acids	F20D1C(g)	fatty acid 20:1 cis	g	
+Fatty acids	F20D1N9(g)	fatty acid 20:1 n-9	g	Icosenoic Acid n-9. Monounsaturated fatty acid with 20 carbons and the double bond at the 9th carbon from the methyl end
+Fatty acids	F20D1N8(g)	fatty acid 20:1 n-8	g	
+Fatty acids	F20D1N7(g)	fatty acid 20:1 n-7	g	Icosenoic Acid n-7. Monounsaturated fatty acid with 20 carbons and the double bond at the 7th carbon from the methyl end
+Fatty acids	F20D1T(g)	fatty acid 20:1 trans	g	
+Fatty acids	F20D1(g)	fatty acid 20:1	g	Icosenoic Acid. A class of monounsaturated fatty acids with 20 carbons
+Fatty acids	F22D1N11(g)	fatty acid 22:1 n-11	g	
+Fatty acids	F22D1N9(g)	fatty acid 22:1 n-9	g	Docosenoic Acid n-9. A class of monounsaturated fatty acids with 22 carbons and the double bond at the 9th carbon from the methyl end
+Fatty acids	F22D1N7(g)	fatty acid 22:1 n-7	g	
+Fatty acids	F22D1T(g)	fatty acid 22:1 trans	g	
+Fatty acids	F22D1C(g)	fatty acid 22:1 cis	g	
+Fatty acids	F22D1(g)	fatty acid 22:1	g	Docosenoic Acid. A class of monounsaturated fatty acids with 22 carbons
+Fatty acids	F24D1N11(g)	fatty acid 24:1 n-11	g	
+Fatty acids	F24D1CN9(g)	fatty acid 24:1 cis n-9	g	(15Z)-tetracos-15-enoic acid or Cis-15-Tetracosenoic Acid or cis-Tetracosenoic Acid n-9. Monounsaturated fatty acid with 24 carbons and the double bond at the 9th carbon from the methyl end
+Fatty acids	F24D1N9(g)	fatty acid 24:1 n-9	g	
+Fatty acids	F24D1(g)	fatty acid 24:1	g	Tetracosenoic acid. A class of monounsaturated fatty acids with 24 carbons
+Fatty acids	F16D2N9(g)	fatty acid 16:2 n-9	g	
+Fatty acids	F16D2N7(g)	fatty acid 16:2 n-7	g	Hexadecadienoic Acid n-7. Polyunsaturated fatty acid with 16 carbons and 2 double bonds at the 7th and 10th carbons from the methyl end
+Fatty acids	F16D2N6(g)	fatty acid 16:2 n-6	g	
+Fatty acids	F16D2N4(g)	fatty acid 16:2 n-4	g	Hexadecadienoic Acid n-4. Polyunsaturated fatty acid with 16 carbons and 2 double bonds at the 4th and 7th carbons from the methyl end
+Fatty acids	F16D2(g)	fatty acid 16:2	g	Hexadecadienoic Acid. A polyunsaturated fatty acids with 16 carbons and 2 double bonds
+Fatty acids	F17D2(g)	fatty acid 17:2	g	
+Fatty acids	F18D2C9T11(g)	fatty acid 18:2 n-7 cis9, trans11, conjungated	g	Octadeca-9,11-dienoic Acid. Polyunsaturated fatty acid with 18 carbons and 2 double bonds at the 7th and 9th carbons from the methyl end. The double bond at the 7th carbon is in the trans formation and the double bond at the 9th carbon is in the cis formation. Major isomer of Conjugated linoleic acids (CLA)
+Fatty acids	F18D2T10C12(g)	fatty acid 18:2 n-6 trans10, cis12, conjugated	g	Octadeca-10,12-dienoic Acid. Polyunsaturated fatty acid with 18 carbons and 2 double bonds at the 6th and 8th carbons from the methyl end. The double bond at the 6th carbon is in the cis formation and the double bond at the 8th carbon is in the trans formation. Major isomer of Conjugated linoleic acids (CLA)
+Fatty acids	F18D2TCON(g)	fatty acid 18:2 conjugated cis, trans, position unknown	g	Octadecadienoic_Acid or trans Conjugated Linoleic Acid?? A class of polyunsaturated fatty acids with 18 carbons and 2 double bonds in which the two double bonds are separated by only one single bond. One double bond is in the cis formation and the other is in the trans formation. Unknown position (if n-7 or n-9)
+Fatty acids	F18D2TTN6(g)	fatty acid 18:2 trans, trans n-6	g	
+Fatty acids	F18D2CN6(g)	fatty acid 18:2 cis n-6	g	cis,cis-9,12-Octadecadienoic Acid. Polyunsaturated fatty acid with 18 carbons and 2 double bonds at the 6th and 9th carbons from the methyl end
+Fatty acids	F18D2TN6(g)	fatty acid 18:2 trans n-6	g	Octadecadienoic Acid n-6 trans. Polyunsaturated fatty acid with 18 carbons and 2 double bonds at the 6th and 9th carbons from the methyl end, with one in trans
+Fatty acids	F18D2T(g)	fatty acid 18:2 trans	g	
+Fatty acids	F18D2N6(g)	fatty acid 18:2 n-6	g	
+Fatty acids	F18D2N5(g)	fatty acid 18:2 n-5	g	
+Fatty acids	F18D2N4(g)	fatty acid 18:2 n-4	g	Octadecadienoic Acid n-4. Polyunsaturated fatty acid with 18 carbons and 2 double bonds at the 4th and 7th carbons from the methyl end
+Fatty acids	F18D2(g)	fatty acid 18:2	g	Octadecadienoic Acid. A class of polyunsaturated fatty acids with 18 carbons and 2 double bonds.
+Fatty acids	F20D2N9(g)	fatty acid 20:2 n-9	g	
+Fatty acids	F20D2CN6(g)	fatty acid 20:2 cis n-6	g	cis-Icosadienoic Acid n-6. Polyunsaturated fatty acid with 20 carbons and 2 double bonds at the 6th and 9th carbons from the methyl end
+Fatty acids	F20D2N6(g)	fatty acid 20:2 n-6	g	Icosadienoic Acid n-6. Polyunsaturated fatty acid with 20 carbons and 2 double bonds at the 6th and 9th carbons from the methyl end
+Fatty acids	F20D2C(g)	fatty acid 20:2 cis	g	
+Fatty acids	F20D2(g)	fatty acid 20:2	g	Icosadienoic Acid. A class of polyunsaturated fatty acids with 20 carbons and 2 double bonds
+Fatty acids	F22D2N9(g)	fatty acid 22:2 n-9	g	
+Fatty acids	F22D2CN6(g)	fatty acid 22:2 cis n-6	g	
+Fatty acids	F22D2N6(g)	fatty acid 22:2 n-6	g	
+Fatty acids	F22D2C(g)	fatty acid 22:2 cis	g	
+Fatty acids	F22D2(g)	fatty acid 22:2	g	Docosadienoic Acid. A class of polyunsaturated fatty acids with 22 carbons and 2 double bonds
+Fatty acids	F16D3N6(g)	fatty acid 16:3 n-6	g	
+Fatty acids	F16D3N4(g)	fatty acid 16:3 n-4	g	Hexadecatrienoic Acid n-4. Polyunsaturated fatty acid with 16 carbons and 3 double bonds at the 4th, 7th, and 10th carbons from the methyl end
+Fatty acids	F16D3N3(g)	fatty acid 16:3 n-3	g	Hexadecatrienoic Acid n-3. Polyunsaturated fatty acid with 16 carbons and 3 double bonds at the 3rd, 6th, and 9th carbons from the methyl end
+Fatty acids	F18D3CN6(g)	fatty acid 18:3 cis n-6	g	cis,cis,cis-6,9,12-Octadecatrienoic Acid. Polyunsaturated fatty acid with 18 carbons and 3 cis double bonds at the 6th, 9th and 12th carbons from the methyl end
+Fatty acids	F18D3N6(g)	fatty acid 18:3 n-6	g	
+Fatty acids	F18D3N4(g)	fatty acid 18:3 n-4	g	
+Fatty acids	F18D3CN3(g)	fatty acid 18:3 cis n-3	g	cis,cis,cis-9,12,15-Octadecatrienoic Acid. Polyunsaturated fatty acid with 18 carbons and 3 cis double bonds at the 3rd, 6th, and 9th carbons from the methyl end
+Fatty acids	F18D3TN3(g)	fatty acid 18:3 trans n-3	g	
+Fatty acids	F18D3N3(g)	fatty acid 18:3 n-3	g	9,12,15-Octadecatrienoic Acid. Polyunsaturated fatty acid with 18 carbons and 3 double bonds at the 3rd, 6th, and 9th carbons from the methyl end
+Fatty acids	F18D3(g)	fatty acid 18:3	g	Octadecatrienoic Acid. A class of polyunsaturated fatty acids with 18 carbons and 3 double bonds
+Fatty acids	F20D3N9(g)	fatty acid 20:3 n-9	g	5,8,11-icosatrienoic Acid or icosatrienoic Acid n-9. Polyunsaturated fatty acid with 20 carbons and 3 double bonds at the 9th, 12th, and 15th carbon from the methyl end
+Fatty acids	F20D3N6(g)	fatty acid 20:3 n-6	g	Eicosatrienoic Acid n-6 or homogammalinolenic acid
+Fatty acids	F20D3N3(g)	fatty acid 20:3 n-3	g	Icosatrienoic Acid n-3. Polyunsaturated fatty acid with 20 carbons and 3 double bonds at the 3rd, 6th, and 9th carbons from the methyl end
+Fatty acids	F20D3(g)	fatty acid 20:3	g	Icosatrienoic Acid. A class of polyunsaturated fatty acids with 20 carbons and 3 double bonds
+Fatty acids	F22D3N6(g)	fatty acid 22:3 n-6	g	
+Fatty acids	F22D3N3(g)	fatty acid 22:3 n-3	g	
+Fatty acids	F16D4N3(g)	fatty acid 16:4 n-3	g	
+Fatty acids	F16D4N1(g)	fatty acid 16:4 n-1	g	Hexadecatetraenoic Acid n-1. Polyunsaturated fatty acid with 16 carbons and 4 double bonds at the 1st, 4th, 7th and 10th carbons from the methyl end
+Fatty acids	F16D4(g)	fatty acid 16:4	g	Hexadecatetraenoic Acid. A class of polyunsaturated fatty acids with 16 carbons and 4 double bonds
+Fatty acids	F18D4N6(g)	fatty acid 18:4 n-6	g	
+Fatty acids	F18D4CN3(g)	fatty acid 18:4 cis n-3	g	
+Fatty acids	F18D4N3(g)	fatty acid 18:4 n-3	g	Parinaric Acid n-3. Polyunsaturated fatty acid with 18 carbons and 4 double bonds at the 3rd, 6th, 9th, and 12th carbons from the methyl end
+Fatty acids	F18D4N1(g)	fatty acid 18:4 n-1	g	
+Fatty acids	F18D4(g)	fatty acid 18:4	g	Octadecatetraenoic Acid. A class of fatty acids with 18 carbons and 4 double bonds
+Fatty acids	F20D4CN6(g)	fatty acid 20:4 cis n-6	g	
+Fatty acids	F20D4N6(g)	fatty acid 20:4 n-6	g	5,8,11,14-Icosatetraenoic Acid or icosatetraenoic Acid n-6. Polyunsaturated fatty acid with 20 carbons and 4 double bonds at the 5th, 8th, 11th and 14th carbons from the methyl end
+Fatty acids	F20D4N3(g)	fatty acid 20:4 n-3	g	Icosatetraenoic Acid n-3. Polyunsaturated fatty acid with 20 carbons and 4 double bonds at the 3rd, 6th, 9th, and 12th carbons from the methyl end
+Fatty acids	F20D4(g)	fatty acid 20:4	g	Icosatetraenoic Acid. A class of polyunsaturated fatty acids with 20 carbons and 4 double bonds
+Fatty acids	F22D4N9(g)	fatty acid 22:4 n-9	g	
+Fatty acids	F22D4N6(g)	fatty acid 22:4 n-6	g	
+Fatty acids	F22D4N3(g)	fatty acid 22:4 n-3	g	Docosatetraenoic Acid n-3. Polyunsaturated fatty acid with 22 carbons and 4 double bonds at the 3rd, 6th, 9th and 12th carbons from the methyl end
+Fatty acids	F22D4(g)	fatty acid 22:4	g	Docosatetraenoic Acid. A class of polyunsaturated fatty acids with 22 carbons and 4 double bonds
+Fatty acids	F20D5CN3(g)	fatty acid 20:5 cis n-3	g	
+Fatty acids	F20D5N3(g)	fatty acid 20:5 n-3	g	Icosapentaenoic Acid n-3; EPA. Polyunsaturated fatty acid with 20 carbons and 5 double bonds at the 3rd, 6th, 9th, 12th and 15th carbons from the methyl end
+Fatty acids	F20D5(g)	fatty acid 20:5	g	
+Fatty acids	F21D5N3(g)	fatty acid 21:5 n-3	g	Polyunsaturated fatty acid with 21 carbons and 5 double bonds at the 3rd, 6th, 9th, 12th and 15th carbons from the methyl end
+Fatty acids	F22D5N6(g)	fatty acid 22:5 n-6	g	Docosapentaenoic Acid n-6. Polyunsaturated fatty acid with 22 carbons and 5 double bonds at the 6th, 9th, 12th, 15th and 18th carbons from the methyl end
+Fatty acids	F22D5N3(g)	fatty acid 22:5 n-3	g	Docosapentaenoic Acid n-3. Polyunsaturated fatty acid with 22 carbons and 5 double bonds at the 3rd, 6th, 9th, 12th, and 15th carbon from the methyl end
+Fatty acids	F22D5(g)	fatty acid 22:5	g	Docosapentaenoic Acid. A class of polyunsaturated fatty acids with 22 carbons and 5 double bonds
+Fatty acids	F22D6N6(g)	fatty acid 22:6 n-6	g	
+Fatty acids	F22D6CN3(g)	fatty acid 22:6 cis n-3	g	
+Fatty acids	F22D6N3(g)	fatty acid 22:6 n-3	g	Docosahexaenoic Acid n-3; DHA. Polyunsaturated fatty acid with 22 carbons and 6 double bonds at the 3rd, 6th, 9th, 12th, 15th and 18th carbons from the methyl end
+Fatty acids	F22D6(g)	fatty acid 22:6	g	Docosahexaenoic Acid. A class of polyunsaturated fatty acids with 22 carbons and 6 double bonds
+Fatty acids	F24D6N3(g)	fatty acid 24:6 n-3	g	Tetracosahexaenoic Acid n-3. Polyunsaturated fatty acid with 24 carbons and 6 double bonds at the 3rd, 6th, 9th, 12th, 15th and 18th carbons from the methyl end
+Fatty acids	F16D1N5_A_F16D1N7(g)	fatty acid 16:1 n-5 + fatty acid 16:1 n-7	g	
+Fatty acids	F16D1N7_A_F16D1N9(g)	fatty acid 16:1 n-7 + fatty acid 16:1 n-9	g	
+Fatty acids	F18D1N7_A_F18D1N9(g)	fatty acid 18:1 n-7 + fatty acid 18:1 n-9	g	
+Fatty acids	F20D1N7_A_F20D1N9(g)	fatty acid 20:1 n-7 + fatty acid 20:1 n-9	g	
+Fatty acids	F20D1N9_A_F20D1N11(g)	fatty acid 20:1 n-9 + fatty acid 20:1 n-11	g	
+Fatty acids	F20D4N6_A_F22D1(g)	fatty acid 20:4 n-6 + fatty acid 22:1	g	
+Fatty acids	F22D1N9_A_F22D1N11(g)	fatty acid 22:1 n-9 + fatty acid 22:1 n-11	g	
+Fatty acids	F18D1TN10_A_F18D1TN12(g)	fatty acid 18:1 trans n-10 + fatty acid 18:1 trans n-12	g	
+Fatty acids	F18D1TN4_A_F18D1TN5(g)	fatty acid 18:1 trans n-4 + fatty acid 18:1 trans n-5	g	
+Fatty acids	F20D3N3_A_F20D4N6(g)	fatty acid 20:3 n-3 + fatty acid 20:4 n-6	g	
+Fatty acids	F18D2C9T11_A_F18D2T10C12(g)	fatty acid 18:2 n-7, cis9, trans11, conjugated + fatty acid 18:2 n-6, trans10, cis12, conjugated	g	
+Fatty acids	F20D1N11_A_F20D1N13(g)	fatty acid 20:1 n-11 + fatty acid 20:1 n-13	g	
+Fatty acids	F22D1N11_A_F22D1N13(g)	fatty acid 22:1 n-11 + fatty acid 22:1 n-13	g	
+Fatty acids	FACID(g)	fatty acids, total	g	
+Fatty acids	FAR(g)	fatty acids, remainder	g	
+Fatty acids	FASAT(g)	fatty acids, total saturated	g	
+Fatty acids	FAMS(g)	fatty acids, total monounsaturated	g	
+Fatty acids	FAPU(g)	fatty acids, total polyunsaturated	g	
+Fatty acids	FATRN(g)	fatty acids, total trans	g	
+Fatty acids	FAUN(g)	other fatty acids, not specified	g	
+Fatty acids	FAPUN9(g)	fatty acids, total n-9 polyunsaturated	g	A class of polyunsaturated fatty acids with the first double bond at the 9th carbon from the methyl end
+Fatty acids	FAPUCN9(g)	fatty acids, total n-9 polyunsaturated in cis configuration	g	
+Fatty acids	FAPUN6(g)	fatty acids, total n-6 polyunsaturated	g	A class of polyunsaturated fatty acids with the first double bond at the 6th carbon from the methyl end
+Fatty acids	FAPUCN6(g)	fatty acids, total n-6 polyunsaturated in cis configuration	g	
+Fatty acids	FAPUN3(g)	fatty acids, total n-3 polyunsaturated	g	A class of polyunsaturated fatty acids with the first double bond at the 3rd carbon from the methyl end
+Fatty acids	FAPUCN3(g)	fatty acids, total n-3 polyunsaturated in cis configuration	g	
+Fatty acids	FAPULCCN3(g)	fatty acids, total n-3 long-chain polyunsaturated in cis configuration	g	
+Fatty acids	FAN9(g)	fatty acid, total n-9	g	
+Fatty acids	FAN6(g)	fatty acid, total n-6	g	A class of fatty acids with the first double bond (mono and polyunsaturated FA) at the 6th carbon from the methyl end
+Fatty acids	FAN3(g)	fatty acid, total n-3	g	A class of fatty acids with the first double bond (mono and polyunsaturated FA) at the 3rd carbon from the methyl end
+Fatty acids	FAFRE(g)	fatty acids, total free	g	
+Fat components	DGLY(g)	diglycerides, total	g	
+Fat components	MGLY(g)	monoglycerides, total	g	
+Glycolipids	GLYLIP(g)	glycolipids, total	g	glycolipids, total
+Phospholipids	PHOLIP(g)	phospholipids, total	g	
+Carbohydrates, carbohydrate fractions	CHOAVLDF(g)	carbohydrate, available; calculated by difference	g	This value is calculated: 100 g minus total grams of water, protein, fat, alcohol, ash and dietary fibre; or CHOCDF – dietary fibre
+Carbohydrates, carbohydrate fractions	CHOAVL(g)	carbohydrate, available	g	This value includes the sugars, starch and glycogen
+Carbohydrates, carbohydrate fractions	CHOAVLM(g)	carbohydrate, available; expressed as monosaccharide equivalents	g	This value includes the sugars, starch and glycogen
+Carbohydrates, carbohydrate fractions	CHOAVLO(g)	carbohydrates, available by summation, including oligosaccharides	g	
+Carbohydrates, carbohydrate fractions	CHOAVL-(g)	carbohydrate, available; method unknown or variable	g	
+Carbohydrates, carbohydrate fractions	CHOCDF(g)	carbohydrate, total; calculated by difference	g	This value is calculated: 100 g minus total grams of water, protein, fat, alcohol and ash
+Carbohydrates, carbohydrate fractions	CHO-(g)	carbohydrate; method of determination unknown or variable	g	
+Sugars	SUGAR(g)	sugars, total	g	Sum of free monosaccharides and disaccharides
+Sugars	SUGARM(g)	sugars, total; expressed as monosaccharide equivalents	g	Sum of free monosaccharides and disaccharides expressed in monosaccharide equivalents
+Sugars	SUGRD(g)	sugars, reducing	g	
+Sugars	SUGNRD(g)	sugars, non-reducing	g	
+Sugars	SUGAR-(g)	sugars, total; expression unknown	g	
+Monosaccharides	ARAS(g)	arabinose		
+Monosaccharides	FRUS(g)	fructose	g	D-fructose only; includes only the free monosaccharide
+Monosaccharides	FUCOS(g)	fucose	g	
+Monosaccharides	GALS(g)	galactose	g	
+Monosaccharides	GLUS(g)	glucose	g	D-glucose only; includes only the free monosaccharide
+Monosaccharides	MANS(g)	mannose	g	
+Monosaccharides	RHAS(g)	rhamnose	g	
+Monosaccharides	RIBS(g)	ribose	g	
+Monosaccharides	XYLS(g)	xylose	g	D-xylose only; includes only the free monosaccharide
+Disaccharides	SUCS(g)	sucrose	g	
+Disaccharides	TRES(g)	trehalose	g	
+Disaccharides	MALS(g)	maltose	g	
+Disaccharides	LACS(g)	lactose	g	
+Oligosaccharides	OLSAC(g)	oligosaccharides, total available	g	
+Oligosaccharides	RAFSM(g)	raffinose; expressed as monosaccharide equivalents	g	Trisaccharide
+Oligosaccharides	RAFS(g)	raffinose	g	
+Oligosaccharides	STAS(g)	stachyose	g	
+Oligosaccharides	STASM(g)	stachyose; expressed as monosaccharide equivalents	g	Tetrasacchride
+Oligosaccharides	VERS(g)	verbascose	g	
+Oligosaccharides	GALSD(g)	alpha galactosides	g	
+Polysaccharides	AMYS(g)	amylose	g	
+Polysaccharides	GLYC(g)	glycogen	g	
+Polysaccharides	STARCH(g)	starch, available	g	The sum of all polysaccharides yielding glucose after hydrolysis with suitable enzymes; includes amylose, amylopectin, glycogen, and dextrins
+Polysaccharides	STARCHM(g)	starch, available; expressed as monosaccharide equivalents	g	The sum of all polysaccharides yielding glucose after hydrolysis with suitable enzymes; includes amylose, amylopectin, glycogen, and dextrins
+Polysaccharides	STARES(g)	starch, resistant	g	
+Polysaccharides	STARES3(g)	starch, resistant RS3	g	Resistant starch (RS3): Resistant starch that is formed when starch-containing foods are cooked and cooled such as in bread, cornflakes and cooked-and-chilled potatoes or retrograded high amylose corn
+Polysaccharides	STARCH-(g)	starch, available; expression unknown	g	
+Dietary fibre, fibre, dietary fibre fractions	FIBTG(g)	fibre, total dietary; determined gravimetrically by the AOAC total dietary fibre method (Prosky and similar methods)	g	Sum of non-starch polysaccharides, lignin, part of resistant starch and resistant oligosaccharides. This is equivalent to the sum of <FIBSOL> and <FIBINS>
+Dietary fibre, fibre, dietary fibre fractions	FIBTS(g)	fibre, total dietary; sum of non-starch polysaccharide components and lignin (Southgate colorimetric procedure)	g	Mixture of non-starch polysaccharides, lignin and some resistant starch
+Dietary fibre, fibre, dietary fibre fractions	FIBTGLCS(g)	fibre, total, insoluble and soluble dietary; determined by enzymatic- gravimetric method and liquid chromatography (AOAC 2011.25)	g	
+Dietary fibre, fibre, dietary fibre fractions	FIBND(g)	fibre; determined by neutral detergent method	g	Includes lignin, cellulose, and insoluble hemicellulose
+Dietary fibre, fibre, dietary fibre fractions	FIBAD(g)	fibre; determined by acid detergent method	g	Includes cellulose, lignin, and some hemicelluloses.
+Dietary fibre, fibre, dietary fibre fractions	FIBC(g)	fibre, crude	g	The crude fibre method of fibre analysis is obsolete
+Dietary fibre, fibre, dietary fibre fractions	FIB-(g)	fibre; method of determination unknown or variable	g	
+Dietary fibre, fibre, dietary fibre fractions	NSP(g)	polysaccharides, non-starch (Englyst method)	g	Includes non-starch polysaccharides and excludes lignin, resistant starch and resistant oligosaccharides
+Dietary fibre fractions	FIBINS(g)	fibre, water-insoluble	g	Sum of insoluble components from the AOAC total dietary fibre method; includes primarily lignin, cellulose, and most of the hemicellulose
+Dietary fibre fractions	FIBGLCSINS(g)	fibre, water-insoluble (AOAC 2011.25)	g	
+Dietary fibre fractions	FIBSOL(g)	fibre, water-soluble	g	Sum of soluble components from the AOAC total dietary fibre method; includes algal polysaccharides, gums, pectins, and mucilages
+Dietary fibre fractions	FIBGLCSSOL(g)	fibre, water-soluble (AOAC 2011.25)	g	
+Dietary fibre fractions	PECT(g)	pectin	g	Reflects AOAC or equivalent procedure; polymers of galacturonic acid unspecified
+Dietary fibre fractions	CELLU(g)	cellulose	g	
+Dietary fibre fractions	LIGN(g)	lignin	g	
+Dietary fibre fractions	HEMCEL(g)	hemicellulose	g	Includes hexose and pentose
+Dietary fibre fractions	MUCIL(g)	mucilage	g	
+Dietary fibre fractions	CHITIN(g)	chitin	g	
+Dietary fibre fractions	FIBPEN(g)	pentoses in fietary fibre	g	
+Dietary fibre fractions	GLUFB(g)	glucose in dietary fibre	g	
+Dietary fibre fractions	GALF(b)	galactose in dietary fibre	g	
+Dietary fibre fractions	GLUCNB(g)	betaglucan	g	
+Dietary fibre fractions	PSACNC(g)	polysaccharides, non-cellulosic	g	Includes hemicellulose, pectin, gums, algal polysaccharides, and mucilages
+Dietary fibre fractions	PSACNSI(g)	polysaccharides, non-starch, water-insoluble	g	
+Dietary fibre fractions	PSACNSS(g)	polysaccharides, non-starch, water-soluble	g	
+Dietary fibre fractions	WAX(mg)	wax, total	mg	
+Water	WATER(g)	water	g	Includes all methods except freeze drying
+Water	DM(g)	dry matter	g	
+Ash and other solids	ASH(g)	ash	g	
+Polyols	MANTL(mg)	mannitol	mg	
+Polyols	SORTL(mg)	sorbitol	mg	
+Organic acids	ACEAC(mg)	acetic acid	mg	
+Organic acids	BENAC(mg)	benzoic acid	mg	
+Organic acids	FUMAC(mg)	fumaric acid	mg	
+Organic acids	MALAC(mg)	malic acid	mg	
+Organic acids	OXALAC(mg)	oxalic acid	mg	
+Organic acids	PHYTCPPI(mg)	phytic acid, determined by indirect preciptation	mg	phytic acid, including all inositol phosphates based on phytate phosphorus estimated by indirect precipitation
+Organic acids	PHYTCPPD(mg)	phytic acid, determined by direct preciptation	mg	phytic acid, including all inositol phosphates based on phytate phosphorus estimated by direct precipitation
+Organic acids	PHYTCPP(mg)	phytic acid, calc. from phytate phosphorus, anion exchange method.	mg	phytic acid, including all inositol phosphates based on phytate phosphorus estimated by AOAC 986.11 method
+Organic acids	PHYTC-(mg)	phytic acid, calc. from phytate phosphorus	mg	phytic acid, including all inositol phosphates based on phytate phosphorus; precipitation method unknown
+Organic acids	PPI(mg)	phytate phosphorus, determined by indirect preciptation	mg	
+Organic acids	PPD(mg)	phytate phosphorus, determined by direct preciptation	mg	phytate phosphorus, determined by direct preciptation
+Organic acids	PP-(mg)	phytate phosphorus, method unk.	mg	phytate phosphorus, method unknown or variable
+Organic acids	XP	conv. fact. phosphorus	mg	conversion factor to calculate total phytic acid from phosphorus
+Organic acids	IP3(mg)	Inositol triphosphate	mg	Inositol triphosphate
+Organic acids	IP4(mg)	Inositol tetraphosphate	mg	Inositol tetraphosphate
+Organic acids	IP5(mg)	Inositol pentaphosphate	mg	Inositol pentaphosphate
+Organic acids	IP6(mg)	Inositol hexaphosphate	mg	Inositol hexaphosphate
+Organic acids	IP5_A_IP6(mg)	sum of IP5 and IP6	mg	sum of inositol penta and hexaphosphate
+Organic acids	IP4_A_IP5_A_IP6(mg)	sum of IP4, IP5 and IP6	mg	sum of inositol tetra, penta and hexaphosphate
+Organic acids	IPSUM(mg)	total inositol phosphates (sum of all fractions)	mg	total inositol phosphates, calculated by sum of inositol tri, tetra, penta and hexaphosphate
+Organic acids	PHYT-(mg)	phytic acid, unk.	mg	inositol phosphates, method unknown or variable; expressed as phytic acid
+Organic acids	QUINAC(mg)	quinic acid	mg	
+Organic acids	SALAC(mg)	salicylic acid	mg	
+Organic acids	SHIKAC(mg)	shikimic acid	mg	
+Organic acids	SUCAC(mg)	succinic acid	mg	
+Organic acids	TARAC(mg)	tartaric acid	mg	
+Organic acids	OA(g)	organic acids, total	g	
+Minerals and trace elements	AG(mcg)	silver	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	B(mcg)	boron	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	BRD(mcg)	bromide	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	CA(mg)	calcium	mg	Includes both elemental and ionic forms
+Minerals and trace elements	CLD(mg)	chloride	mg	Includes both elemental and ionic forms
+Minerals and trace elements	CO(mcg)	cobalt	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	CR(mcg)	chromium	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	CS(mcg)	cesium	mcg	
+Minerals and trace elements	CU(mg)	copper	mg	
+Minerals and trace elements	FD(mcg)	flouride	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	FE(mg)	iron, total	mg	Includes elemental and both ionic forms;
+Minerals and trace elements	ID(mcg)	iodine	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	K(mg)	potassium	mg	Includes both elemental and ionic forms
+Minerals and trace elements	MG(mg)	magnesium	mg	Includes both elemental and ionic forms
+Minerals and trace elements	MN(mg)	manganese	mg	Includes both elemental and ionic forms
+Minerals and trace elements	MO(mcg)	molybdenum	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	NA(mg)	sodium	mg	Includes both elemental and ionic forms
+Minerals and trace elements	NACL(mg)	salt	mg	
+Minerals and trace elements	NI(mcg)	nickel	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	P(mg)	phosphorus	mg	Includes both elemental and ionic forms
+Minerals and trace elements	RB(mg)	rubidium	mg	Includes both elemental and ionic forms
+Minerals and trace elements	S(mg)	sulphur	mg	Includes both elemental and ionic forms
+Minerals and trace elements	SE(mcg)	selenium	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	SI(mcg)	silicon	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	SN(mcg)	tin	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	TI(mcg)	titanum	mcg	
+Minerals and trace elements	V(mcg)	vanadium	mcg	Includes both elemental and ionic forms
+Minerals and trace elements	ZN(mg)	zink	mg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	AL(mcg)	aluminium	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	AS(mcg)	arsenic	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	BA(mcg)	barium	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	CD(mcg)	cadmium	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	HG(mcg)	mercury	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	LI(mcg)	lithium	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	NITRA(mg)	nitrates	mg	
+Toxic trace elements and contaminants	NITRI(mg)	nitrites	mg	
+Toxic trace elements and contaminants	PB(mcg)	lead	mcg	Includes both elemental and ionic forms
+Toxic trace elements and contaminants	SR(mcg)	strontium	mcg	
+Vitamin A, retinol	VITA_RAE(mcg)	vitamin A retinol activity equivalent (RAE); calculated by summation of the vitamin A activities of retinol and the active carotenoids	mcg	Total vitamin A in retinol activity equivalent (RAE) = mcg retinol + 1/12 mcg beta-carotene + 1/24 mcg  a-carotene + 1/24 b-cryptoxanthin
+Vitamin A, retinol	VITA(mcg)	vitamin A; calculated by summation of the vitamin A activities of retinol and the active carotenoids	mcg	Total vitamin A = mcg retinol + 1/6 mcg beta-carotene + 1/12 mcg  a-carotene + 1/12 b-cryptoxanthin
+Vitamin A, retinol	RETOL(mcg)	retinol	mcg	All-trans retinol only
+Vitamin A, retinol	RETOL(IU)	retinol	IU	
+Vitamin A, retinol	RETOL13(mcg)	13-cis retinol	mcg	
+Vitamin A, retinol	RETOLDH(mcg)	dehydroretinol	mcg	
+Vitamin A, retinol	RETOLSUM(mcg)	summation, retinol = trans-retinol + cis-retinol	mcg	
+Vitamin A, retinol	VITA-(mcg)	vitamin A; method of determination unknown	mcg	
+Vitamin A, retinol	VITA-(IU)	vitamin A; method unknown or variable	IU	
+Carotenoids	ANTHX(mcg)	antheraxanthin	mcg	
+Carotenoids	ATX(mcg)	astaxanthin	mcg	
+Carotenoids	CAROT(mcg)	carotene, total trans	mcg	All-trans carotene only; determined by analysis or calculation
+Carotenoids	CARTA(mcg)	alpha-carotene	mcg	All-trans alpha-carotene only
+Carotenoids	CARTB(mcg)	beta-carotene	mcg	All-trans beta-carotene only
+Carotenoids	CARTBCIS(mcg)	beta-carotene cis	mcg	
+Carotenoids	CARTBEQ(mcg)	beta-carotene equivalents	mcg	This value is the sum of the beta-carotene plus ½ the quantity of the other carotenoids with vitamin A activity
+Carotenoids	CARTG(mcg)	gamma-carotene	mcg	All-trans gamma-carotene only
+Carotenoids	CARTOID(mcg)	carotenoids, total	mcg	Includes cis and trans carotenoids and non-provitamin Alpha-carotenoids (carotenes, xanthophylls); Retinoids are excluded
+Carotenoids	CRYPX(mcg)	cryptoxanthin, total	mcg	
+Carotenoids	CRYPXA(mcg)	alpha-cryptoxanthin	mcg	
+Carotenoids	CRYPXB(mcg)	beta-cryptoxanthin	mcg	
+Carotenoids	LUTN(mcg)	lutein	mcg	
+Carotenoids	LUTNZEA(mcg)	lutein+zeaxanthin	mcg	
+Carotenoids	LYCPN(mcg)	lycopene	mcg	
+Carotenoids	NEOX(mcg)	neoxanthin	mcg	
+Carotenoids	NEUROSP(mcg)	neurosporene	mcg	
+Carotenoids	VIOLX(mcg)	violaxanthin	mcg	
+Carotenoids	ZEA(mcg)	zeaxanthin	mcg	
+Vitamin D	CHOCAL(mcg)	cholecalciferol (D3)	mcg	Naturally occurring form
+Vitamin D	CHOCAL(IU)	cholecalciferol (D3)	IU	
+Vitamin D	CHOCALOH(mcg)	25-hydroxycholecalciferol	mcg	
+Vitamin D	ERGCAL(mcg)	ergocalciferol (D2)	mcg	
+Vitamin D	VITD(mcg)	vitamin D (D2+D3); sum of ergocalciferol and cholecalciferol	mcg	
+Vitamin D	VITD-(mcg)	vitamin D; method unknown or variable	mcg	
+Vitamin E	VITE(mg)	vitamin E; calculated by summation of the vitamin E activities of the active tocopherols and tocotrienols; expressed as alpha-tocopherol equivalents	mg	VITE = a-tocopherol + 0.4 b-tocopherol + 0.1 g-tocopherol + 0.01 d-tocopherol + 0.3 a-tocotrienol + 0.05 b-tocotrienol + 0.01 g-tocotrienol
+Vitamin E	TOCPHA(mg)	alpha-tocopherol	mg	
+Vitamin E	TOCPHA(IU)	alpha-tocopherol	IU	
+Vitamin E	TOCPHB(mg)	beta-tocopherol	mg	
+Vitamin E	TOCPHG(mg)	gamma-tocopherol	mg	
+Vitamin E	TOCPHD(mg)	delta-tocopherol	mg	
+Vitamin E	TOCPHB_A_TOCPHG(mg)	beta-tocopherol+gamma-tocopherol	mg	
+Vitamin E	TOCTRA(mg)	alpha-tocotrienol	mg	
+Vitamin E	TOCTRB(mg)	beta-tocotrienol	mg	
+Vitamin E	TOCTRD(mg)	delta-tocotrienol	mg	
+Vitamin E	TOCTRG(mg)	gamma-tocotrienol	mg	
+Vitamin E	VITE-(mg)	vitamin E; method or determination unknown or variable	mg	
+Vitamin E	VITE-(IU)	vitamin E; method or determination unknown or variable	IU	
+Vitamin E	VITE-(IU)	vitamin E; method or determination unknown or variable	IU	
+Vitamin K	VITK(mcg)	vitamin K, total	mcg	vitamin K-1 + vitamin K-2
+Vitamin K	VITK1(mcg)	Vitamin K-1	mcg	
+Vitamin K	VITK2(mcg)	Vitamin K-2	mcg	
+Thiamin (vitamin B1)	THIA(mg)	thiamin	mg	
+Thiamin (vitamin B1)	THIA-(mg)	thiamin, unknown	mg	thiamin, unk.
+Thiamin (vitamin B1)	THIAHCL(mg)	vit B1 analysed and expressed as thiamin hydrochloride	mg	
+Riboflavin (vitamin B2)	RIBF(mg)	riboflavin	mg	
+Folate	FOLSUM(mcg)	sum of folate vitamers; determined by HPLC	mcg	Includes mostly tetrahydrofolate, 5-methyltetrahydrofolate, 5-formyltetrahydrofolate, 10-formylfolic acid, 10-formyldihydrofolate and folic acid
+Folate	FOL(mcg)	folate, total	mcg	Microbiological method; includes both conjugated and free folate
+Folate	FOL-(mcg)	folate; method unknown or variable	mcg	
+Folate	FOLFRE(mcg)	folate, free	mcg	
+Folate	FOLFM10(mcg)	10- formylfolic acid	mcg	
+Folate	FOLH4(mcg)	tetrahydrofolate	mcg	
+Folate	FOLH4ME5(mcg)	5-Formyltetrahydrofolate	mcg	
+Folate	FOLH4FM5(mcg)	5-Methyltetrahydrofolate	mcg	
+Niacin	NIAEQ(mg)	niacin equivalents, total	mg	Preformed niacin plus niacin equivalents from tryptophan = niacin + 1/60 tryptophan
+Niacin	NIA(mg)	niacin, preformed	mg	Nicotinic acid + nicotinamide
+Niacin	NIATRP(mg)	niacin equivalents from tryptophan	mg	
+Niacin	NIA-(mg)	niacin; method or form unknown	mg	
+Pantothenic acid	PANTAC(mg)	pantothenic acid	mg	
+Vitamin B6	VITB6A(mg)	vitamin B-6, total; determined by analysis	mg	
+Vitamin B6	VITB6-(mg)	vitamin B-6, method unknown or variable	mg	
+Vitamin B6	VITB6C(mg)	vitamin B-6, calculated	mg	
+Vitamin B6	PYRXN(mg)	pyridoxine	mg	vitamin B-6 alcohol form
+Vitamin B6	PYRXNHCL(mg)	pyridoxine hydrochloride	mg	
+Vitamin B12	VITB12(mcg)	vitamin B-12	mcg	Includes all the active forms of vitamin B-12 in food
+Biotin	BIOT(mcg)	biotin	mcg	
+Vitamin C	VITC(mg)	vitamin C	mg	L-ascorbic acid + L-dehydroascorbic acid
+Vitamin C	ASCL(mg)	L-ascorbic acid	mg	
+Vitamin C	ASCDL(mg)	L-dehydroascorbic acid	mg	
+Vitamin C	VITC-(mg)	vitamin C; method unknown or variable	mg	
+Sterols	STERT(mg)	sterols, total	mg	Non-specific colorimetric method or sum of cholesterol and phytosterols
+Plant sterols	BRASTR(mg)	brassicasterol	mg	
+Plant sterols	CAMT(mg)	campesterol, total	mg	
+Plant sterols	SAPON(mg)	saponins	mg	
+Plant sterols	SITSTR(mg)	sitosterol	mg	Beta-sitosterol only
+Plant sterols	SQUAL(mg)	squalene	mg	
+Plant sterols	STGSTR(mg)	stigmasterol, unspecified	mg	
+Cholesterol	CHOLE(mg)	cholesterol; determined by enzymatic or chromatographic method	mg	
+Cholesterol	CHOL-(mg)	cholesterol; method unknown or variable	mg	
+Cholesterol	CHOLEST(mg)	cholesteryl-ester, total	mg	
+Bioactive constituents	POLYPHENT(mg)	total polyphenolics	mg	
+Flavonoids	ANTCYAN(mcg)	anthocyanidin, total	mcg	
+Flavonoids	FLAVD(mcg)	flavonoids, total	mcg	
+Flavonoids	PAPOLY(mg)	proanthocyanidin polymers (>10mers)	mg	
+Flavanols/flavans	CATEC(mcg)	catechin	mcg	
+Flavanols/flavans	CATECT(mcg)	catechins, total	mcg	
+Flavanols/flavans	EPICATEC(mcg)	epicatechin	mcg	
+Flavanols/flavans	PROCYA(mcg)	procyanidins, total	mcg	A class of flavanols and essentially they are polymer chains of flavonoids as catechins or epigallocatechingallates
+Flavanones	HESPD(mcg)	hesperidin	mcg	Comprised of the flavanone hesperetin and the disaccharide rutinose
+Flavanones	NARING(mcg)	naringenin	mcg	
+Flavones	LUTEOL(mcg)	luteolin	mcg	
+Flavonols	FLAVO(mg)	flavonols, total	mg	
+Flavonols	ISOHA(mcg)	isohamnetin	mcg	
+Flavonols	KAEMF(mcg)	kaempferol	mcg	
+Flavonols	MYRIC(mcg)	myricetin	mg	
+Flavonols	QUERCE(mcg)	quercetin	mcg	
+Flavonols	RUTIN(mcg)	rutin	mcg	
+Tannins	TAN(mg)	tannins, total	mg	
+Tannins	PROANTCYA(mg)	proanthocyanidins (condensed tannins)	mg	
+Phenolic acids	CAFFAC(mg)	caffeic acid	mg	
+Phenolic acids	CHLRAC(mg)	chlorogenic acid	mg	
+Phenolic acids	CINAC(mg)	cinnamic acids	mg	
+Phenolic acids	CITAC(mg)	citric acid	mg	
+Phenolic acids	ELLAC(mg)	ellagic acid	mg	
+Phenolic acids	FERAC(mg)	ferulic acid	mg	
+Phenolic acids	GALAAC(mg)	galacturonic acid	mg	
+Phenolic acids	GALLAC(mg)	gallic acid	mg	
+Phenolic acids	PCHOUAC(mg)	p-coumaric acid	mg	
+Phenolic acids	SINPAC(mg)	sinapic acid	mg	
+Phenolic acids	SYRAC(mg)	syringic acid	mg	
+Phenolic acids	VANAC(mg)	vanillic acid	mg	
+Other bioactive compounds	RESVTROL(mcg)	resveratrol	mcg	
+Choline and derivatives	CHOLN(mg)	choline, total	mg	
+Miscellaneous	DOPN	dopanime	mg	
+Miscellaneous	SOLAA(mg)	alpha-solanine	mg	
+Miscellaneous	GABA(mg)	gamma-aminobutyric acid	mg	
+Miscellaneous	GLYALK(mg)	glycoalkaloids	mg	

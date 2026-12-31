@@ -18,8 +18,10 @@ pdf = ["pypdf"]
 owl = ["owlready2"]
 # AI-assisted free-text extraction — required for content_type: FreeText
 freetext = ["anthropic"]
+# Excel .xls reading — required to add INFOODS tagname .xls files
+xls = ["xlrd"]
 # All optional dependencies
-all = ["pypdf", "owlready2", "anthropic"]
+all = ["pypdf", "owlready2", "anthropic", "xlrd"]
 
 [tool.setuptools]
 py-modules = ["term_harvester"]

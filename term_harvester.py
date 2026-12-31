@@ -392,6 +392,11 @@ from source_postal_code import (
     fetch_postal_code_source,
     match_postal_code,
 )
+from source_infoods import (
+    process_infoods_source,
+    fetch_infoods_source,
+    match_infoods,
+)
 from source_foodon_tables import match_foodon_tables
 from source_freetext import (
     match_freetext,
@@ -1950,6 +1955,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_efsa_foodex2(url, config_file):
             continue
+        if match_infoods(url, config_file):
+            continue
         if match_gs1(url, config_file):
             continue
         if match_postal_code(url, config_file):
@@ -2599,6 +2606,11 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "EFSA_FOODEX2":
             if not _require_source_file(key, "zip"): continue
             process_efsa_foodex2_source(key, source, config_file)
+            continue
+
+        if content_type == "INFOODS":
+            if not _require_source_file(key, "zip"): continue
+            process_infoods_source(key, source, config_file)
             continue
 
         if content_type == "GS1":
@@ -4958,6 +4970,11 @@ def main():
             # sources/{key}.zip; then rebuild YAML.
             if content_type == "EFSA_FOODEX2":
                 fetch_efsa_foodex2_source(key, source, config_file)
+                continue
+            # INFOODS: FAO's tagname files (PART1-5.TXT, TAGREV.xls,
+            # Tagname_new_April_2010.xls) into sources/{key}.zip; then rebuild YAML.
+            if content_type == "INFOODS":
+                fetch_infoods_source(key, source, config_file)
                 continue
             # GS1: the GS1 Web Vocabulary JSON-LD and the newest GPC JSON
             # (GS1's GPC browser API, or the entry's gpc_url) into

@@ -140,6 +140,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[EFSA FoodEx2 food classification](docs/sources/efsa_foodex2.md)** (4,581 food list terms + 29 facets; MTX 17.2)  
   [`EFSA_FOODEX2`](docs/sources/efsa_foodex2.md) — EFSA's FoodEx2 (revision 2) MTX catalogue: `EFSA_FOODEX2_FOOD`, the food list in the exposure hierarchy, and one enum per facet (`EFSA_FOODEX2_F01_Source`, `EFSA_FOODEX2_F28_Process`, ...); values keyed by term code as a CURIE (`foodex2:A01DJ`, prefix a placeholder for now) `is_a` their parent, a different master-hierarchy parent as `mixins`; scope notes as descriptions, implicit facets and catalogue codes as annotations, FAO 3-alpha codes as `asfis:` exact mappings, deprecated terms `status: obsolete`. (`EFSA_FOODEX2` shorthand, EFSA's data standardisation page, the `openefsa/efsa-catalogues` `MTX.ecf` URL, or a saved `MTX.ecf` / `MTX.xml`; pre-download)
 
+- **[FAO/INFOODS food component identifiers (tagnames)](docs/sources/infoods.md)** (932 tags + 166 derived; 1989 list with 2006, 2010 and BioFoodComp4.0 2017 additions)  
+  [`INFOODS`](docs/sources/infoods.md) — FAO/INFOODS tagnames (`PROCNT`, `FAT`, `VITC`) as `INFOODS_Component` (under BioFoodComp4.0's component headings) and `INFOODS_Derived_Component`, keyed `infoods:<TAG>` (stub prefix), description as title, synonyms as `aliases`, recommended unit as UCUM; USDA SR and FDC nutrients as exact mappings from USDA's own Tagname column, ChEBI `meaning` through CDNO when a USDA FDC source is configured; FAO copyright, non-commercial reuse. (`INFOODS` shorthand, FAO's tagnames page or file URLs, or saved `PART1-5.TXT`; the 2006 and 2010 `.xls` lists, no longer at fao.org, from copies of FAO's files in GitHub `nodef/infoods` or saved copies; pre-download)
+
 - **[GS1 food, beverage and tobacco vocabularies](docs/sources/gs1.md)** (GPC Food/Beverage and Tobacco/Cannabis bricks with their attributes; Web Vocabulary 1.16 food properties, nutrients and code lists)  
   [`GS1`](docs/sources/gs1.md) — GS1's Global Product Classification as `GS1_FBT` (segment > family > class > brick, keyed `gpc:<code>`, storage state from the brick name as an annotation) and `GS1_FBT_Attribute` (attribute types with their values); from the GS1 Web Vocabulary, `GS1_Nutrient`, `GS1_FBT_Relation` (the food properties under the class they apply to) and one enum per code list they take (`GS1_AllergenTypeCode`, ...), plus a LinkML slot per food property with its datatype, code-list enum or class as range, and a class per GS1 class; notes on GS1's limits as `comments`. (`GS1` shorthand or a saved `gs1Voc.jsonld`, and a GPC JSON downloaded from the GPC browser; pre-download)
 
@@ -255,6 +258,9 @@ python term_harvester.py -a ASFIS
 
 # Shorthand: EFSA FoodEx2 food classification (exposure hierarchy + facets)
 python term_harvester.py -a EFSA_FOODEX2
+
+# Shorthand: FAO/INFOODS food component identifiers (tagnames)
+python term_harvester.py -a INFOODS
 
 # Shorthand: GS1 Web Vocabulary food properties; then a GPC JSON saved from the GPC browser
 python term_harvester.py -a GS1

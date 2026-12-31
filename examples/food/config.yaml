@@ -588,6 +588,30 @@ sources:
       gpc: https://gs1.org/gpc/
       schema: http://schema.org/
     slots: all
+  INFOODS:
+    title: FAO/INFOODS food component identifiers (tagnames)
+    name: INFOODS
+    version: null
+    content_type: INFOODS
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.fao.org/infoods/infoods/standards-guidelines/food-component-identifiers-tagnames/en/
+    download_date: '2026-12-30'
+    description: "FAO/INFOODS food component identifiers (tagnames), the short codes food composition tables use for nutrients and other food components (PROCNT, FAT, VITC): the 1989 list (Klensin et al., United Nations University) with FAO's 2006 revisions and 2010 additions. INFOODS tagnames are FAO copyright (list first published by the United Nations University, 1989). FAO's terms of use allow copying for private study, research and teaching, or for non-commercial products or services, with acknowledgement of FAO as the source and copyright holder; translation, adaptation and commercial use need FAO's permission (https://www.fao.org/contact-us/terms/en/)."
+    see_also: https://www.fao.org/infoods/infoods/standards-guidelines/food-component-identifiers-tagnames/en/
+    files:
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/PART1.TXT
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/PART2.TXT
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/PART3.TXT
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/PART4.TXT
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/PART5.TXT
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/TAGREV.xls
+      - https://www.fao.org/fileadmin/templates/food_composition/documents/upload/Tagname_new_April_2010.xls
+    prefixes:
+      infoods: https://github.com/ClimateSmartAgCollab/term-harvester/INFOODS/
+      infoods_drvd: https://github.com/ClimateSmartAgCollab/term-harvester/INFOODS_Derived/
+    uses:
+      - USDA_FDC_Reference_Terms
   POSTAL_CODE_CA:
     title: Canadian forward sortation areas
     name: POSTAL_CODE_CA
