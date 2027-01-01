@@ -87,165 +87,165 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 
 ### Biodiversity
 
-- **[Darwin Core Simple Record](docs/sources/darwin_core.md)** (224 slots, 4 enums)  
-  [`TDWG_DWC_Simple`](docs/sources/darwin_core.md) — TDWG flat, standard representation of biodiversity occurrence data with 224 field slots across 10 sections and four closed controlled-vocabulary enumerations. (URL matches `tdwg_dwc_simple.xsd` or `tdwg-dwc-simple.xsd`, pre-download)
+- **[Darwin Core Simple Record](docs/sources/darwin_core.md)** (224 slots, 4 enums)
+  [`TDWG_DWC_Simple`](docs/sources/darwin_core.md) — TDWG flat, standard representation of biodiversity occurrence data with 224 field slots across 10 sections and four closed controlled-vocabulary enumerations.
 
 [↑ Index](#table-of-contents)
 
 ### Soil and Agriculture
 
-- **[AgriFoodData Canada](docs/sources/agrifoodca.md)** (~400 terms)  
-  [`AgriFoodCA`](docs/sources/agrifoodca.md) — Bilingual (EN/FR) agricultural picklist CSVs; add an entire GitHub directory or a single CSV file. (GitHub directory URL for `agrifooddatacanada/picklists_for_schemas`, pre-download; or CSV with first row matching `,title,description,keywords,source`, content-based)
+- **[AgriFoodData Canada](docs/sources/agrifoodca.md)** (~400 terms)
+  [`AgriFoodCA`](docs/sources/agrifoodca.md) — Bilingual (EN/FR) agricultural picklist CSVs; add an entire GitHub directory or a single CSV file.
 
-- **[AGROVOC](docs/sources/agrovoc.md)** (~40,000 terms, subtree on request)  
-  [`AGROVOC`](docs/sources/agrovoc.md) → `OntologyAPI` — FAO multilingual agricultural thesaurus covering farming, food, fisheries, and natural resources. (URL matches `aims.fao.org/aos/agrovoc/{id}`, pre-download)
+- **[AGROVOC](docs/sources/agrovoc.md)** (~40,000 terms, subtree on request)
+  [`AGROVOC`](docs/sources/agrovoc.md) → `OntologyAPI` — FAO multilingual agricultural thesaurus covering farming, food, fisheries, and natural resources.
 
-- **[CANSIS Glossary of Terms in Soil Science](docs/sources/cansis_glossary.md)** (~830 terms)  
-  [`CANSIS_GLOSSARY`](docs/sources/cansis_glossary.md) — Agriculture and Agri-Food Canada soil science glossary with English definitions and French translations. (Exact URL `https://sis.agr.gc.ca/cansis/glossary/`, pre-download)
+- **[CANSIS Glossary of Terms in Soil Science](docs/sources/cansis_glossary.md)** (~830 terms)
+  [`CANSIS_GLOSSARY`](docs/sources/cansis_glossary.md) — Agriculture and Agri-Food Canada soil science glossary with English definitions and French translations.
 
-- **[Canadian System of Soil Classification](docs/sources/cssc.md)** (272 terms)  
-  [`CSSC`](docs/sources/cssc.md) — Third Edition, all three taxonomic levels: 10 Soil Orders, ~31 Great Groups, ~231 Subgroups, with EN/FR bilingual labels and descriptions. (URL from `sis.agr.gc.ca/cansis/taxa/cssc3/` — index page or any chapter page)
+- **[Canadian System of Soil Classification](docs/sources/cssc.md)** (272 terms)
+  [`CSSC`](docs/sources/cssc.md) — Third Edition, all three taxonomic levels: 10 Soil Orders, ~31 Great Groups, ~231 Subgroups, with EN/FR bilingual labels and descriptions.
 
-- **[North American Product Classification System Canada](docs/sources/napcs_canada.md)** (900+ terms)  
-  [`NAPCSCanada`](docs/sources/napcs_canada.md) — Hierarchical product and service code taxonomy. (CSV content with NAPCS-specific column headers)
+- **[North American Product Classification System Canada](docs/sources/napcs_canada.md)** (900+ terms)
+  [`NAPCSCanada`](docs/sources/napcs_canada.md) — Hierarchical product and service code taxonomy.
 
-- **[USDA NASIS Domain Tables](docs/sources/nasis.md)** (10,000+ terms, ~450 enums)  
-  [`NASIS`](docs/sources/nasis.md) — USDA NRCS National Soil Information System domain tables (~450 enumerations) for all categorical soil survey fields. (URL from `nrcs.usda.gov` containing `NASIS` with `.pdf` extension)
+- **[USDA NASIS Domain Tables](docs/sources/nasis.md)** (10,000+ terms, ~450 enums)
+  [`NASIS`](docs/sources/nasis.md) — USDA NRCS National Soil Information System domain tables (~450 enumerations) for all categorical soil survey fields.
 
-- **[Canadian National Soil DataBase](docs/sources/nsdb.md)** (~1,260 combined terms)  
-  [`NSDB`](docs/sources/nsdb.md) (~400 terms), [`NSDBSLC`](docs/sources/nsdb.md) (~120 terms), [`NSDBSLT`](docs/sources/nsdb.md) (~370 terms), [`NSDBSNT`](docs/sources/nsdb.md) (~370 terms) — soil name and layer classification tables (NSDB), Soil Landscapes of Canada polygon classifications (SLC), Soil Layer Table with horizon-level property classifications (SLT), and Soil Name Table with soil series and profile data (SNT). (URLs under `sis.agr.gc.ca/cansis/nsdb/`)
+- **[Canadian National Soil DataBase](docs/sources/nsdb.md)** (~1,260 combined terms)
+  [`NSDB`](docs/sources/nsdb.md) (~400 terms), [`NSDBSLC`](docs/sources/nsdb.md) (~120 terms), [`NSDBSLT`](docs/sources/nsdb.md) (~370 terms), [`NSDBSNT`](docs/sources/nsdb.md) (~370 terms) — soil name and layer classification tables (NSDB), Soil Landscapes of Canada polygon classifications (SLC), Soil Layer Table with horizon-level property classifications (SLT), and Soil Name Table with soil series and profile data (SNT).
 
-- **[USDA NRCS Field Book for Describing and Sampling Soils](docs/sources/nrcs_field_book.md)** (~100 terms, ~15 enums)  
-  [`NRCSSoilFieldBook`](docs/sources/nrcs_field_book.md) — Categorical vocabularies for soil observation records: texture, structure, consistency, reaction, drainage, and others (Ver. 4, November 2024). (Manual config entry required; auto-detection via `-a` not yet implemented)
+- **[USDA NRCS Field Book for Describing and Sampling Soils](docs/sources/nrcs_field_book.md)** (~100 terms, ~15 enums)
+  [`NRCSSoilFieldBook`](docs/sources/nrcs_field_book.md) — Categorical vocabularies for soil observation records: texture, structure, consistency, reaction, drainage, and others (Ver. 4, November 2024).
 
 [↑ Index](#table-of-contents)
 
 ### Food
 
-- **[USDA FoodData Central](docs/sources/usda_fdc.md)** (~470 nutrients, ~4,330 foods, 8 enums)  
-  [`USDA_FDC`](docs/sources/usda_fdc.md) — Foundation Foods CSV release; enumerations: `USDA_FDC_Nutrient` (all FDC nutrients grouped under macronutrient / micronutrient / other food component), `USDA_SR_Nutrient` (the same by legacy SR number), `CDNO_Nutrient` (ChEBI/CDNO view), `USDA_Food_Category` (FDC food categories), `USDA_FDC_Derivation` (derivation codes), `USDA_Single_Taxon_Food` (single-organism foods with FoodOn mappings and ETB table mappings), `USDA_Multi_Component_Food` (multi-component foods named in ETB tables), and `Reference_Variable` (physical variables with UCUM units); also writes Foundation Foods and SR Legacy nutrient, derivation, portion, and household density TSVs into its zip. (URL `fdc.nal.usda.gov/download-datasets`, an `fdc-datasets/FoodData_Central_foundation_food_csv_*.zip` URL, or a local copy; pre-download)
+- **[USDA FoodData Central](docs/sources/usda_fdc.md)** (~470 nutrients, ~4,330 foods, 8 enums)
+  [`USDA_FDC`](docs/sources/usda_fdc.md) — Foundation Foods CSV release; enumerations: `USDA_FDC_Nutrient` (all FDC nutrients grouped under macronutrient / micronutrient / other food component), `USDA_SR_Nutrient` (the same by legacy SR number), `CDNO_Nutrient` (ChEBI/CDNO view), `USDA_Food_Category` (FDC food categories), `USDA_FDC_Derivation` (derivation codes), `USDA_Single_Taxon_Food` (single-organism foods with FoodOn mappings and ETB table mappings), `USDA_Multi_Component_Food` (multi-component foods named in ETB tables), and `Reference_Variable` (physical variables with UCUM units); also writes Foundation Foods and SR Legacy nutrient, derivation, portion, and household density TSVs into its zip.
 
-- **[USDA Food and Nutrient Database for Dietary Studies (FNDDS)](docs/sources/usda_fndds.md)** (5,432 foods, 65 nutrients; 2021-2023)  
-  [`USDA_FNDDS`](docs/sources/usda_fndds.md) — FNDDS as FoodData Central's survey CSV release: `USDA_FNDDS_Food` (the WWEIA food category menu of the `USDA_WWEIA` source with each FNDDS food, `fndds_food:11111000`, under its category; a one-ingredient food's SR Legacy or Foundation Foods ingredient as an exact mapping; FoodOn terms as exact and broad mappings from a shipped SSSOM file (2,562 foods, 568 exact); codes only in older cycles `status: obsolete`) and `USDA_FNDDS_Portion`; also writes nutrient, portion (with household density) and recipe ingredient TSVs into its zip. Public domain. (`USDA_FNDDS` / `FNDDS` shorthand, an `fdc-datasets/FoodData_Central_survey_food_csv_*.zip` URL, or a saved copy, which also adds `USDA_WWEIA` when missing; pre-download)
+- **[USDA Food and Nutrient Database for Dietary Studies (FNDDS)](docs/sources/usda_fndds.md)** (5,432 foods, 65 nutrients; 2021-2023)
+  [`USDA_FNDDS`](docs/sources/usda_fndds.md) — FNDDS as FoodData Central's survey CSV release: `USDA_FNDDS_Food` (every FNDDS food under its WWEIA category; single-ingredient foods linked to their SR Legacy or Foundation Foods ingredient; FoodOn mappings from a shipped SSSOM file, 2,562 foods, 568 exact) and `USDA_FNDDS_Portion`; also writes nutrient, portion (with household density) and recipe ingredient TSVs into its zip. Public domain.
 
-- **[Codex Alimentarius General Standard for Food Additives](docs/sources/codex.md)** (~640 terms)  
-  [`CODEX`](docs/sources/codex.md) — FAO/WHO listing of all internationally permitted additives by food category. (URL from `fao.org/gsfaonline/docs/` or `fao.org/input/download/standards/4/CXS_192`, pre-download)
+- **[Codex Alimentarius General Standard for Food Additives](docs/sources/codex.md)** (~640 terms)
+  [`CODEX`](docs/sources/codex.md) — FAO/WHO listing of all internationally permitted additives by food category.
 
-- **[EU/UK Food Additive E Numbers](docs/sources/e_numbers.md)** (~580 terms)  
-  [`E_NUMBER`](docs/sources/e_numbers.md) — EU/UK food additive E numbers with functional-use annotations, organised by numeric range category, sourced from Wikidata. (URL matches `wikidata.org/wiki/Q207810` or Wikidata SPARQL URL containing `P628`, pre-download)
+- **[EU/UK Food Additive E Numbers](docs/sources/e_numbers.md)** (~580 terms)
+  [`E_NUMBER`](docs/sources/e_numbers.md) — EU/UK food additive E numbers with functional-use annotations, organised by numeric range category, sourced from Wikidata.
 
-- **[Engineering ToolBox food property tables](docs/sources/etb.md)** (3–398 materials per table)  
-  [`ETB`](docs/sources/etb.md), [`ETB_BD`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Food`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Liquid`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Solid`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Water`](docs/sources/etb.md), [`ETB_DENSITY`](docs/sources/etb.md), [`ETB_PH`](docs/sources/etb.md), [`ETB_STORAGE`](docs/sources/etb.md), [`ETB_WATER`](docs/sources/etb.md) — bulk density, specific heat of foods/liquids/solids/water, density, pH, storage conditions, and water content; each an enum of its materials with table values (metric) stored as TSVs. (URL `www.engineeringtoolbox.com/` for any table page, or a saved copy of a table page)
+- **[Engineering ToolBox food property tables](docs/sources/etb.md)** (3–398 materials per table)
+  [`ETB`](docs/sources/etb.md), [`ETB_BD`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Food`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Liquid`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Solid`](docs/sources/etb.md), [`ETB_SHC_Isobaric_Water`](docs/sources/etb.md), [`ETB_DENSITY`](docs/sources/etb.md), [`ETB_PH`](docs/sources/etb.md), [`ETB_STORAGE`](docs/sources/etb.md), [`ETB_WATER`](docs/sources/etb.md) — bulk density, specific heat of foods/liquids/solids/water, density, pH, storage conditions, and water content; each an enum of its materials with table values (metric) stored as TSVs.
 
-- **[FAO ASFIS List of Species for Fishery Statistics Purposes](docs/sources/asfis.md)** (13,965 species items; 2026.1)  
-  [`ASFIS`](docs/sources/asfis.md) — FAO's aquatic species items (fishes, crustaceans, molluscs, aquatic mammals and plants) keyed by their 3-alpha code as a CURIE (`asfis:COD`, prefix FAO's species pages), scientific name as title, English common name in `aliases` and the other languages (fr, es, ar, zh, ru) as locale extensions for the languages the config lists; ASFIS's own hierarchy (functional group > order > family > genus > species, from its taxonomic code) by `is_a`, ISSCAAP groups as `mixins`; NCBITaxon terms as `meaning` (86% of species), with a FoodOn comparison in SSSOM. (`ASFIS` shorthand, the `fao.org/fishery/static/ASFIS/` folder or one of its `ASFIS_sp*.zip` URLs, or a saved copy; pre-download)
+- **[FAO ASFIS List of Species for Fishery Statistics Purposes](docs/sources/asfis.md)** (13,965 species items; 2026.1)
+  [`ASFIS`](docs/sources/asfis.md) — FAO's aquatic species items (fishes, crustaceans, molluscs, aquatic mammals and plants) with scientific and multilingual common names (EN, FR, ES, AR, ZH, RU), taxonomic hierarchy, ISSCAAP group classification, and NCBITaxon cross-references (86% of species); FoodOn comparison in SSSOM.
 
-- **[USDA What We Eat in America (WWEIA) food categories](docs/sources/usda_wweia.md)** (survey cycle 2021-2023; older cycles optional)  
-  [`USDA_WWEIA`](docs/sources/usda_wweia.md) — `USDA_WWEIA_Food_Category`: the WWEIA food categories that every food reported in WWEIA, NHANES (and every FNDDS food code) is sorted into, keyed by their 4-digit number as a CURIE (`wweia:1002`, a term-harvester stub prefix), names from FoodData Central's `wweia_food_category.csv`; group > subgroup > category by `is_a` from ARS's category table PDF (groups and subgroups keyed by name); categories only in older cycles' PDFs kept `status: obsolete`. (`WWEIA` shorthand, ARS's WWEIA Food Categories page, FDC's survey zip URL, or saved copies of the survey zip and the PDF; pre-download)
+- **[USDA What We Eat in America (WWEIA) food categories](docs/sources/usda_wweia.md)** (survey cycle 2021-2023; older cycles optional)
+  [`USDA_WWEIA`](docs/sources/usda_wweia.md) — `USDA_WWEIA_Food_Category`: the food categories that every NHANES food code is sorted into, hierarchical from group through subgroup to category, with optional older survey cycles.
 
-- **[EFSA FoodEx2 food classification](docs/sources/efsa_foodex2.md)** (4,581 food list terms + 29 facets; MTX 17.2)  
-  [`EFSA_FOODEX2`](docs/sources/efsa_foodex2.md) — EFSA's FoodEx2 (revision 2) MTX catalogue: `FOODEX2_FOOD`, the food list in the exposure hierarchy, and one enum per facet (`FOODEX2_F01_Source`, `FOODEX2_F28_Process`, ...); values keyed by term code as a CURIE (`foodex2:A01DJ`, prefix a placeholder for now) `is_a` their parent, a different master-hierarchy parent as `mixins`; scope notes as descriptions, implicit facets and catalogue codes as annotations, FAO 3-alpha codes as `asfis:` exact mappings, deprecated terms `status: obsolete`. (`EFSA_FOODEX2` shorthand, EFSA's data standardisation page, the `openefsa/efsa-catalogues` `MTX.ecf` URL, or a saved `MTX.ecf` / `MTX.xml`; pre-download)
+- **[EFSA FoodEx2 food classification](docs/sources/efsa_foodex2.md)** (4,581 food list terms + 29 facets; MTX 17.2)
+  [`EFSA_FOODEX2`](docs/sources/efsa_foodex2.md) — EFSA's FoodEx2 (revision 2) MTX catalogue: `FOODEX2_FOOD`, the food list in the exposure hierarchy, and one enum per facet (`FOODEX2_F01_Source`, `FOODEX2_F28_Process`, ...); scope notes as descriptions, implicit facets and catalogue codes as annotations, FAO 3-alpha codes as exact mappings to ASFIS.
 
-- **[FAO/INFOODS food component identifiers (tagnames)](docs/sources/infoods.md)** (932 tags + 166 derived; 1989 list with 2006, 2010 and BioFoodComp4.0 2017 additions)  
-  [`INFOODS`](docs/sources/infoods.md) — FAO/INFOODS tagnames (`PROCNT`, `FAT`, `VITC`) as `INFOODS_Component` (under BioFoodComp4.0's component headings) and `INFOODS_Derived_Component`, keyed `infoods:<TAG>` (stub prefix), description as title, synonyms as `aliases`, recommended unit as UCUM; USDA SR and FDC nutrients as exact mappings from USDA's own Tagname column, ChEBI `meaning` through CDNO when a USDA FDC source is configured; FAO copyright, non-commercial reuse. (`INFOODS` shorthand, FAO's tagnames page or file URLs, or saved `PART1-5.TXT`; the 2006 and 2010 `.xls` lists, no longer at fao.org, from copies of FAO's files in GitHub `nodef/infoods` or saved copies; pre-download)
+- **[FAO/INFOODS food component identifiers (tagnames)](docs/sources/infoods.md)** (932 tags + 166 derived; 1989 list with 2006, 2010 and BioFoodComp4.0 2017 additions)
+  [`INFOODS`](docs/sources/infoods.md) — FAO/INFOODS tagnames (`PROCNT`, `FAT`, `VITC`) as `INFOODS_Component` (under BioFoodComp4.0's component headings) and `INFOODS_Derived_Component`, with recommended UCUM units; USDA SR and FDC nutrients as exact mappings, ChEBI cross-references when a USDA FDC source is configured. FAO copyright, non-commercial reuse.
 
-- **[GS1 food, beverage and tobacco vocabularies](docs/sources/gs1.md)** (GPC Food/Beverage and Tobacco/Cannabis bricks with their attributes; Web Vocabulary 1.16 food properties, nutrients and code lists)  
-  [`GS1`](docs/sources/gs1.md) — GS1's Global Product Classification as `GS1_FBT` (segment > family > class > brick, keyed `gpc:<code>`, storage state from the brick name as an annotation) and `GS1_FBT_Attribute` (attribute types with their values); from the GS1 Web Vocabulary, `GS1_Nutrient`, `GS1_FBT_Relation` (the food properties under the class they apply to) and one enum per code list they take (`GS1_AllergenTypeCode`, ...), plus a LinkML slot per food property with its datatype, code-list enum or class as range, and a class per GS1 class; notes on GS1's limits as `comments`. (`GS1` shorthand or a saved `gs1Voc.jsonld`, and a GPC JSON downloaded from the GPC browser; pre-download)
+- **[GS1 food, beverage and tobacco vocabularies](docs/sources/gs1.md)** (GPC Food/Beverage and Tobacco/Cannabis bricks with their attributes; Web Vocabulary 1.16 food properties, nutrients and code lists)
+  [`GS1`](docs/sources/gs1.md) — GS1's Global Product Classification as `GS1_FBT` (segment > family > class > brick, storage state from the brick name) and `GS1_FBT_Attribute` (attribute types with their values); from the GS1 Web Vocabulary, `GS1_Nutrient`, `GS1_FBT_Relation` (food properties under the class they apply to) and one enum per code list, plus a LinkML slot per food property and a class per GS1 class.
 
-- **[NOVA food classification](docs/sources/nova.md)** (4 groups; Monteiro et al. 2019)  
-  [`NOVA`](docs/sources/nova.md) — The four NOVA groups of foods by the extent and purpose of their industrial processing (unprocessed or minimally processed foods, processed culinary ingredients, processed foods, ultra-processed foods), keyed `nova:1` … `nova:4` (stub prefix), with descriptions and examples written from the authors' papers, Open Food Facts' `nova_groups` tags as exact mappings and its names in 33 languages as locale extensions. (`NOVA` shorthand, Open Food Facts' `taxonomies/nova_groups.txt` URL, or a saved copy)
+- **[NOVA food classification](docs/sources/nova.md)** (4 groups; Monteiro et al. 2019)
+  [`NOVA`](docs/sources/nova.md) — The four NOVA groups of foods by the extent and purpose of their industrial processing, with descriptions and examples written from the authors' papers, Open Food Facts tags as exact mappings and names in 33 languages as locale extensions.
 
-- **[Open Food Facts taxonomies](docs/sources/open_food_facts.md)** (34 taxonomies, 32,155 entries; openfoodfacts-server 2026-12-29)  
-  [`OFF`](docs/sources/open_food_facts.md) — the taxonomy files of the Open Food Facts server repository, one enum per file (`OFF_Categories`, `OFF_Ingredients`, `OFF_Additives`, `OFF_Allergens`, `OFF_Labels`, `OFF_NOVA_Groups`, `OFF_Food_Groups`, `OFF_Packaging_Materials`, ...); values keyed by OFF's canonical tag id as a CURIE (`off_categories:yogurts`, prefix the taxonomy's OFF facet page or a taxonomy API stub), English name as title, synonyms as `aliases`, other languages as locale extensions; `is_a` the first parent, other parents `mixins`, parents in other files `broad_mappings`; Wikidata, FoodEx2, GPC and USDA SR Legacy codes as mappings, references to other taxonomies as annotations of keys, other properties as annotations; a slot per OFF product field (combined fields with `any_of`) and an `OFFProduct` class. ODbL. (`OFF` shorthand, `OFF_BEAUTY` / `OFF_PETFOOD` / `OFF_PRODUCT`, the GitHub `taxonomies` folder URL, or a saved folder or zip)
+- **[Open Food Facts taxonomies](docs/sources/open_food_facts.md)** (34 taxonomies, 32,155 entries; openfoodfacts-server 2026-12-29)
+  [`OFF`](docs/sources/open_food_facts.md) — the taxonomy files of the Open Food Facts server repository, one enum per file (`OFF_Categories`, `OFF_Ingredients`, `OFF_Additives`, `OFF_Allergens`, `OFF_Labels`, `OFF_NOVA_Groups`, `OFF_Food_Groups`, `OFF_Packaging_Materials`, ...); multilingual names and synonyms; Wikidata, FoodEx2, GPC and USDA SR Legacy codes as mappings; a slot per OFF product field and an `OFFProduct` class. ODbL.
 
-- **[FoodOn Reference Ingredients](docs/sources/foodon_reference.md)** (~3,900 FoodOn terms)  
-  [`FOODON_REF`](docs/sources/foodon_reference.md) — FoodOn's edit file and imports as the hub for food reference sources: `FOODON_Reference_Food` (FoodOn terms that USDA FDC foods and ETB rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn/USDA mapping sheet keyed by FoodOn term); matches every ETB row, and every USDA food with no exact FoodOn term in the mapping sheet, to FoodOn and keeps the curated results in SSSOM lookup files. (URL or path ending `foodon-edit.ofn`; needs the USDA_FDC and ETB sources)
+- **[FoodOn Reference Ingredients](docs/sources/foodon_reference.md)** (~3,900 FoodOn terms)
+  [`FOODON_REF`](docs/sources/foodon_reference.md) — FoodOn's edit file and imports as the hub for food reference sources: `FOODON_Reference_Food` (FoodOn terms that USDA FDC foods and ETB rows map to, under their FoodOn parents) and `FOODON_FDC_Map` (the FoodOn/USDA mapping sheet keyed by FoodOn term); matches every ETB row and every USDA food to FoodOn, keeping curated results in SSSOM lookup files. Needs the USDA_FDC and ETB sources.
 
-- **[FoodOn reference tables](docs/sources/foodon_tables.md)** (food: ~4,800 rows, ~900 with a FoodOn id; non-food: ~570 rows)  
-  [`reference_table:`](docs/sources/foodon_tables.md) — An option of the FoodOn reference ingredients source: tables of reference values joined on FoodOn, built with it from the USDA FDC and Engineering ToolBox tables (`Food_Table`, `Non_Food_Table` or any named table): rows keyed by FoodOn id, ETB id and NDB id (exact links only; one row per USDA food), columns chosen by variable (`ref_var:ph`, `usda_fdc_nutrient:1003`, `etb:storage_temperature`, a nutrient group) with source precedence, min/max or midpoint, optional narrow links and inheritance from FoodOn parents; a provenance table names each cell's source, and a glossary gives each column's title, definition, unit and source columns.  The non-food table holds the ETB rows that are not food, with their FoodOn and ChEBI terms.  Written to `sources/FOODON_Reference_Ingredient_Tables.zip`. (`-a FOODON_TABLES` adds the block)
+- **[FoodOn reference tables](docs/sources/foodon_tables.md)** (food: ~4,800 rows, ~900 with a FoodOn id; non-food: ~570 rows)
+  [`reference_table:`](docs/sources/foodon_tables.md) — An option of the FoodOn reference ingredients source: tables of reference values joined on FoodOn, built from USDA FDC and ETB data; rows keyed by FoodOn, ETB, and NDB identifiers; columns chosen by variable with source precedence, min/max or midpoint, and inheritance from FoodOn parents; a provenance table and a glossary are included. The non-food table covers ETB rows that are not food.
 
-- **[US Code of Federal Regulations Title 21](docs/sources/us_cfr.md)** (262 food sections by default)  
-  [`US_CFR`](docs/sources/us_cfr.md) Title 21 — Food and Drugs CFR sections; also listed under [Regulatory](#regulatory). (`US_CFR` shorthand for Title 21 as of 2026-12-22, or an `ecfr.gov/api/versioner/v1/structure/<date>/title-<N>.json` URL; pre-download)
+- **[US Code of Federal Regulations Title 21](docs/sources/us_cfr.md)** (262 food sections by default)
+  [`US_CFR`](docs/sources/us_cfr.md) Title 21 — Food and Drugs CFR sections; also listed under [Regulatory](#regulatory).
 
 [↑ Index](#table-of-contents)
 
 ### Health
 
-- **[LOINC (HL7 clinical terminology)](docs/sources/loinc.md)** (varies by entry)  
-  [`LOINC`](docs/sources/loinc.md) (listing page), [`LOINCCodeSystem`](docs/sources/loinc.md) (single code system), [`LOINCValueSet`](docs/sources/loinc.md) (~1,400 typical) — HL7 LOINC clinical observation, lab test, and measurement code systems and value sets. (URL from `terminology.hl7.org` with `.html` extension, or `.json` file with `resourceType: CodeSystem` or `resourceType: ValueSet`)
+- **[LOINC (HL7 clinical terminology)](docs/sources/loinc.md)** (varies by entry)
+  [`LOINC`](docs/sources/loinc.md) (listing page), [`LOINCCodeSystem`](docs/sources/loinc.md) (single code system), [`LOINCValueSet`](docs/sources/loinc.md) (~1,400 typical) — HL7 LOINC clinical observation, lab test, and measurement code systems and value sets.
 
-- **[SNOMED CT (via OLS4)](docs/sources/snomed.md)** (350,000+ terms, subtree on request)  
-  [`SNOMED CT`](docs/sources/snomed.md) → `OntologyAPI` — Comprehensive clinical health terminology covering diseases, procedures, findings, and anatomy. (URL matches `snomed.info/id/{conceptId}`, pre-download)
+- **[SNOMED CT (via OLS4)](docs/sources/snomed.md)** (350,000+ terms, subtree on request)
+  [`SNOMED CT`](docs/sources/snomed.md) → `OntologyAPI` — Comprehensive clinical health terminology covering diseases, procedures, findings, and anatomy.
 
-- **[SNOMED CT (RF2 release files)](docs/sources/snomed_ct.md)** (NCPT: ~1,700 refset members; branches on request)  
-  [`SNOMED_CT`](docs/sources/snomed_ct.md) — Stand-alone SNOMED CT source read from RF2 release files you download through MLDS under a SNOMED CT Affiliate Licence (free in Canada through Canada Health Infoway), apart from the OLS4 one.  Components: the Nutrition Care Process Terminology (NCPT) reference set (1303957004) as `SNOMED_CT_NCPT_Intervention`, `_Diagnosis`, `_Assessment`, `_Environment` (split by SNOMED hierarchy), `_Substance` (nutrients, foods and supplements of Direct substance) and `_Focus` (Has focus, Interprets); any branch as `SNOMED_CT_<conceptId>` with each value's Causative agent and an enum of those agents (e.g. infectious diseases `SNOMED_CT:40733004` with their organisms in `SNOMED_CT_40733004_Causative_Agent`); and any other simple refset (e.g. pan-Canadian value sets) as `SNOMED_CT_REFSET_<refsetId>`; keyed `SNOMED:<conceptId>`, Canadian French as a locale. (`SNOMED_CT`, `SNOMED_CT_NCPT`, `SNOMED_CT:<conceptId>` or `SNOMED_CT_REFSET:<refsetId>` shorthand; RF2 zips in `sources/SNOMED_CT/`)
+- **[SNOMED CT (RF2 release files)](docs/sources/snomed_ct.md)** (NCPT: ~1,700 refset members; branches on request)
+  [`SNOMED_CT`](docs/sources/snomed_ct.md) — Stand-alone SNOMED CT source read from RF2 release files downloaded through MLDS under a SNOMED CT Affiliate Licence (free in Canada through Canada Health Infoway). Components: the Nutrition Care Process Terminology (NCPT) reference set as `SNOMED_CT_NCPT_Intervention`, `_Diagnosis`, `_Assessment`, `_Environment` (split by SNOMED hierarchy), `_Substance` (nutrients, foods and supplements), and `_Focus`; any SNOMED branch as an enum with Causative agent values; and other simple refsets (e.g. pan-Canadian value sets); Canadian French as a locale.
 
 [↑ Index](#table-of-contents)
 
 ### Regulatory
 
-- **[US Code of Federal Regulations](docs/sources/us_cfr.md)** (Title 21: 8,422 sections; 262 food sections by default)  
-  [`US_CFR`](docs/sources/us_cfr.md) — One title for a given date, from the eCFR API: title > chapter > subchapter > part > subpart > section by `is_a`; `include.concepts` picks branches (Title 21 by default: foods of Subchapter B); keys are CURIEs of eCFR's short path (`CFR:21/section-131.110`); sections with a lookup-table row get a plain-language definition and exact wording. Title 21 (Food and Drugs) is also listed under [Food](#food). (`US_CFR` for Title 21 as of 2026-12-22, an `ecfr.gov/api/versioner/v1/structure/<date>/title-<N>.json` URL, or a saved copy; pre-download)
+- **[US Code of Federal Regulations](docs/sources/us_cfr.md)** (Title 21: 8,422 sections; 262 food sections by default)
+  [`US_CFR`](docs/sources/us_cfr.md) — One CFR title for a given date, from the eCFR API: title > chapter > subchapter > part > subpart > section hierarchy; branches selectable by config; sections with a lookup-table row get a plain-language definition and exact wording. Title 21 (Food and Drugs) is also listed under [Food](#food).
 
 [↑ Index](#table-of-contents)
 
 ### Census
 
-- **[Statistics Canada Classifications](docs/sources/statcan.md)** (varies, ~20–7,000+ per classification)  
-  [`STATCAN`](docs/sources/statcan.md) — Classification variable with hierarchical codes from the IMDB concepts portal. (URL from `statcan.gc.ca` containing `p3VD.pl` and `Function=getVD`)
+- **[Statistics Canada Classifications](docs/sources/statcan.md)** (varies, ~20–7,000+ per classification)
+  [`STATCAN`](docs/sources/statcan.md) — Classification variable with hierarchical codes from the IMDB concepts portal.
 
-- **[Statistics Canada Standard Geographical Classification 2021](docs/sources/statcan_sgc.md)** (~5,500 SGC units; +variants)  
-  [`STATCAN_SGC`](docs/sources/statcan_sgc.md) — Regions, provinces and territories, census divisions and census subdivisions by `is_a`, with optional variant units (economic regions, North/South, statistical area classification, census agricultural regions) as further values reached by `mixins`. (The SGC 2021 page `statcan.gc.ca/en/subjects/standard/sgc/2021/...`, or a path to `sgc-cgt-2021-structure-eng.csv`)
+- **[Statistics Canada Standard Geographical Classification 2021](docs/sources/statcan_sgc.md)** (~5,500 SGC units; +variants)
+  [`STATCAN_SGC`](docs/sources/statcan_sgc.md) — Regions, provinces and territories, census divisions and census subdivisions, with optional variant units (economic regions, North/South, statistical area classification, census agricultural regions).
 
-- **[Statistics Canada Census Dictionary Tables](docs/sources/statcan_table.md)** (typically <100 terms)  
-  [`STATCAN_TABLE`](docs/sources/statcan_table.md) — Reference tables such as province/territory abbreviations. (URL from `www12.statcan.gc.ca/.../ref/dict/tab/index-eng.cfm?ID=`)
+- **[Statistics Canada Census Dictionary Tables](docs/sources/statcan_table.md)** (typically <100 terms)
+  [`STATCAN_TABLE`](docs/sources/statcan_table.md) — Reference tables such as province/territory abbreviations.
 
-- **[US Census Bureau Geographic Areas](docs/sources/uscensus_geo.md)** (~3,300 by default; ~240,000 block groups when fully added)  
-  [`USCENSUS_GEO`](docs/sources/uscensus_geo.md) — GEOID codes and names from the cartographic boundary file attribute tables: nation > region > division > state > county > county subdivision, tract > block group by `is_a`; places, districts, CBSAs, CSAs and AIANNH in their own groups; `mixins` to metro areas and congressional districts. No polygons. (`USCENSUS_GEO`, the `census.gov/geo/tiger/GENZyyyy/` folder, a `cb_yyyy_*.zip`, or a folder of them)
+- **[US Census Bureau Geographic Areas](docs/sources/uscensus_geo.md)** (~3,300 by default; ~240,000 block groups when fully added)
+  [`USCENSUS_GEO`](docs/sources/uscensus_geo.md) — GEOID codes and names from the cartographic boundary file attribute tables: nation > region > division > state > county > county subdivision, tract > block group; places, districts, CBSAs, CSAs and AIANNH in their own groups, with linkage to metro areas and congressional districts. No polygons.
 
 [↑ Index](#table-of-contents)
 
 ### Geographic
 
-- **[ISO 3166-2 Country Subdivisions](docs/sources/iso_country.md)** (~14 per country, 5,400+ all countries)  
-  [`ISO_COUNTRY`](docs/sources/iso_country.md) — First-level country subdivisions (provinces, states, territories) fetched via Wikidata SPARQL; grouped by type when two or more distinct types exist. (Shorthand `ISO_COUNTRY_XX` or full OBP URL `iso.org/obp/ui/#iso:code:3166:XX`; pre-download)
+- **[ISO 3166-2 Country Subdivisions](docs/sources/iso_country.md)** (~14 per country, 5,400+ all countries)
+  [`ISO_COUNTRY`](docs/sources/iso_country.md) — First-level country subdivisions (provinces, states, territories) fetched via Wikidata SPARQL; grouped by type when two or more distinct types exist.
 
-- **[GeoNames (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1, ~40,000 ADM2)  
-  [`GeoNamesCountries`, `GeoNamesADM1`, `GeoNamesADM2`, `GeoNamesADM34`, `GeoNamesSettlement`](docs/sources/geonames_geowiki.md) — Flat-file downloads (CC-BY 4.0) keyed by GeoNames numeric ID (`gnf:` URIs); scales to global ADM1/ADM2 without API rate limits.
+- **[GeoNames (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1, ~40,000 ADM2)
+  [`GeoNamesCountries`, `GeoNamesADM1`, `GeoNamesADM2`, `GeoNamesADM34`, `GeoNamesSettlement`](docs/sources/geonames_geowiki.md) — Flat-file downloads (CC-BY 4.0); scales to global ADM1/ADM2 without API rate limits.
 
 - **[GeoWiki / Wikidata (geopolitical vocabulary)](docs/sources/geonames_geowiki.md)** (varies: ~250 countries, ~4,000 ADM1)
-  [`GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement`, `GeoWikiFirstNations`, `GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`](docs/sources/geonames_geowiki.md) — Wikidata SPARQL (CC0) keyed by Wikidata QID (`wd:` URIs); richer semantic interoperability (multilingual labels, ISO codes, GeoNames crosslinks). Includes per-country Indigenous nations and bands (`GeoWikiFirstNations`) and water bodies — oceans, international waterbodies, and per-country rivers and lakes (`GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`).
+  [`GeoWikiCountries`, `GeoWikiADM1`, `GeoWikiADM2`, `GeoWikiSettlement`, `GeoWikiFirstNations`, `GeoWikiOcean`, `GeoWikiWaterbody`, `GeoWikiCountryWaters`](docs/sources/geonames_geowiki.md) — Wikidata SPARQL (CC0); richer semantic interoperability (multilingual labels, ISO codes, GeoNames crosslinks). Includes per-country Indigenous nations and bands (`GeoWikiFirstNations`) and water bodies — oceans, international waterbodies, and per-country rivers and lakes.
 
-- **[Postal codes](docs/sources/postal_code.md)** (Canada: ~1,650 forward sortation areas by default)  
-  [`POSTAL_CODE`](docs/sources/postal_code.md) — A country's postal codes keyed by the code, from GeoNames' postal code files (CC BY) and, for Canada, Statistics Canada's 2021 census FSA list (Open Licence): `POSTAL_CODE_CA` has forward sortation areas (`K1A`) under Canada Post's postal districts (`K` Eastern Ontario) by `is_a`, provinces (`CA-ON`) and places as `mixins`; places are census subdivisions of `STATCAN_SGC` (`STATCAN_SGC:3506008`, matched by CSD title or SGC place name) or Wikidata settlements of a GeoWiki source (`wd:Q1930`), as the entry `uses:`. Full six-character codes (`POSTAL_CODE_CA_FULL`) are opt-in, since Canada Post licenses the full list. (`POSTAL_CODE`, `POSTAL_CODE_<CC>`, `POSTAL_CODE_<CC>_FULL`, a `download.geonames.org/export/zip/` URL, or a saved GeoNames file; pre-download)
+- **[Postal codes](docs/sources/postal_code.md)** (Canada: ~1,650 forward sortation areas by default)
+  [`POSTAL_CODE`](docs/sources/postal_code.md) — A country's postal codes from GeoNames' postal code files (CC BY) and, for Canada, Statistics Canada's 2021 census FSA list (Open Licence): `POSTAL_CODE_CA` has forward sortation areas under postal districts, with provinces and places as cross-references to `STATCAN_SGC` or a GeoWiki source. Full six-character codes (`POSTAL_CODE_CA_FULL`) are opt-in.
 
-- **[Statistics Canada Standard Geographical Classification 2021](docs/sources/statcan_sgc.md)** (~5,500 SGC units; +variants)  
+- **[Statistics Canada Standard Geographical Classification 2021](docs/sources/statcan_sgc.md)** (~5,500 SGC units; +variants)
   [`STATCAN_SGC`](docs/sources/statcan_sgc.md) — Canadian census geography hierarchy: regions, provinces and territories, census divisions and census subdivisions, with optional variant units (economic regions, North/South, SAC, CAR). Also listed under [Census](#census).
 
-- **[US Census Bureau Geographic Areas](docs/sources/uscensus_geo.md)** (~3,300 by default; ~240,000 block groups when fully added)  
-  [`USCENSUS_GEO`](docs/sources/uscensus_geo.md) — GEOID codes and names from US cartographic boundary files: nation > region > division > state > county hierarchy by `is_a`; places, districts, CBSAs, CSAs, and AIANNH in their own groups; `mixins` to metro areas and congressional districts. No polygons. Also listed under [Census](#census).
+- **[US Census Bureau Geographic Areas](docs/sources/uscensus_geo.md)** (~3,300 by default; ~240,000 block groups when fully added)
+  [`USCENSUS_GEO`](docs/sources/uscensus_geo.md) — GEOID codes and names from US cartographic boundary files: nation > region > division > state > county hierarchy; places, districts, CBSAs, CSAs, and AIANNH in their own groups, with linkage to metro areas and congressional districts. No polygons. Also listed under [Census](#census).
 
 [↑ Index](#table-of-contents)
 
 ### General
 
-- **[CRediT (Contributor Roles Taxonomy)](docs/sources/credit.md)** (14 roles)  
-  [`CRediT`](docs/sources/credit.md) — 14-role contributor roles taxonomy for scholarly output attribution, published on Zenodo as a PDF. (URL from `zenodo.org/records/{id}` — bare record URL containing "credit", or a `/files/` path containing "credit" and ".pdf")
+- **[CRediT (Contributor Roles Taxonomy)](docs/sources/credit.md)** (14 roles)
+  [`CRediT`](docs/sources/credit.md) — 14-role contributor roles taxonomy for scholarly output attribution, published on Zenodo as a PDF.
 
-- **[FreeText (Claude AI extraction)](docs/sources/freetext.md)** (varies)  
-  [`FreeText`](docs/sources/freetext.md) — Claude API extraction of picklist enumerations from any human-readable source: URL, inline text, plain-text file, or PDF; useful when no structured vocabulary file exists. (Any HTTP/HTTPS URL passed with `--free_text`, or a local file path / inline string supplied as `--free_text` without a URL)
+- **[FreeText (Claude AI extraction)](docs/sources/freetext.md)** (varies)
+  [`FreeText`](docs/sources/freetext.md) — Claude API extraction of picklist enumerations from any human-readable source: URL, inline text, plain-text file, or PDF; useful when no structured vocabulary file exists.
 
-- **[LinkML schema](docs/sources/linkml.md)** (varies by source)  
-  [`LinkML`](docs/sources/linkml.md) — YAML schema containing one or more named enumerations with permissible values. (`.yaml`/`.yml` file that is a dict containing `enums` or `id`)
+- **[LinkML schema](docs/sources/linkml.md)** (varies by source)
+  [`LinkML`](docs/sources/linkml.md) — YAML schema containing one or more named enumerations with permissible values.
 
-- **[Library of Congress Classification](docs/sources/loc_classification.md)** (~6,600 terms)  
-  [`LOC_CLASSIFICATION`](docs/sources/loc_classification.md) — Subject heading hierarchy spanning all academic disciplines, useful for general topic or domain picklists. (Exact URL `https://www.loc.gov/catdir/cpso/lcco/`)
+- **[Library of Congress Classification](docs/sources/loc_classification.md)** (~6,600 terms)
+  [`LOC_CLASSIFICATION`](docs/sources/loc_classification.md) — Subject heading hierarchy spanning all academic disciplines, useful for general topic or domain picklists.
 
-- **[OBO Ontologies (ENVO, GO, UBERON, ...)](docs/sources/obo_ontologies.md)** (varies, 1,000–40,000+)  
-  [`OntologyAPI`](docs/sources/obo_ontologies.md) — Open Biological and Biomedical Ontologies covering environments, gene functions, anatomical structures, and more. (Bare CURIE `ENVO:00010483`, OBO shorthand `ENVO_00010483`, or OBO IRI `http://purl.obolibrary.org/obo/ENVO_00010483`; pre-download, routed to configured API or OLS4)
+- **[OBO Ontologies (ENVO, GO, UBERON, ...)](docs/sources/obo_ontologies.md)** (varies, 1,000–40,000+)
+  [`OntologyAPI`](docs/sources/obo_ontologies.md) — Open Biological and Biomedical Ontologies covering environments, gene functions, anatomical structures, and more.
 
-- **[OWL ontology](docs/sources/owl.md)** (varies by ontology)  
-  [`OWL`](docs/sources/owl.md) — Web Ontology Language file defining a class hierarchy with properties and formal logical relationships. (URL extension `.owl`, `.ofn`, `.rdf`, `.ttl`, `.n3`; or file contains RDF/OWL content markers)
+- **[OWL ontology](docs/sources/owl.md)** (varies by ontology)
+  [`OWL`](docs/sources/owl.md) — Web Ontology Language file defining a class hierarchy with properties and formal logical relationships.
 
 [↑ Index](#table-of-contents)
 
