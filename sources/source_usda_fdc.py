@@ -1779,6 +1779,115 @@ def _read_single_taxon_rows(path):
     return out
 
 
+_FF_NDB_INDEX = {}      # zip path -> ({NDB number: description}, {FDC id: NDB number})
+_FF_NDB_CHECKED = {}    # (sheet path, zip path) -> (rows, review rows)
+
+
+def _foundation_ndb_index(zip_path):
+    """({NDB number: description}, {FDC id: NDB number}) for the Foundation Foods
+    in *zip_path* (food.csv + foundation_food.csv); ({}, {}) when it has none."""
+    if not zip_path or not os.path.exists(zip_path):
+        return {}, {}
+    if zip_path not in _FF_NDB_INDEX:
+        by_ndb, by_fdc = {}, {}
+        try:
+            with zipfile.ZipFile(zip_path) as z:
+                names = {os.path.basename(n): n for n in z.namelist()}
+                desc = {r["fdc_id"]: r.get("description", "")
+                        for r in _zip_rows(z, names, "food.csv")}
+                for r in _zip_rows(z, names, "foundation_food.csv"):
+                    ndb = (r.get("NDB_number") or "").strip()
+                    if ndb:
+                        by_ndb[ndb] = desc.get(r["fdc_id"], "")
+                        by_fdc[r["fdc_id"]] = ndb
+        except (zipfile.BadZipFile, KeyError, OSError):
+            pass
+        _FF_NDB_INDEX[zip_path] = (by_ndb, by_fdc)
+    return _FF_NDB_INDEX[zip_path]
+
+
+def _ff_label(text):
+    """A food label for comparison: lower case, one space, no "(Includes ...)"."""
+    text = re.sub(r"\(includes foods for usda.*?\)", "", (text or "").lower())
+    return re.sub(r"[\s\u00a0]+", " ", text).strip(" ,")
+
+
+def _check_foundation_ndbs(path, rows, zip_path):
+    """Check the sheet's Foundation Foods rows (db 1) against foundation_food.csv
+    in *zip_path*; return (rows, review rows).
+
+    An FDC id given as ndb_id becomes that food's NDB number.  A row whose
+    ndb_id is not a number, or a number the Foundation file lacks, is left out,
+    since its FoodOn term would otherwise land on another food (SR Legacy may
+    use the number); the warning names the number the file gives that label,
+    if one food has it.  A label that differs from the file's description is
+    only listed in the review table.  Without a Foundation file nothing is
+    checked."""
+    cache_key = (path, zip_path)
+    if cache_key in _FF_NDB_CHECKED:
+        return _FF_NDB_CHECKED[cache_key]
+    by_ndb, by_fdc = _foundation_ndb_index(zip_path)
+    if not by_ndb:
+        _FF_NDB_CHECKED[cache_key] = (rows, [])
+        return rows, []
+    by_label = collections.defaultdict(list)
+    for ndb, desc in by_ndb.items():
+        by_label[_ff_label(desc)].append(ndb)
+
+    def review(ndb, row, reason):
+        return {"ndb_id": ndb, "object_label": _st_col(row, "object_label"),
+                "foodon_id": _st_col(row, "subject:id", "subject_id").strip(),
+                "subject_label": "", "match_type": "", "slot": "", "reason": reason}
+
+    kept, notes, dropped, renumbered, relabel = [], [], [], [], 0
+    for row in rows:
+        if not _st_col(row, "db").startswith("1"):
+            kept.append(row)
+            continue
+        raw = _st_col(row, "ndb_id").strip()
+        if not raw:
+            kept.append(row)
+            continue
+        label = _st_col(row, "object_label")
+        nkey = _ndb_key(raw)
+        if nkey and nkey not in by_ndb and nkey in by_fdc:
+            row = dict(row)
+            for k in row:
+                if k.lower().startswith("ndb_id"):
+                    row[k] = by_fdc[nkey]
+            renumbered.append(f"{nkey} -> {by_fdc[nkey]} ({label})")
+            notes.append(review(by_fdc[nkey], row,
+                                f"sheet gives FDC id {nkey} as ndb_id; read as NDB number "
+                                f"{by_fdc[nkey]} (foundation_food.csv)"))
+            nkey = by_fdc[nkey]
+        if not nkey or nkey not in by_ndb:
+            hits = by_label.get(_ff_label(label), [])
+            hint = f"; foundation_food.csv gives this label NDB number {hits[0]}" \
+                if len(hits) == 1 else ""
+            why = "is not a number" if not nkey else "is not in foundation_food.csv"
+            dropped.append(f"{raw!r} ({label}{hint and ', use ' + hits[0]})")
+            notes.append(review(nkey or raw, row,
+                                f"Foundation Foods ndb_id {raw!r} {why}; row left out{hint}"))
+            continue
+        if _ff_label(label) != _ff_label(by_ndb[nkey]):
+            relabel += 1
+            notes.append(review(nkey, row, f"label differs from foundation_food.csv: "
+                                           f"{by_ndb[nkey]}"))
+        kept.append(row)
+    if renumbered:
+        print(f"  Note: {len(renumbered)} Foundation Foods rows of {path} give the FDC id "
+              f"as ndb_id; read as NDB number: {'; '.join(renumbered)}")
+    if dropped:
+        print(f"  Warning: {len(dropped)} Foundation Foods rows of {path} left out, their "
+              f"ndb_id is not a Foundation Foods NDB number in {zip_path}: "
+              f"{'; '.join(dropped)}", file=sys.stderr)
+    if relabel:
+        print(f"  Note: {relabel} Foundation Foods rows of {path} have a label other than "
+              f"the food's description in foundation_food.csv (listed in the review table)")
+    _FF_NDB_CHECKED[cache_key] = (kept, notes)
+    return kept, notes
+
+
 def _st_col(row, *names):
     for n in names:
         for k, v in row.items():
@@ -1968,8 +2077,9 @@ def _build_usda_single_taxon(key, source, zip_path):
         print(f"  Warning: {path} has no ndb_id column; USDA_Single_Taxon_Food skipped",
               file=sys.stderr)
         return None, None, []
+    rows, ff_review = _check_foundation_ndbs(path, rows, zip_path)
 
-    foods, other, review = {}, {}, []
+    foods, other, review = {}, {}, list(ff_review)
     counts = {"multi": 0, "uncertain": 0, "no_level": 0, "no_ndb": 0}
     for row in rows:
         level_raw = _st_col(row, "single taxon")
@@ -2157,7 +2267,7 @@ def _build_usda_multi_component(key, source, zip_path):
                    for x in (ids or [])]
             for slot, ids in (maps or {}).items() if slot in _SINGLE_TAXON_SLOTS}
 
-    rows = _read_single_taxon_rows(path)
+    rows, _ff_review = _check_foundation_ndbs(path, _read_single_taxon_rows(path), zip_path)
     level0 = {_ndb_key(_st_col(r, "ndb_id")) for r in rows
               if _st_level(_st_col(r, "single taxon")) == 0}
 

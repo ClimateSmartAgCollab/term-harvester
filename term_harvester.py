@@ -417,6 +417,11 @@ from source_nova import (
     fetch_nova_source,
     match_nova,
 )
+from source_wikidata_cultivars import (
+    process_wikidata_cultivars_source,
+    fetch_wikidata_cultivars_source,
+    match_wikidata_cultivars,
+)
 from source_foodon_tables import match_foodon_tables
 from source_freetext import (
     match_freetext,
@@ -1990,6 +1995,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_nova(url, config_file):
             continue
+        if match_wikidata_cultivars(url, config_file):
+            continue
         if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
@@ -2676,6 +2683,14 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         # Food Facts' names in other languages) is optional.
         if content_type == "NOVA":
             process_nova_source(key, source, config_file, locales=locales)
+            continue
+
+        # WIKIDATA_CULTIVARS: Wikidata's cultivars, fetched by -a/-f into
+        # sources/{key}.zip with FoodOn's sssom_taxonomy.tsv; -c also writes
+        # the FoodOn draft rows and checks.
+        if content_type == "WIKIDATA_CULTIVARS":
+            if not _require_source_file(key, "zip"): continue
+            process_wikidata_cultivars_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "FreeText":
@@ -5063,6 +5078,12 @@ def main():
             # other languages) into sources/{key}.zip; then rebuild YAML.
             if content_type == "NOVA":
                 fetch_nova_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # WIKIDATA_CULTIVARS: Wikidata's cultivars (query service) and
+            # FoodOn's sssom_taxonomy.tsv into sources/{key}.zip; then rebuild.
+            if content_type == "WIKIDATA_CULTIVARS":
+                fetch_wikidata_cultivars_source(key, source, config_file,
+                                                locales=locales_cfg)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":

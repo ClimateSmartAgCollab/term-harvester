@@ -243,8 +243,20 @@ Each food's key is its `ndb_id` (the NDB number) as a `usda_ndb` CURIE,
 for the same food, which shares the CURIE; a Foundation Foods food whose
 number SR Legacy uses for a different food (`FF_NDB_CLASHES` in
 `source_usda_fdc.py`: 9501 honeycrisp apple, 11243 raw portabella, 20140
-spelt flour) is `usda_ndb:9501FF`.  Its
-`title` the curated `object_label` (which corrects some USDA names).  Foods are
+spelt flour) is `usda_ndb:9501FF`.
+
+The sheet's Foundation Foods rows (`db` 1) are checked against
+`foundation_food.csv` in the Foundation Foods zip.  An FDC id given as
+`ndb_id` (1750351) is read as that food's NDB number (100258).  A row whose
+`ndb_id` is not a number, or not a Foundation Foods NDB number, is left out
+with a warning, since SR Legacy may use the number for another food (1129 is
+SR Legacy's hard-boiled egg); the warning names the number that
+`foundation_food.csv` gives the row's label, when one food has it.  A label
+that differs from the Foundation Foods description is listed in the review
+table only.  Without a Foundation Foods zip nothing is checked.
+
+Each food's
+`title` is the curated `object_label` (which corrects some USDA names).  Foods are
 grouped with `is_a` under their USDA food category, the sheet's
 `object_category`.  Those names are the FDC food category names, matched
 without regard to case, so each category value is keyed by its FDC category
