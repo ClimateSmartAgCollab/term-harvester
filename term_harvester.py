@@ -417,6 +417,11 @@ from source_nova import (
     fetch_nova_source,
     match_nova,
 )
+from source_eu_quality_schemes import (
+    process_eu_quality_schemes_source,
+    fetch_eu_quality_schemes_source,
+    match_eu_quality_schemes,
+)
 from source_wikidata_cultivars import (
     process_wikidata_cultivars_source,
     fetch_wikidata_cultivars_source,
@@ -2000,6 +2005,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_nova(url, config_file):
             continue
+        if match_eu_quality_schemes(url, config_file):
+            continue
         if match_wikidata_cultivars(url, config_file):
             continue
         if match_eppo(url, config_file):
@@ -2690,6 +2697,13 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         # Food Facts' names in other languages) is optional.
         if content_type == "NOVA":
             process_nova_source(key, source, config_file, locales=locales)
+            continue
+
+        # EU_FOOD_QUALITY_SCHEMES: the schemes are written into the module;
+        # the eAmbrosia register copies in the zip give EU_PDO/PGI/TSG.
+        if content_type == "EU_FOOD_QUALITY_SCHEMES":
+            process_eu_quality_schemes_source(key, source, config_file,
+                                              locales=locales)
             continue
 
         # WIKIDATA_CULTIVARS: Wikidata's cultivars, fetched by -a/-f into
@@ -5092,6 +5106,11 @@ def main():
             # other languages) into sources/{key}.zip; then rebuild YAML.
             if content_type == "NOVA":
                 fetch_nova_source(key, source, config_file, locales=locales_cfg)
+                continue
+            # EU_FOOD_QUALITY_SCHEMES: eAmbrosia's API (v2 pages and v1)
+            # into sources/{key}.zip; then rebuild YAML.
+            if content_type == "EU_FOOD_QUALITY_SCHEMES":
+                fetch_eu_quality_schemes_source(key, source, config_file)
                 continue
             # WIKIDATA_CULTIVARS: Wikidata's cultivars (query service) and
             # FoodOn's sssom_taxonomy.tsv into sources/{key}.zip; then rebuild.

@@ -673,6 +673,19 @@ sources:
       - OFF_Brands
       - OFF_Units
       - OFF_Sizes
+  EU_FOOD_QUALITY_SCHEMES:
+    title: EU food quality schemes
+    name: EU_FOOD_QUALITY_SCHEMES
+    version: null
+    content_type: EU_FOOD_QUALITY_SCHEMES
+    file_format: zip
+    reachable_from:
+      source_ontology: https://webgate.ec.europa.eu/eambrosia-api/api/geographical-indications
+    download_date: '2027-01-02'
+    description: "EU food quality schemes: the European Union's protected designations of origin (PDO), protected geographical indications (PGI, and GI for spirit drinks), traditional specialities guaranteed (TSG), optional quality terms (mountain product, product of island farming), the outermost regions' logo and organic labelling terms, with the names registered in eAmbrosia, the Union register of geographical indications."
+    see_also:
+      - https://agriculture.ec.europa.eu/farming/geographical-indications-and-quality-schemes/geographical-indications-and-quality-schemes-explained_en
+      - https://ec.europa.eu/agriculture/eambrosia/geographical-indications-register/
   POSTAL_CODE_CA:
     title: Canadian forward sortation areas
     name: POSTAL_CODE_CA
