@@ -422,6 +422,11 @@ from source_wikidata_cultivars import (
     fetch_wikidata_cultivars_source,
     match_wikidata_cultivars,
 )
+from source_eppo import (
+    process_eppo_source,
+    fetch_eppo_source,
+    match_eppo,
+)
 from source_foodon_tables import match_foodon_tables
 from source_freetext import (
     match_freetext,
@@ -1185,10 +1190,10 @@ def build_schema(schema_file="schema.yaml", config_file=MENU_CONFIG, keys=None):
 
             minus = source.get("minus") or {}
             # OWL minus/include.concepts are OWL class-label filters applied at -c time
-            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's, USDA_WWEIA's, USDA_FNDDS's and OFF's are value keys applied at -c time; they
+            # by owlready2, and US_CFR's, ASFIS's, EFSA_FOODEX2's, POSTAL_CODE's, SNOMED_CT's, USDA_WWEIA's, USDA_FNDDS's, OFF's and EPPO's are value keys applied at -c time; they
             # have no meaning at -b time (enum keys are source keys, not class labels
             # or branches), so clear them here to avoid spurious filtering/warnings.
-            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA", "USDA_FNDDS", "OFF")
+            _is_owl = source.get("content_type") in ("OWL", "US_CFR", "ASFIS", "EFSA_FOODEX2", "POSTAL_CODE", "SNOMED_CT", "USDA_WWEIA", "USDA_FNDDS", "OFF", "EPPO")
             minus_concepts = set() if _is_owl else keys_from_minus(minus.get("concepts"))
             minus_pvs = keys_from_minus(minus.get("permissible_values"))
             minus_status = keys_from_minus(minus.get("status"))
@@ -1997,6 +2002,8 @@ def add_source(urls, config_file=MENU_CONFIG, free_text=None):
             continue
         if match_wikidata_cultivars(url, config_file):
             continue
+        if match_eppo(url, config_file):
+            continue
         if match_statcan_catalog(url, config_file):
             continue
         if match_iso_country_code(url, config_file):
@@ -2691,6 +2698,13 @@ def process_sources(source_keys=None, config_file=MENU_CONFIG, debug=False):
         if content_type == "WIKIDATA_CULTIVARS":
             if not _require_source_file(key, "zip"): continue
             process_wikidata_cultivars_source(key, source, config_file, locales=locales)
+            continue
+
+        # EPPO: EPPO Codes downloads (SQLite, Bayer flat files, XML Access)
+        # and EPPO Global Database API answers stored in sources/{key}.zip.
+        if content_type == "EPPO":
+            if not _require_source_file(key, "zip"): continue
+            process_eppo_source(key, source, config_file, locales=locales)
             continue
 
         if content_type == "FreeText":
@@ -5084,6 +5098,11 @@ def main():
             if content_type == "WIKIDATA_CULTIVARS":
                 fetch_wikidata_cultivars_source(key, source, config_file,
                                                 locales=locales_cfg)
+                continue
+            # EPPO: saved EPPO Codes downloads (files:) re-stored, pest lists,
+            # hosts and codes: from the EPPO API ($EPPO_API_KEY); then rebuild.
+            if content_type == "EPPO":
+                fetch_eppo_source(key, source, config_file, locales=locales_cfg)
                 continue
             # TDWG_DWC_Simple: check live XSD for version/field changes, regenerate diagram.
             if content_type == "TDWG_DWC_Simple":

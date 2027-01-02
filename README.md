@@ -106,6 +106,9 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[Canadian System of Soil Classification](docs/sources/cssc.md)** (272 terms)  
   [`CSSC`](docs/sources/cssc.md) — Third Edition, all three taxonomic levels: 10 Soil Orders, ~31 Great Groups, ~231 Subgroups, with EN/FR bilingual labels and descriptions. (URL from `sis.agr.gc.ca/cansis/taxa/cssc3/` — index page or any chapter page)
 
+- **[EPPO Codes and pest lists](docs/sources/eppo.md)** (~99,000 EPPO codes for plants, pests and pathogens; regulated pest lists on request)  
+  [`EPPO`](docs/sources/eppo.md) — The European and Mediterranean Plant Protection Organization's EPPO Codes as `EPPO_Plant`, `EPPO_Animal`, `EPPO_Microorganism` and `EPPO_Non_Taxonomic`, keyed `eppo:<code>` (`eppo:SOLTU`, the code's EPPO Global Database page), preferred name as title, Latin synonyms and English common names as `aliases`, other languages as locale extensions, taxonomic parent by `is_a`, deactivated codes `status: obsolete`, NCBITaxon terms as `meaning` by name match; pest lists (EPPO A1/A2, EU, a country's) from the EPPO Global Database API as `EPPO_List_<list>`, pests under the list's sections with their hosts as annotations. EPPO Codes Open Data Licence. (`EPPO` shorthand or an `eppo.int` address for the entry; the EPPO Codes download from data.eppo.int (SQLite, Bayer flat files or XML Access), saved with your free EPPO account, added with `-a <file>`; an `EPPO_API_KEY` for the lists and hosts)
+
 - **[North American Product Classification System Canada](docs/sources/napcs_canada.md)** (900+ terms)  
   [`NAPCSCanada`](docs/sources/napcs_canada.md) — Hierarchical product and service code taxonomy. (CSV content with NAPCS-specific column headers)
 
