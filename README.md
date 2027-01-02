@@ -167,8 +167,8 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 - **[FoodOn reference tables](docs/sources/foodon_tables.md)** (food: ~4,800 rows, ~900 with a FoodOn id; non-food: ~570 rows)  
   [`reference_table:`](docs/sources/foodon_tables.md) — An option of the FoodOn reference ingredients source: tables of reference values joined on FoodOn, built with it from the USDA FDC and Engineering ToolBox tables (`Food_Table`, `Non_Food_Table` or any named table): rows keyed by FoodOn id, ETB id and NDB id (exact links only; one row per USDA food), columns chosen by variable (`ref_var:ph`, `usda_fdc_nutrient:1003`, `etb:storage_temperature`, a nutrient group) with source precedence, min/max or midpoint, optional narrow links and inheritance from FoodOn parents; a provenance table names each cell's source, and a glossary gives each column's title, definition, unit and source columns.  The non-food table holds the ETB rows that are not food, with their FoodOn and ChEBI terms.  Written to `sources/FOODON_Reference_Ingredient_Tables.zip`. (`-a FOODON_TABLES` adds the block)
 
-- **[US Code of Federal Regulations Title 21](docs/sources/us_cfr.md)** (262 food sections by default)  
-  [`US_CFR`](docs/sources/us_cfr.md) Title 21 — Food and Drugs CFR sections; also listed under [Regulatory](#regulatory). (`US_CFR` shorthand for Title 21 as of 2026-12-22, or an `ecfr.gov/api/versioner/v1/structure/<date>/title-<N>.json` URL; pre-download)
+- **[US Code of Federal Regulations food standards](docs/sources/us_cfr.md)** (by default 262 FDA food sections in Title 21, 67 FSIS meat and poultry sections in Title 9, 16 TTB wine, spirits and malt beverage sections in Title 27)
+  [`US_CFR`](docs/sources/us_cfr.md) Titles 21, 9 and 27 — food standards of identity and definitions as CFR sections, one enum per title; also listed under [Regulatory](#regulatory). (`US_CFR` and `US_CFR_FOOD` both invoke this bundle)
 
 [↑ Index](#table-of-contents)
 
@@ -187,8 +187,8 @@ When a schema includes Darwin Core alongside enumeration sources, the `slots: al
 
 ### Regulatory
 
-- **[US Code of Federal Regulations](docs/sources/us_cfr.md)** (Title 21: 8,422 sections; 262 food sections by default)  
-  [`US_CFR`](docs/sources/us_cfr.md) — One title for a given date, from the eCFR API: title > chapter > subchapter > part > subpart > section by `is_a`; `include.concepts` picks branches (Title 21 by default: foods of Subchapter B); keys are CURIEs of eCFR's short path (`CFR:21/section-131.110`); sections with a lookup-table row get a plain-language definition and exact wording. Title 21 (Food and Drugs) is also listed under [Food](#food). (`US_CFR` for Title 21 as of 2026-12-22, an `ecfr.gov/api/versioner/v1/structure/<date>/title-<N>.json` URL, or a saved copy; pre-download)
+- **[US Code of Federal Regulations](docs/sources/us_cfr.md)** (Title 21: 8,422 sections; by default the food sections of Titles 21, 9 and 27)
+  [`US_CFR`](docs/sources/us_cfr.md) — One CFR title for a given date, from the eCFR API: title > chapter > subchapter > part > subpart > section hierarchy; branches selectable by config; sections with a lookup-table row get a plain-language definition and exact wording. The `US_CFR` / `US_CFR_FOOD` shorthand adds the food standards bundle (Titles 21, 9 and 27). The food standards are also listed under [Food](#food).
 
 [↑ Index](#table-of-contents)
 
@@ -265,7 +265,7 @@ Install dependencies before first use — see [Python code notes](#python-code-n
 ```bash
 # 1. Add sources — -a accepts shorthands, full URLs, or local files:
 
-# Shorthand: US Code of Federal Regulations Title 21 (food sections by default)
+# Shorthand: US Code of Federal Regulations Titles 21, 9 and 27 (food sections by default)
 python term_harvester.py -a US_CFR
 
 # Shorthand: FAO ASFIS aquatic species list (fishes, crustaceans, molluscs, ...)

@@ -742,6 +742,74 @@ sources:
         - CFR:21/part-168/subpart-B
         - CFR:21/part-169/subpart-B
         - CFR:21/section-131.25
+  US_CFR_9_2026_12_22:
+    title: 'US CFR Title 9: Animals and Animal Products (2026-12-22)'
+    name: US_CFR_9_2026_12_22
+    version: '2026-12-22'
+    content_type: US_CFR
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.ecfr.gov/api/versioner/v1/structure/2026-12-22/title-9.json
+    description: US Code of Federal Regulations Title 9 (Animals and Animal Products) from the eCFR structure of 2026-12-22.
+    include:
+      concepts:
+        - CFR:9/part-319/subpart-B
+        - CFR:9/part-319/subpart-C
+        - CFR:9/part-319/subpart-D
+        - CFR:9/part-319/subpart-E
+        - CFR:9/part-319/subpart-F
+        - CFR:9/part-319/subpart-G
+        - CFR:9/part-319/subpart-K
+        - CFR:9/part-319/subpart-L
+        - CFR:9/part-319/subpart-M
+        - CFR:9/part-319/subpart-N
+        - CFR:9/part-319/subpart-P
+        - CFR:9/part-319/subpart-Q
+        - CFR:9/part-319/subpart-R
+        - CFR:9/part-319/subpart-U
+        - CFR:9/section-319.5
+        - CFR:9/section-381.156
+        - CFR:9/section-381.157
+        - CFR:9/section-381.158
+        - CFR:9/section-381.159
+        - CFR:9/section-381.160
+        - CFR:9/section-381.161
+        - CFR:9/section-381.162
+        - CFR:9/section-381.163
+        - CFR:9/section-381.164
+        - CFR:9/section-381.165
+        - CFR:9/section-381.166
+        - CFR:9/section-381.167
+        - CFR:9/section-381.170
+        - CFR:9/section-381.171
+        - CFR:9/section-381.173
+  US_CFR_27_2026_12_22:
+    title: 'US CFR Title 27: Alcohol, Tobacco Products and Firearms (2026-12-22)'
+    name: US_CFR_27_2026_12_22
+    version: '2026-12-22'
+    content_type: US_CFR
+    file_format: zip
+    reachable_from:
+      source_ontology: https://www.ecfr.gov/api/versioner/v1/structure/2026-12-22/title-27.json
+    description: US Code of Federal Regulations Title 27 (Alcohol, Tobacco Products and Firearms) from the eCFR structure of 2026-12-22.
+    include:
+      concepts:
+        - CFR:27/section-4.21
+        - CFR:27/section-5.142
+        - CFR:27/section-5.143
+        - CFR:27/section-5.144
+        - CFR:27/section-5.145
+        - CFR:27/section-5.146
+        - CFR:27/section-5.147
+        - CFR:27/section-5.148
+        - CFR:27/section-5.150
+        - CFR:27/section-5.151
+        - CFR:27/section-5.152
+        - CFR:27/section-5.156
+        - CFR:27/section-7.142
+        - CFR:27/section-7.143
+        - CFR:27/section-7.144
+        - CFR:27/section-7.145
   USCENSUS_GEO:
     title: US Census Bureau geographic areas (2025)
     name: USCENSUS_GEO

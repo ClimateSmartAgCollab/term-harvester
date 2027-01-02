@@ -7,8 +7,10 @@ date, as one hierarchical enum: title > chapter > subchapter > part > subpart
 -a takes an eCFR structure URL,
     https://www.ecfr.gov/api/versioner/v1/structure/<YYYY-MM-DD>/title-<N>.json
 (any date eCFR has, see https://www.ecfr.gov/recent-changes), a saved copy of
-that JSON, or the bare word US_CFR for DEFAULT_URL (Title 21 as of
-2026-12-22).  The source key carries the title and date, e.g.
+that JSON, or the bare word US_CFR (alias: US_CFR_FOOD), which adds one entry
+for each of DEFAULT_TITLES as of DEFAULT_DATE (Titles 21, 9 and 27 as of
+2026-12-22, the food standards bundle).
+The source key carries the title and date, e.g.
 US_CFR_21_2026_12_22, so editions of a title sit side by side.  -a/-f store
 the structure JSON in sources/{key}.zip.
 
@@ -23,7 +25,9 @@ CFR:21/part-131, CFR:21/part-131/subpart-B, CFR:21/section-131.110.  Titles
 hold the headings; meaning is left free for ontology terms (e.g. FoodOn).
 Branches in include/minus are value keys, or a range of parts such as
 CFR:21/part-170-189.  -a fills include.concepts from
-DEFAULT_INCLUDE for the title (Title 21: the foods of Subchapter B); with no
+DEFAULT_INCLUDE for the title (Title 21: the foods of Subchapter B; Title
+9: the meat and poultry standards of Parts 319 and 381; Title 27: the wine,
+distilled spirits and malt beverage standards of Parts 4, 5 and 7); with no
 include the whole title is kept.  Like OWL's, these concept filters act at
 -c, not at -b.
 
@@ -70,7 +74,11 @@ from source_utils import (
 CONTENT_TYPE = "US_CFR"
 _MODULE_DIR = os.path.dirname(os.path.abspath(__file__))
 _ECFR = "https://www.ecfr.gov"
-DEFAULT_URL = _ECFR + "/api/versioner/v1/structure/2026-12-22/title-21.json"
+DEFAULT_DATE = "2026-12-22"
+# The titles -a US_CFR adds, each as its own entry: Title 21 (FDA foods),
+# Title 9 (USDA FSIS meat and poultry products) and Title 27 (TTB wine,
+# distilled spirits and malt beverages).
+DEFAULT_TITLES = ("21", "9", "27")
 _STRUCTURE_RE = re.compile(
     r"^https?://(?:www\.)?ecfr\.gov/api/versioner/v1/structure/"
     r"(\d{4}-\d{2}-\d{2})/title-(\d+)\.json$", re.IGNORECASE)
@@ -82,10 +90,29 @@ _ZIP_MEMBER = "structure.json"
 # nonstandardized foods of part 102) and 131.25, the one food standard among
 # part 131's general provisions.  To add, for example, the food additives and
 # GRAS substances, add "CFR:21/part-170-189" to include.concepts.
+# Title 9: the meat and poultry products FSIS defines: Part 319 (Definitions
+# and Standards of Identity or Composition), every subpart with sections but
+# Subpart A (General), plus 319.5 Mechanically Separated (Species); and the
+# product sections of Part 381 Subpart P (poultry standards), leaving out its
+# general rules (381.155, .168, .172, .174).  Egg products have no standards
+# of identity in Title 9 (FDA's are 21 CFR 160, in Title 21's default).
+# Title 27: the sections that define kinds of drink: 4.21 (the wine classes
+# and types), Part 5 Subpart I's class sections (neutral spirits to
+# imitations, and specialty products), and 7.142-7.145 (malt beverage
+# classes and types); the labeling rules beside them are left out.
 DEFAULT_INCLUDE = {
     "21": [f"CFR:21/part-{p}/subpart-B" for p in (
         102, 131, 133, 135, 136, 137, 139, 145, 146, 150, 155, 156, 158, 160,
         161, 163, 164, 165, 166, 168, 169)] + ["CFR:21/section-131.25"],
+    "9": [f"CFR:9/part-319/subpart-{s}" for s in "BCDEFGKLMNPQRU"]
+         + ["CFR:9/section-319.5"]
+         + [f"CFR:9/section-381.{n}" for n in (
+             156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167,
+             170, 171, 173)],
+    "27": ["CFR:27/section-4.21"]
+          + [f"CFR:27/section-5.{n}" for n in (
+              142, 143, 144, 145, 146, 147, 148, 150, 151, 152, 156)]
+          + [f"CFR:27/section-7.{n}" for n in (142, 143, 144, 145)],
 }
 
 _LEVELS = ("title", "chapter", "subchapter", "part", "subpart", "section")
@@ -466,13 +493,17 @@ def _saved_structure(path):
     return None
 
 
+_BUNDLE_SHORTHANDS = {CONTENT_TYPE, "US_CFR_FOOD"}
+
 def match_us_cfr(url, config_file=MENU_CONFIG):
-    """Return True if url is US_CFR, an eCFR structure URL or a saved eCFR
-    title structure, and was handled."""
+    """Return True if url is US_CFR / US_CFR_FOOD, an eCFR structure URL or a
+    saved eCFR title structure, and was handled."""
     url = url.strip()
+    if url.upper() in _BUNDLE_SHORTHANDS:
+        for title in DEFAULT_TITLES:
+            match_us_cfr(structure_url(title, DEFAULT_DATE), config_file)
+        return True
     saved = _saved_structure(url)
-    if url.upper() == CONTENT_TYPE:
-        url = DEFAULT_URL
     m = _STRUCTURE_RE.match(url)
     if saved is None and not m:
         return False
